@@ -161,8 +161,29 @@
       </div>
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>')}</script>
-  <script src="app.js"></script>
+  <script>
+    (function(){
+      function loadApp(){
+        var app=document.createElement("script");
+        app.src="app.js";
+        document.body.appendChild(app);
+      }
+      function loadFallback(){
+        var fallback=document.createElement("script");
+        fallback.src="https://unpkg.com/@supabase/supabase-js@2";
+        fallback.onload=loadApp;
+        fallback.onerror=function(){
+          var loader=document.getElementById("appLoading");
+          if(loader) loader.innerHTML="<b>ME DUTSE TECH</b><small>Secure connection could not load. Check your internet and reload.</small>";
+        };
+        document.head.appendChild(fallback);
+      }
+      var primary=document.createElement("script");
+      primary.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+      primary.onload=loadApp;
+      primary.onerror=loadFallback;
+      document.head.appendChild(primary);
+    })();
+  </script>
 </body>
 </html>
