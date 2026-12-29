@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ha">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071f35">
-  <meta name="description" content="ME DUTSE TECH — dandali na reseller e-PIN da recharge card.">
+  <meta name="description" content="ME DUTSE TECH — recharge card e-PIN reseller portal.">
   <title>ME DUTSE TECH | Reseller Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,18 +16,18 @@
   <section class="auth-screen" id="authScreen">
     <div class="auth-card">
       <div class="auth-brand"><span class="brand-mark">MD</span><div><b>ME DUTSE TECH</b><small>RESELLER PORTAL</small></div></div>
-      <p class="eyebrow">ASUSUN RESELLER</p>
-      <h1 id="authTitle">Shiga asusunka</h1>
-      <p class="auth-subtitle" id="authSubtitle">Shigar da lambar waya da password domin ci gaba.</p>
-      <div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">Shiga</button><button type="button" class="auth-tab" id="signupTab">Buɗe sabon account</button></div>
+      <p class="eyebrow">RESELLER ACCOUNT</p>
+      <h1 id="authTitle">Sign in to your account</h1>
+      <p class="auth-subtitle" id="authSubtitle">Enter your phone number and password to continue.</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">Sign In</button><button type="button" class="auth-tab" id="signupTab">Create Account</button></div>
       <form id="authForm">
-        <label class="form-field auth-name-field" id="nameField" hidden><span>Cikakken suna</span><input id="fullName" type="text" autocomplete="name" placeholder="Misali: Musa Abdullahi"></label>
-        <label class="form-field"><span>Lambar waya</span><input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08012345678" required></label>
-        <label class="form-field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Aƙalla haruffa 8" required></label>
-        <button class="btn btn-primary btn-block auth-submit" id="authSubmit" type="submit">Shiga yanzu</button>
+        <div class="auth-name-grid" id="nameField" hidden><label class="form-field"><span>First Name</span><input id="firstName" type="text" autocomplete="given-name" placeholder="First name"></label><label class="form-field"><span>Surname</span><input id="surname" type="text" autocomplete="family-name" placeholder="Surname"></label></div>
+        <label class="form-field"><span>Phone Number</span><input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08012345678" required></label>
+        <label class="form-field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+        <button class="btn btn-primary btn-block auth-submit" id="authSubmit" type="submit">Sign In</button>
       </form>
       <p id="authMessage" class="auth-message" aria-live="polite"></p>
-      <p class="auth-footnote">Sabbin asusu suna jiran amincewar admin kafin amfani da wallet da oda.</p>
+      <p class="auth-footnote">New accounts require admin approval before wallet and ordering access.</p>
     </div>
   </section>
   <div class="app-shell" hidden>
@@ -37,16 +37,16 @@
         <span class="brand-copy"><b>ME DUTSE TECH</b><small>RESELLER PORTAL</small></span>
       </a>
       <div class="side-label">MENU</div>
-      <nav class="side-nav" aria-label="Babban menu">
+      <nav class="side-nav" aria-label="Main menu">
         <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Dashboard</a>
         <a class="nav-link" href="#generate"><span class="nav-icon">▣</span> Generate e-PIN</a>
-        <a class="nav-link" href="#orders"><span class="nav-icon">▤</span> Oda nawa</a>
+        <a class="nav-link" href="#orders"><span class="nav-icon">▤</span> My Orders</a>
         <a class="nav-link" href="#wallet"><span class="nav-icon">◉</span> Wallet</a>
-        <a class="nav-link" href="#history"><span class="nav-icon">◷</span> Tarihi</a>
+        <a class="nav-link" href="#history"><span class="nav-icon">◷</span> History</a>
       </nav>
       <div class="sidebar-bottom">
-        <div class="help-card"><span class="help-icon">?</span><b>Ana buƙatar taimako?</b><p>Ƙungiyar taimako za ta kasance a shirye domin taimaka maka.</p><a href="mailto:support@medutsetech.com">Tuntuɓi mu ↗</a></div>
-        <div class="side-user"><span class="avatar">MD</span><span><b>Reseller Account</b><small>Asusun gwaji</small></span><span class="more">•••</span></div>
+        <div class="help-card"><span class="help-icon">?</span><b>Need help?</b><p>Our support team is ready to help you.</p><a href="mailto:support@medutsetech.com">Contact us ↗</a></div>
+        <div class="side-user"><span class="avatar">MD</span><span><b>Reseller Account</b><small>Account profile</small></span><span class="more">•••</span></div>
       </div>
     </aside>
 
@@ -54,56 +54,73 @@
       <header class="topbar">
         <div class="mobile-brand"><span class="brand-mark">MD</span><b>ME DUTSE TECH</b></div>
         <div class="breadcrumb">Dashboard <span>/</span> <b>Overview</b></div>
-        <div class="top-actions"><button class="btn btn-logout" id="logoutBtn" type="button">Fita</button><button class="icon-btn" type="button" aria-label="Notifications">♧<i></i></button><span class="top-avatar">MD</span><div class="top-user"><b>Reseller</b><small>Asusun gwaji</small></div></div>
+        <div class="top-actions"><button class="btn btn-logout" id="logoutBtn" type="button">Sign Out</button><button class="icon-btn" type="button" aria-label="Notifications">♧<i></i></button><span class="top-avatar">MD</span><div class="top-user"><b>Reseller</b><small>Asusun gwaji</small></div></div>
       </header>
 
       <div class="page-content">
         <section class="page-heading">
-          <div><p class="eyebrow">RESELLER DASHBOARD</p><h1>Barka da zuwa <span>ME DUTSE TECH</span></h1><p class="subheading">Ga taƙaitaccen bayanin asusunka da ayyukanka.</p></div>
-          <div class="date-chip">◷ <span id="todayDate">Yau</span></div>
+          <div><p class="eyebrow">RESELLER DASHBOARD</p><h1>Welcome to <span>ME DUTSE TECH</span></h1><p class="subheading">Here is a summary of your account and activity.</p></div>
+          <div class="date-chip">◷ <span id="todayDate">Today</span></div>
         </section>
 
-        <div class="demo-alert"><span class="alert-dot"></span><div><b>An haɗa Supabase</b><p>Rajista, shiga, bayanan reseller, Cash Wallet da buƙatar saka kuɗi suna amfani da database na gaske. Samar da e-PIN zai buƙaci kammala GSUBZ backend da tsarin farashi kafin a kunna shi.</p></div></div>
+        <div class="demo-alert"><span class="alert-dot"></span><div><b>Live account connection</b><p>Your profile, wallet balance, funding requests and order history are connected to the ME DUTSE TECH database. e-PIN generation will be enabled after secure supplier processing and reseller pricing are configured.</p></div></div>
 
-        <section class="stats-grid" aria-label="Taƙaitaccen asusu">
+        <section class="stats-grid" aria-label="Account summary">
           <article class="stat-card balance-card" id="wallet">
             <div class="stat-top"><span>Cash Wallet Balance</span><span class="stat-icon wallet-icon">₦</span></div>
             <div class="stat-value">₦0.00</div><div class="stat-foot"><span class="muted-light">Kuɗin da ke cikin wallet</span><span class="balance-pill">NGN</span></div>
-            <div class="wallet-actions"><button class="btn btn-white" id="fundBtn" type="button">＋ Saka kuɗi</button><button class="btn btn-outline-light" id="walletHistoryBtn" type="button">Tarihi</button></div>
+            <div class="wallet-actions"><button class="btn btn-white" id="fundBtn" type="button">＋ Fund Wallet</button><button class="btn btn-outline-light" id="walletHistoryBtn" type="button">History</button></div>
           </article>
-          <article class="stat-card"><div class="stat-top"><span>Jimillar Oda</span><span class="stat-icon blue-icon">▤</span></div><div class="stat-value dark-value">0</div><div class="stat-foot"><span class="muted">Dukkan odoyinka</span><span class="trend neutral">— 0%</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>PIN da aka samar</span><span class="stat-icon green-icon">✓</span></div><div class="stat-value dark-value">0</div><div class="stat-foot"><span class="muted">Jimillar PIN</span><span class="trend neutral">— 0%</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Ribar Kasuwanci</span><span class="stat-icon gold-icon">↗</span></div><div class="stat-value dark-value">₦0.00</div><div class="stat-foot"><span class="muted">Ribar da aka samu</span><span class="trend neutral">— 0%</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total Orders</span><span class="stat-icon blue-icon">▤</span></div><div class="stat-value dark-value">0</div><div class="stat-foot"><span class="muted">All your orders</span><span class="trend neutral">— 0%</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>PINs Delivered</span><span class="stat-icon green-icon">✓</span></div><div class="stat-value dark-value">0</div><div class="stat-foot"><span class="muted">Total PINs</span><span class="trend neutral">— 0%</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Business Profit</span><span class="stat-icon gold-icon">↗</span></div><div class="stat-value dark-value">₦0.00</div><div class="stat-foot"><span class="muted">Profit earned</span><span class="trend neutral">— 0%</span></div></article>
         </section>
 
         <div class="content-grid">
           <section class="panel generate-panel" id="generate">
-            <div class="panel-heading"><div><p class="eyebrow">SAYEN E-PIN</p><h2>Generate Recharge PIN</h2><p class="panel-sub">Zaɓi network da adadin katin da kake buƙata.</p></div><span class="secure-chip">⌑ Amintacce</span></div>
-            <div class="field-label">Zaɓi Network</div>
-            <div class="network-options" role="group" aria-label="Zaɓi network">
-              <button class="network-option selected" data-network="mtn" type="button"><span class="network-logo mtn-logo">MTN</span><span><b>MTN</b><small>Y'ello</small></span><span class="radio-dot"></span></button>
-              <button class="network-option" data-network="airtel" type="button"><span class="network-logo airtel-logo">A</span><span><b>Airtel</b><small>Smart connect</small></span><span class="radio-dot"></span></button>
-              <button class="network-option" data-network="glo" type="button"><span class="network-logo glo-logo">G</span><span><b>Glo</b><small>Grandmasters</small></span><span class="radio-dot"></span></button>
-              <button class="network-option" data-network="9mobile" type="button"><span class="network-logo nine-logo">9</span><span><b>9mobile</b><small>Moreblaze</small></span><span class="radio-dot"></span></button>
+            <div class="panel-heading"><div><p class="eyebrow">E-PIN PURCHASE</p><h2>Generate Recharge PIN</h2><p class="panel-sub">Select a network, denomination and quantity.</p></div><span class="secure-chip">⌑ Amintacce</span></div>
+            <div class="field-label">Select Network</div>
+            <div class="network-options" role="group" aria-label="Select network">
+              <button class="network-option selected" data-network="mtn" type="button"><span class="network-logo mtn-logo">MTN</span><span><b>MTN</b><small>Mobile network</small></span><span class="radio-dot"></span></button>
+              <button class="network-option" data-network="airtel" type="button"><span class="network-logo airtel-logo">A</span><span><b>Airtel</b><small>Mobile network</small></span><span class="radio-dot"></span></button>
+              <button class="network-option" data-network="glo" type="button"><span class="network-logo glo-logo">G</span><span><b>Glo</b><small>Mobile network</small></span><span class="radio-dot"></span></button>
+              <button class="network-option" data-network="9mobile" type="button"><span class="network-logo nine-logo">9</span><span><b>9mobile</b><small>Mobile network</small></span><span class="radio-dot"></span></button>
             </div>
             <div class="form-grid">
-              <label class="form-field"><span>Darajar PIN</span><select id="value"><option value="100">₦100</option><option value="200">₦200</option><option value="400">₦400</option><option value="500">₦500</option></select></label>
-              <label class="form-field"><span>Yawan PIN</span><input id="quantity" type="number" min="1" value="10" inputmode="numeric"></label>
+              <label class="form-field"><span>PIN Denomination</span><select id="value"><option value="100">₦100</option><option value="200">₦200</option><option value="400">₦400</option><option value="500">₦500</option></select></label>
+              <label class="form-field"><span>PIN Quantity</span><input id="quantity" type="number" min="1" value="10" inputmode="numeric"></label>
             </div>
-            <div class="order-summary"><span>Jimillar kuɗi</span><b id="totalAmount">₦1,000.00</b></div>
-            <button class="btn btn-primary btn-block" id="continueBtn" type="button">Ci gaba da oda <span>→</span></button>
-            <p class="form-hint">Lura: GSUBZ na buƙatar aƙalla PIN 10 idan darajar PIN ta yi ƙasa da ₦500.</p>
+            <div class="order-summary"><span>Total Amount</span><b id="totalAmount">₦1,000.00</b></div>
+            <button class="btn btn-primary btn-block" id="continueBtn" type="button">Continue to Order <span>→</span></button>
+            <p class="form-hint">GSUBZ requires a minimum quantity of 10 for denominations below ₦500.</p>
             <p id="message" class="message" aria-live="polite"></p>
           </section>
 
           <aside class="right-column">
-            <section class="panel quick-panel"><div class="panel-heading compact"><div><p class="eyebrow">SAURIN AIKI</p><h2>Quick Actions</h2></div></div><button class="quick-action" id="quickFund" type="button"><span class="quick-icon fund-icon">＋</span><span><b>Saka kuɗi</b><small>Ƙara kuɗi a wallet</small></span><span class="chevron">›</span></button><button class="quick-action" id="quickHistory" type="button"><span class="quick-icon history-icon">◷</span><span><b>Duba tarihin oda</b><small>Oda da PIN ɗinka</small></span><span class="chevron">›</span></button><button class="quick-action" id="quickSupport" type="button"><span class="quick-icon support-icon">?</span><span><b>Taimako</b><small>Tambaya ko matsala</small></span><span class="chevron">›</span></button></section>
-            <section class="panel info-panel"><div class="info-symbol">✦</div><div><b>Kasuwancinka, cikin sauƙi.</b><p>Ka sarrafa oda da wallet ɗinka daga wuri guda. Ana gina sauran ayyukan a hankali domin tabbatar da tsaro.</p></div></section>
+            <section class="panel quick-panel"><div class="panel-heading compact"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Quick Actions</h2></div></div><button class="quick-action" id="quickFund" type="button"><span class="quick-icon fund-icon">＋</span><span><b>Fund Wallet</b><small>Add funds to your wallet</small></span><span class="chevron">›</span></button><button class="quick-action" id="quickHistory" type="button"><span class="quick-icon history-icon">◷</span><span><b>View Order History</b><small>Your orders and PINs</small></span><span class="chevron">›</span></button><button class="quick-action" id="quickSupport" type="button"><span class="quick-icon support-icon">?</span><span><b>Support</b><small>Questions or issues</small></span><span class="chevron">›</span></button></section>
+            <section class="panel info-panel"><div class="info-symbol">✦</div><div><b>Your business, made simple.</b><p>Manage your orders and wallet from one place. Secure services are being enabled in stages.</p></div></section>
           </aside>
         </div>
 
-        <section class="panel recent-panel" id="orders"><div class="panel-heading"><div><p class="eyebrow">AIKI NA ƘARSHE</p><h2>Oda na baya-bayan nan</h2></div><a href="#history" class="view-all" id="viewHistory">Duba dukkan tarihi →</a></div><div class="empty-state"><span class="empty-icon">▤</span><b>Babu oda tukuna</b><p>Da zarar ka yi oda, tarihin zai bayyana a nan.</p></div></section>
-        <footer>© <span id="year"></span> ME DUTSE TECH. An kiyaye haƙƙin mallaka.</footer>
+
+        <section class="panel funding-panel" id="fundingPanel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">WALLET FUNDING</p><h2>Transfer to the account below</h2><p class="panel-sub">Upload your payment receipt after transferring. Your wallet is credited only after admin verification.</p></div><button class="btn btn-outline-dark" id="closeFunding" type="button">Close</button></div>
+          <div class="bank-details"><div><span>Bank / Wallet</span><b>MoMo</b></div><div><span>Account Number</span><b id="fundingAccountNumber">9062007558</b><button class="copy-account" id="copyAccount" type="button">Copy</button></div><div><span>Account Name</span><b>SADIQ SULAIMAN</b></div></div>
+          <form id="fundingForm" class="funding-form">
+            <label class="form-field"><span>Amount Transferred (₦)</span><input id="fundAmount" type="number" min="100" step="0.01" required placeholder="Enter amount"></label>
+            <label class="form-field"><span>Transfer Reference (optional)</span><input id="fundReference" type="text" maxlength="120" placeholder="Bank transfer reference"></label>
+            <label class="form-field"><span>Payment Receipt (required)</span><input id="fundReceipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
+            <p class="form-hint">Accepted formats: JPG, PNG, WEBP or PDF. Maximum file size: 5 MB.</p>
+            <button class="btn btn-primary btn-block" id="submitFunding" type="submit">Submit Funding Request</button><p id="fundingMessage" class="message" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel admin-funding-panel" id="adminFundingPanel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>Pending Wallet Funding</h2><p class="panel-sub">Verify each transfer receipt before approving a wallet credit.</p></div><button class="btn btn-outline-dark" id="refreshFunding" type="button">Refresh</button></div>
+          <div id="adminFundingList" class="admin-funding-list"><p class="form-hint">Loading funding requests...</p></div>
+        </section>
+
+        <section class="panel recent-panel" id="orders"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Recent Orders</h2></div><a href="#history" class="view-all" id="viewHistory">View all history →</a></div><div class="empty-state"><span class="empty-icon">▤</span><b>No orders yet</b><p>Your recent orders will appear here.</p></div></section>
+        <footer>© <span id="year"></span> ME DUTSE TECH. All rights reserved.</footer>
       </div>
     </main>
   </div>
