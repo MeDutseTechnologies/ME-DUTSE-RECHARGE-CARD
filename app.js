@@ -1,198 +1,37 @@
 // ME DUTSE TECH — Supabase-connected reseller portal
-// Only the publishable key belongs in browser code. Supplier/admin secrets stay server-side.
-const SUPABASE_URL = "https://uxdqitosmbjyatukrhlh.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8JiuEhnxLw7HfPSEBGRBhA_X-vTAOcw";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-const $ = (selector) => document.querySelector(selector);
-const message = $("#message");
-const authMessage = $("#authMessage");
-const valueInput = $("#value");
-const quantityInput = $("#quantity");
-const totalAmount = $("#totalAmount");
-let selectedNetwork = "mtn";
-let authMode = "login";
-let currentUser = null;
-
-function naira(amount) {
-  return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", minimumFractionDigits: 2 }).format(Number(amount || 0));
-}
-function showMessage(text) {
-  message.textContent = text;
-  message.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-function showAuthMessage(text, isError = false) {
-  authMessage.textContent = text;
-  authMessage.classList.toggle("error", isError);
-}
-function normalizePhone(raw) {
-  const digits = String(raw || "").replace(/\D/g, "");
-  if (digits.startsWith("234") && digits.length === 13) return "+" + digits;
-  if (digits.startsWith("0") && digits.length === 11) return "+234" + digits.slice(1);
-  if (digits.length === 10) return "+234" + digits;
-  return null;
-}
-async function phoneLoginEmail(phone) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(phone));
-  const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
-  return "u" + hex.slice(0, 32) + "@login.medutsetech.invalid";
-}
-function updateTotal() {
-  const value = Number(valueInput.value);
-  const quantity = Math.max(0, Number(quantityInput.value) || 0);
-  totalAmount.textContent = naira(value * quantity);
-}
-function setAuthMode(mode) {
-  authMode = mode;
-  const signup = mode === "signup";
-  $("#loginTab").classList.toggle("active", !signup);
-  $("#signupTab").classList.toggle("active", signup);
-  $("#nameField").hidden = !signup;
-  $("#authTitle").textContent = signup ? "Buɗe sabon asusu" : "Shiga asusunka";
-  $("#authSubtitle").textContent = signup ? "Cika bayananka domin neman zama reseller." : "Shigar da lambar waya da password domin ci gaba.";
-  $("#authSubmit").textContent = signup ? "Buɗe asusu" : "Shiga yanzu";
-  $("#authPassword").autocomplete = signup ? "new-password" : "current-password";
-  showAuthMessage("");
-}
-function showPendingApproval() {
-  $(".app-shell").hidden = true;
-  $("#authScreen").hidden = false;
-  showAuthMessage("An karɓi asusunka. Yana jiran amincewar admin. Za ka iya sake shiga bayan an amince da kai.");
-  let logout = $("#authLogout");
-  if (!logout) {
-    logout = document.createElement("button");
-    logout.id = "authLogout";
-    logout.type = "button";
-    logout.className = "btn btn-outline-light btn-block";
-    logout.textContent = "Fita daga asusu";
-    $("#authForm").after(logout);
-    logout.addEventListener("click", async () => {
-      await db.auth.signOut();
-      showAuthMessage("Ka fita daga asusunka.");
-      logout.remove();
-    });
-  }
-}
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-}
-function updateDashboard(profile, wallet, orders) {
-  $(".balance-card .stat-value").textContent = naira(wallet?.balance || 0);
-  const cards = document.querySelectorAll(".stats-grid .stat-card");
-  cards[1].querySelector(".stat-value").textContent = String(orders.length);
-  cards[2].querySelector(".stat-value").textContent = String(orders.reduce((sum, o) => sum + Number(o.delivered_quantity || 0), 0));
-  cards[3].querySelector(".stat-value").textContent = naira(0);
-  $(".side-user b").textContent = profile.full_name || "Reseller";
-  $(".side-user small").textContent = profile.phone || "";
-  $(".top-user b").textContent = profile.full_name || "Reseller";
-  $(".top-user small").textContent = "Asusun " + profile.account_status;
-  $(".top-avatar").textContent = (profile.full_name || "MD").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-  const empty = $(".recent-panel .empty-state");
-  if (orders.length) {
-    empty.innerHTML = orders.slice(0,6).map(o => `<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e7edf2;text-align:left"><span><b>${safe(o.network.toUpperCase())} ₦${safe(o.denomination)}</b><small style="display:block;color:#748496;margin-top:4px">${safe(o.quantity)} PIN · ${new Date(o.created_at).toLocaleString("ha-NG")}</small></span><b>${naira(o.total_amount)}<small style="display:block;text-align:right;color:#748496;margin-top:4px">${safe(o.status)}</small></b></div>`).join("");
-  } else {
-    empty.innerHTML = '<span class="empty-icon">▤</span><b>Babu oda tukuna</b><p>Da zarar ka yi oda, tarihin zai bayyana a nan.</p>';
-  }
-}
-async function loadDashboard(user) {
-  currentUser = user;
-  const [{ data: profile, error: pe }, { data: wallet, error: we }, { data: orders, error: oe }] = await Promise.all([
-    db.from("profiles").select("id,full_name,phone,account_status").eq("id", user.id).single(),
-    db.from("wallets").select("balance,currency").eq("user_id", user.id).single(),
-    db.from("orders").select("id,network,denomination,quantity,total_amount,status,delivered_quantity,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20)
-  ]);
-  if (pe || we) return showAuthMessage("Ba a iya karanta bayanan asusunka ba. Ka sake shiga ko ka tuntuɓi admin.", true);
-  if (profile.account_status !== "approved") return showPendingApproval();
-  $("#authScreen").hidden = true;
-  $(".app-shell").hidden = false;
-  updateDashboard(profile, wallet, orders || []);
-  if (oe) showMessage("An haɗa asusunka, amma tarihin oda bai samu ba.");
-}
-async function refreshSession() {
-  const { data: { session } } = await db.auth.getSession();
-  if (session?.user) await loadDashboard(session.user);
-}
-$("#loginTab").addEventListener("click", () => setAuthMode("login"));
-$("#signupTab").addEventListener("click", () => setAuthMode("signup"));
-$("#authForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const phone = normalizePhone($("#authPhone").value);
-  const password = $("#authPassword").value;
-  const fullName = $("#fullName").value.trim();
-  if (!phone) return showAuthMessage("Shigar da ingantacciyar lambar waya ta Najeriya.", true);
-  if (password.length < 8) return showAuthMessage("Password ya zama aƙalla haruffa 8.", true);
-  if (authMode === "signup" && fullName.length < 3) return showAuthMessage("Shigar da cikakken suna.", true);
-  const email = await phoneLoginEmail(phone);
-  $("#authSubmit").disabled = true;
-  showAuthMessage("Ana haɗa asusunka...");
-  try {
-    if (authMode === "signup") {
-      const { data, error } = await db.auth.signUp({ email, password, options: { data: { full_name: fullName, phone } } });
-      if (error) throw error;
-      if (!data.session) {
-        showAuthMessage("Supabase yana neman tabbatar da email. A kashe Email confirmation a Supabase Auth; wannan tsarin ba ya amfani da SMS OTP.", true);
-        return;
-      }
-      await loadDashboard(data.user);
-    } else {
-      const { data, error } = await db.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      await loadDashboard(data.user);
-    }
-  } catch (error) {
-    const msg = String(error.message || "An samu matsala.");
-    showAuthMessage(msg.includes("already registered") || msg.includes("already been registered") ? "Wannan lambar wayar tana da asusu. Ka shiga maimakon buɗe sabon asusu." : msg, true);
-  } finally {
-    $("#authSubmit").disabled = false;
-  }
-});
-$("#logoutBtn").addEventListener("click", async () => {
-  await db.auth.signOut();
-  currentUser = null;
-  $(".app-shell").hidden = true;
-  $("#authScreen").hidden = false;
-  showAuthMessage("Ka fita daga asusunka.");
-});
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_IN" && session?.user) setTimeout(() => loadDashboard(session.user), 0);
-});
-document.querySelectorAll(".network-option").forEach(button => button.addEventListener("click", () => {
-  selectedNetwork = button.dataset.network;
-  document.querySelectorAll(".network-option").forEach(item => item.classList.toggle("selected", item === button));
-  message.textContent = "";
-}));
-valueInput.addEventListener("change", updateTotal);
-quantityInput.addEventListener("input", updateTotal);
-
-async function requestFunding() {
-  if (!currentUser) return showMessage("Da farko ka shiga asusunka.");
-  const amountText = window.prompt("Nawa ka tura zuwa asusun banki? (₦)");
-  if (amountText === null) return;
-  const amount = Number(amountText.replace(/,/g, ""));
-  if (!Number.isFinite(amount) || amount < 100) return showMessage("Adadin kuɗi bai inganta ba. Mafi ƙaranci ₦100.");
-  const reference = window.prompt("Shigar da bank transfer reference ko sunan mai tura kuɗi:");
-  if (reference === null || !reference.trim()) return showMessage("Ana buƙatar transfer reference.");
-  const { error } = await db.from("funding_requests").insert({ user_id: currentUser.id, amount, transfer_reference: reference.trim(), status: "pending" });
-  if (error) return showMessage("Ba a aika buƙatar ba: " + error.message);
-  showMessage("An aika buƙatar saka kuɗi. Admin zai duba transfer ɗinka kafin wallet ya ƙaru.");
-}
-function showHistory() {
-  $("#orders").scrollIntoView({ behavior: "smooth" });
-  showMessage("Ana nuna odarka ta ƙarshe a ƙasa. Ana sabunta bayanai daga Supabase.");
-}
-$("#fundBtn").addEventListener("click", requestFunding);
-$("#quickFund").addEventListener("click", requestFunding);
-$("#walletHistoryBtn").addEventListener("click", showHistory);
-$("#quickHistory").addEventListener("click", showHistory);
-$("#viewHistory").addEventListener("click", e => { e.preventDefault(); showHistory(); });
-$("#quickSupport").addEventListener("click", () => showMessage("Tuntuɓi admin domin taimako."));
-$("#continueBtn").addEventListener("click", () => {
-  const value = Number(valueInput.value), quantity = Number(quantityInput.value);
-  if (!Number.isInteger(quantity) || quantity < 1) { showMessage("Da fatan za a saka yawan PIN mai inganci."); quantityInput.focus(); return; }
-  if (value < 500 && quantity < 10) { showMessage("Ga wannan darajar PIN, ana buƙatar aƙalla guda 10 bisa ƙa'idar GSUBZ."); quantityInput.focus(); return; }
-  showMessage("An haɗa Supabase, amma ba a kunna samar da e-PIN ba tukuna. Ana buƙatar kammala GSUBZ backend, farashin reseller, da tsarin cire kuɗi/refund mai kariya.");
-});
-$("#todayDate").textContent = new Intl.DateTimeFormat("ha-NG", { day:"numeric", month:"long", year:"numeric" }).format(new Date());
-$("#year").textContent = new Date().getFullYear();
-updateTotal();
-refreshSession();
+const SUPABASE_URL="https://uxdqitosmbjyatukrhlh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_8JiuEhnxLw7HfPSEBGRBhA_X-vTAOcw";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);
+const message=$("#message"),authMessage=$("#authMessage"),valueInput=$("#value"),quantityInput=$("#quantity"),totalAmount=$("#totalAmount");
+let selectedNetwork="mtn",authMode="login",currentUser=null,currentIsAdmin=false;
+const naira=n=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",minimumFractionDigits:2}).format(Number(n||0));
+function showMessage(t,e=false){message.textContent=t;message.classList.toggle("error",e)}
+function showAuthMessage(t,e=false){authMessage.textContent=t;authMessage.classList.toggle("error",e)}
+function normalizePhone(raw){const d=String(raw||"").replace(/\D/g,"");if(d.startsWith("234")&&d.length===13)return "+"+d;if(d.startsWith("0")&&d.length===11)return "+234"+d.slice(1);if(d.length===10)return "+234"+d;return null}
+async function phoneLoginEmail(phone){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(phone));const h=Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,"0")).join("");return "u"+h.slice(0,32)+"@login.medutsetech.invalid"}
+function updateTotal(){totalAmount.textContent=naira(Number(valueInput.value)*Math.max(0,Number(quantityInput.value)||0))}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#loginTab").classList.toggle("active",!signup);$("#signupTab").classList.toggle("active",signup);$("#nameField").hidden=!signup;$("#authTitle").textContent=signup?"Create your reseller account":"Sign in to your account";$("#authSubtitle").textContent=signup?"Enter your details to register as a reseller.":"Enter your phone number and password to continue." ;$("#authSubmit").textContent=signup?"Create Account":"Sign In";$("#authPassword").autocomplete=signup?"new-password":"current-password";showAuthMessage("")}
+function showPendingApproval(){$(".app-shell").hidden=true;$("#authScreen").hidden=false;showAuthMessage("Your account is awaiting admin approval. Wallet funding and orders will be available after approval.");let b=$("#authLogout");if(!b){b=document.createElement("button");b.id="authLogout";b.type="button";b.className="btn btn-outline-dark btn-block";b.textContent="Sign Out";$("#authForm").after(b);b.addEventListener("click",async()=>{await db.auth.signOut();b.remove();showAuthMessage("You have signed out.")})}}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateDashboard(p,w,orders){$(".balance-card .stat-value").textContent=naira(w?.balance||0);const c=document.querySelectorAll(".stats-grid .stat-card");c[1].querySelector(".stat-value").textContent=orders.length;c[2].querySelector(".stat-value").textContent=orders.reduce((n,o)=>n+Number(o.delivered_quantity||0),0);c[3].querySelector(".stat-value").textContent=naira(0);const name=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||"Reseller";$(".side-user b").textContent=name;$(".side-user small").textContent=p.phone||"";$(".top-user b").textContent=name;$(".top-user small").textContent="Account: "+p.account_status;$(".top-avatar").textContent=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();const list=$(".recent-panel .empty-state");if(orders.length){list.innerHTML=orders.slice(0,8).map(o=>`<div class="order-row"><span><b>${safe(o.network.toUpperCase())} ₦${safe(o.denomination)}</b><small>${safe(o.quantity)} PIN · ${new Date(o.created_at).toLocaleString("en-NG")}</small></span><span class="order-meta"><b>${naira(o.total_amount)}</b><small>${safe(o.status)}</small><button class="print-voucher" data-order-id="${safe(o.id)}" type="button">Print / Save PDF</button></span></div>`).join("");list.querySelectorAll(".print-voucher").forEach(b=>b.addEventListener("click",()=>printOrderVoucher(b.dataset.orderId)))}else list.innerHTML='<span class="empty-icon">▤</span><b>No orders yet</b><p>Your recent orders will appear here.</p>'}
+async function loadDashboard(user){currentUser=user;const [{data:p,error:pe},{data:w,error:we},{data:o,error:oe},{data:r}] = await Promise.all([db.from("profiles").select("id,first_name,surname,full_name,phone,account_status").eq("id",user.id).single(),db.from("wallets").select("balance,currency").eq("user_id",user.id).single(),db.from("orders").select("id,network,denomination,quantity,total_amount,status,delivered_quantity,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30),db.from("admin_roles").select("role").eq("user_id",user.id)]);if(pe||we)return showAuthMessage("Unable to load your account data. Please sign in again or contact support.",true);if(p.account_status!=="approved")return showPendingApproval();$("#authScreen").hidden=true;$(".app-shell").hidden=false;currentIsAdmin=!!(r&&r.length);updateDashboard(p,w,o||[]);$("#adminFundingPanel").hidden=!currentIsAdmin;if(currentIsAdmin)await loadAdminFunding();if(oe)showMessage("Your account is connected, but order history could not be loaded.",true)}
+async function refreshSession(){const {data:{session}}=await db.auth.getSession();if(session?.user)await loadDashboard(session.user)}
+$("#loginTab").addEventListener("click",()=>setAuthMode("login"));$("#signupTab").addEventListener("click",()=>setAuthMode("signup"));
+$("#authForm").addEventListener("submit",async e=>{e.preventDefault();const phone=normalizePhone($("#authPhone").value),password=$("#authPassword").value,first=$("#firstName").value.trim(),surname=$("#surname").value.trim();if(!phone)return showAuthMessage("Enter a valid Nigerian phone number.",true);if(password.length<8)return showAuthMessage("Password must be at least 8 characters.",true);if(authMode==="signup"&&(!first||!surname))return showAuthMessage("Enter both your first name and surname.",true);const email=await phoneLoginEmail(phone);$("#authSubmit").disabled=true;showAuthMessage("Connecting to your account...");try{if(authMode==="signup"){const {data,error}=await db.auth.signUp({email,password,options:{data:{first_name:first,surname,full_name:first+" "+surname,phone}}});if(error)throw error;if(!data.session){showAuthMessage("Email confirmation is still enabled in Supabase. Disable Confirm email in Authentication settings to use phone and password without OTP.",true);return}await loadDashboard(data.user)}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await loadDashboard(data.user)}}catch(err){const m=String(err.message||"An unexpected error occurred.");showAuthMessage(m.includes("already registered")||m.includes("already been registered")?"This phone number already has an account. Please sign in.":m,true)}finally{$("#authSubmit").disabled=false}});
+$("#logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;currentIsAdmin=false;$(".app-shell").hidden=true;$("#authScreen").hidden=false;showAuthMessage("You have signed out.")});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user)setTimeout(()=>loadDashboard(session.user),0)});
+document.querySelectorAll(".network-option").forEach(b=>b.addEventListener("click",()=>{selectedNetwork=b.dataset.network;document.querySelectorAll(".network-option").forEach(x=>x.classList.toggle("selected",x===b));showMessage("")}));
+valueInput.addEventListener("change",updateTotal);quantityInput.addEventListener("input",updateTotal);
+function openFunding(){$("#fundingPanel").hidden=false;$("#fundingPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+$("#fundBtn").addEventListener("click",openFunding);$("#quickFund").addEventListener("click",openFunding);$("#closeFunding").addEventListener("click",()=>$("#fundingPanel").hidden=true);
+function fundingMessage(t,e=false){$("#fundingMessage").textContent=t;$("#fundingMessage").classList.toggle("error",e)}
+$("#copyAccount").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("9062007558");$("#copyAccount").textContent="Copied";setTimeout(()=>$("#copyAccount").textContent="Copy",1800)}catch{fundingMessage("Please copy the account number manually.")}});
+$("#fundingForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return fundingMessage("Please sign in first.",true);const amount=Number($("#fundAmount").value),file=$("#fundReceipt").files[0],ref=$("#fundReference").value.trim();if(!Number.isFinite(amount)||amount<100)return fundingMessage("Minimum funding amount is ₦100.",true);if(!file)return fundingMessage("Upload your transfer receipt.",true);if(file.size>5*1024*1024)return fundingMessage("Receipt must be 5 MB or smaller.",true);if(!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type))return fundingMessage("Use JPG, PNG, WEBP or PDF format.",true);$("#submitFunding").disabled=true;fundingMessage("Uploading receipt and submitting request...");try{const ext=(file.name.split(".").pop()||"file").toLowerCase().replace(/[^a-z0-9]/g,"");const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const {error:up}=await db.storage.from("funding-receipts").upload(path,file,{contentType:file.type,upsert:false});if(up)throw up;const {error:ins}=await db.from("funding_requests").insert({user_id:currentUser.id,amount,transfer_reference:ref||null,receipt_path:path,status:"pending"});if(ins){await db.storage.from("funding-receipts").remove([path]);throw ins}fundingMessage("Funding request submitted. Your wallet will be credited after admin verifies the receipt.");$("#fundingForm").reset();if(currentIsAdmin)await loadAdminFunding()}catch(err){fundingMessage(err.message||"Unable to submit funding request.",true)}finally{$("#submitFunding").disabled=false}});
+async function loadAdminFunding(){if(!currentIsAdmin)return;const host=$("#adminFundingList");host.innerHTML="<p>Loading requests...</p>";const {data,error}=await db.from("funding_requests").select("id,user_id,amount,transfer_reference,receipt_path,created_at,status").eq("status","pending").order("created_at",{ascending:true}).limit(100);if(error){host.textContent="Unable to load funding requests: "+error.message;return}if(!data?.length){host.innerHTML="<p>There are no pending funding requests.</p>";return}host.innerHTML=data.map(r=>`<article class="admin-funding-row"><div><b>${naira(r.amount)}</b><small>Customer ID: ${safe(r.user_id)}</small><small>Reference: ${safe(r.transfer_reference||"Not provided")}</small><small>${new Date(r.created_at).toLocaleString("en-NG")}</small></div><div class="admin-funding-actions"><button class="receipt-link" data-path="${safe(r.receipt_path)}" type="button">View Receipt</button><button class="btn btn-primary approve-funding" data-id="${safe(r.id)}" type="button">Approve & Credit</button></div></article>`).join("");host.querySelectorAll(".receipt-link").forEach(b=>b.addEventListener("click",async()=>{const {data:d,error:er}=await db.storage.from("funding-receipts").createSignedUrl(b.dataset.path,300);if(er)return alert("Unable to open receipt: "+er.message);window.open(d.signedUrl,"_blank","noopener")}));host.querySelectorAll(".approve-funding").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Confirm that this transfer has been received and approve this wallet credit?"))return;b.disabled=true;b.textContent="Processing...";const {error:er}=await db.rpc("approve_funding_request",{p_request_id:b.dataset.id});if(er){alert("Approval failed: "+er.message);b.disabled=false;b.textContent="Approve & Credit";return}await loadAdminFunding();alert("Funding approved. Wallet credited successfully.")}))}
+$("#refreshFunding").addEventListener("click",loadAdminFunding);
+async function printOrderVoucher(id){const {data:o,error:oe}=await db.from("orders").select("id,network,denomination,quantity,status,delivered_quantity,created_at").eq("id",id).single();if(oe||!o)return showMessage("Unable to load this order.",true);const {data:p,error:pe}=await db.from("order_pins").select("pin,serial_number").eq("order_id",id).order("created_at",{ascending:true});if(pe||!p?.length)return showMessage("PINs are not available for printing yet. This order must be completed by the supplier first.",true);const rows=p.map((x,i)=>`<tr><td>${i+1}</td><td>${safe(o.network.toUpperCase())}</td><td>₦${safe(o.denomination)}</td><td class="pin">${safe(x.pin)}</td><td>${safe(x.serial_number||"—")}</td></tr>`).join("");const w=window.open("","_blank");if(!w)return showMessage("Allow pop-ups to print or save this voucher as PDF.",true);w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>ME DUTSE TECH Voucher</title><style>body{font-family:Arial,sans-serif;color:#142d42;margin:24px}header{display:flex;justify-content:space-between;border-bottom:3px solid #07945f;padding-bottom:14px}h1{font-size:20px;margin:0}small{color:#607487}.meta{margin:18px 0;display:flex;gap:24px;flex-wrap:wrap}.meta div{font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #dbe3e9;padding:9px;text-align:left}th{background:#edf7f2}.pin{font-weight:bold;letter-spacing:1px}footer{margin-top:22px;font-size:10px;color:#718294}@media print{body{margin:12mm}}</style></head><body><header><div><h1>ME DUTSE TECH</h1><small>Recharge Card e-PIN Voucher</small></div><div><b>Order Voucher</b><br><small>${new Date(o.created_at).toLocaleString("en-NG")}</small></div></header><div class="meta"><div><b>Order ID</b><br>${safe(o.id)}</div><div><b>Network</b><br>${safe(o.network.toUpperCase())}</div><div><b>Denomination</b><br>₦${safe(o.denomination)}</div><div><b>PINs delivered</b><br>${p.length}</div></div><table><thead><tr><th>No.</th><th>Network</th><th>Value</th><th>Recharge PIN</th><th>Serial Number</th></tr></thead><tbody>${rows}</tbody></table><footer>Keep this voucher secure. Generated by ME DUTSE TECH.</footer><script>window.onload=()=>window.print();</script></body></html>`);w.document.close()}
+function showHistory(){$("#orders").scrollIntoView({behavior:"smooth"});showMessage("Your recent orders are shown below.")}
+$("#walletHistoryBtn").addEventListener("click",showHistory);$("#quickHistory").addEventListener("click",showHistory);$("#viewHistory").addEventListener("click",e=>{e.preventDefault();showHistory()});$("#quickSupport").addEventListener("click",()=>showMessage("Please contact ME DUTSE TECH support for assistance."));
+$("#continueBtn").addEventListener("click",()=>{const v=Number(valueInput.value),q=Number(quantityInput.value);if(!Number.isInteger(q)||q<1){showMessage("Enter a valid PIN quantity.",true);quantityInput.focus();return}if(v<500&&q<10){showMessage("GSUBZ requires at least 10 PINs for this denomination.",true);quantityInput.focus();return}showMessage("Live e-PIN ordering is not enabled yet. The secure GSUBZ server function and reseller price configuration must be completed before wallet debits and PIN delivery can go live.",true)});
+$("#todayDate").textContent=new Intl.DateTimeFormat("en-NG",{day:"numeric",month:"long",year:"numeric"}).format(new Date());$("#year").textContent=new Date().getFullYear();updateTotal();refreshSession();
