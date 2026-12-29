@@ -121,3 +121,31 @@ footer{display:none!important}
  .app-shell.admin-mode .admin-modules-grid .admin-module-placeholder{min-height:0}
  .app-shell .page-content{padding-bottom:24px}
 }
+
+
+/* Customer app shell: full-height application layout, with no website footer. */
+html,body{min-height:100%;height:100%;margin:0}
+body{min-height:100dvh;overscroll-behavior-y:contain}
+footer{display:none!important}
+.app-shell{min-height:100dvh;height:100dvh;overflow:hidden}
+.main-area{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.topbar{position:sticky;top:0;z-index:4;flex:0 0 70px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px)}
+.page-content{width:100%;flex:1 0 auto;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.app-shell.customer-mode .main-area{background:#f3f6f8}
+.app-shell.customer-mode .page-heading{margin-bottom:20px}
+.app-shell.customer-mode .stat-card,
+.app-shell.customer-mode .panel{border-color:#e2e9ed;box-shadow:0 5px 20px rgba(16,43,62,.045)}
+.app-shell.customer-mode .panel-heading h2{color:#17384c}
+.app-shell.customer-mode .stat-card:not(.balance-card){background:#fff}
+.app-shell.customer-mode .quick-action{min-height:58px}
+.app-shell.customer-mode .account-menu{z-index:20}
+@media(max-width:760px){
+ .app-shell{height:100dvh;min-height:100dvh}
+ .main-area{height:100dvh;min-height:0;width:100%;overflow-y:auto}
+ .topbar{height:58px;min-height:58px;flex-basis:58px;padding-left:14px;padding-right:14px}
+ .page-content{padding:18px 13px max(22px,env(safe-area-inset-bottom))}
+ .app-shell.customer-mode .page-heading{gap:10px;margin-bottom:15px}
+ .app-shell.customer-mode .stats-grid{margin-bottom:14px}
+ .app-shell.customer-mode .content-grid{gap:13px}
+ .app-shell.customer-mode .recent-panel{margin-top:13px}
+}
