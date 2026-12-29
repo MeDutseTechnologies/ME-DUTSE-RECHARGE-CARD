@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064e3b">
+  <title>ME DUTSE TECH | Recharge Card Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="brand"><div class="logo">MD</div><div><b>ME DUTSE TECH</b><small>Recharge Card Generator</small></div></div>
+      <div class="welcome"><h1>Barka da zuwa 👋</h1><p>Dandali na sayen e-PIN da samar da katin caji.</p></div>
+    </div>
+  </header>
+  <main class="container main">
+    <div class="notice"><b>Yanayin gwaji:</b> Wannan demo ne kawai. Ba a haɗa GSUBZ API ko biyan kuɗi ba, kuma ba ya samar da PIN na gaske.</div>
+    <section class="wallet card">
+      <div class="wallet-top"><span>Cash Wallet</span><span class="tag">Demo</span></div>
+      <strong class="balance">₦0.00</strong>
+      <div class="actions">
+        <button id="fundBtn" class="primary">+ Saka Kuɗi</button>
+        <button id="historyBtn" class="secondary">Tarihin Wallet</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Zaɓi Network</h2>
+      <div class="network-grid">
+        <div class="network-card"><span class="network-logo mtn">MTN</span><b>MTN</b><small>Recharge PIN</small></div>
+        <div class="network-card"><span class="network-logo airtel">A</span><b>Airtel</b><small>Recharge PIN</small></div>
+        <div class="network-card"><span class="network-logo glo">G</span><b>Glo</b><small>Recharge PIN</small></div>
+        <div class="network-card"><span class="network-logo nine">9</span><b>9mobile</b><small>Recharge PIN</small></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Samar da Recharge PIN</h2>
+      <div class="card form-card">
+        <div class="fields">
+          <label>Network
+            <select id="network"><option value="mtn">MTN</option><option value="airtel">Airtel</option><option value="glo">Glo</option><option value="9mobile">9mobile</option></select>
+          </label>
+          <label>Darajar PIN
+            <select id="value"><option value="100">₦100</option><option value="200">₦200</option><option value="400">₦400</option><option value="500">₦500</option></select>
+          </label>
+          <label class="full">Yawan PIN
+            <input id="quantity" type="number" min="1" value="10">
+          </label>
+        </div>
+        <button id="continueBtn" class="primary wide">Ci gaba</button>
+        <p id="message" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+    <footer>© ME DUTSE TECH · Tsaro da amincin ciniki su ne fifiko.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
