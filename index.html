@@ -3,58 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#064e3b">
-  <title>ME DUTSE TECH | Recharge Card Generator</title>
+  <meta name="theme-color" content="#071f35">
+  <meta name="description" content="ME DUTSE TECH — dandali na reseller e-PIN da recharge card.">
+  <title>ME DUTSE TECH | Reseller Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <div class="brand"><div class="logo">MD</div><div><b>ME DUTSE TECH</b><small>Recharge Card Generator</small></div></div>
-      <div class="welcome"><h1>Barka da zuwa 👋</h1><p>Dandali na sayen e-PIN da samar da katin caji.</p></div>
-    </div>
-  </header>
-  <main class="container main">
-    <div class="notice"><b>Yanayin gwaji:</b> Wannan demo ne kawai. Ba a haɗa GSUBZ API ko biyan kuɗi ba, kuma ba ya samar da PIN na gaske.</div>
-    <section class="wallet card">
-      <div class="wallet-top"><span>Cash Wallet</span><span class="tag">Demo</span></div>
-      <strong class="balance">₦0.00</strong>
-      <div class="actions">
-        <button id="fundBtn" class="primary">+ Saka Kuɗi</button>
-        <button id="historyBtn" class="secondary">Tarihin Wallet</button>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ME DUTSE TECH home">
+        <span class="brand-mark">MD</span>
+        <span class="brand-copy"><b>ME DUTSE TECH</b><small>RESELLER PORTAL</small></span>
+      </a>
+      <div class="side-label">MENU</div>
+      <nav class="side-nav" aria-label="Babban menu">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a class="nav-link" href="#generate"><span class="nav-icon">▣</span> Generate e-PIN</a>
+        <a class="nav-link" href="#orders"><span class="nav-icon">▤</span> Oda nawa</a>
+        <a class="nav-link" href="#wallet"><span class="nav-icon">◉</span> Wallet</a>
+        <a class="nav-link" href="#history"><span class="nav-icon">◷</span> Tarihi</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">?</span><b>Ana buƙatar taimako?</b><p>Ƙungiyar taimako za ta kasance a shirye domin taimaka maka.</p><a href="mailto:support@medutsetech.com">Tuntuɓi mu ↗</a></div>
+        <div class="side-user"><span class="avatar">MD</span><span><b>Reseller Account</b><small>Asusun gwaji</small></span><span class="more">•••</span></div>
       </div>
-    </section>
+    </aside>
 
-    <section class="section">
-      <h2>Zaɓi Network</h2>
-      <div class="network-grid">
-        <div class="network-card"><span class="network-logo mtn">MTN</span><b>MTN</b><small>Recharge PIN</small></div>
-        <div class="network-card"><span class="network-logo airtel">A</span><b>Airtel</b><small>Recharge PIN</small></div>
-        <div class="network-card"><span class="network-logo glo">G</span><b>Glo</b><small>Recharge PIN</small></div>
-        <div class="network-card"><span class="network-logo nine">9</span><b>9mobile</b><small>Recharge PIN</small></div>
-      </div>
-    </section>
+    <main class="main-area" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">MD</span><b>ME DUTSE TECH</b></div>
+        <div class="breadcrumb">Dashboard <span>/</span> <b>Overview</b></div>
+        <div class="top-actions"><button class="icon-btn" type="button" aria-label="Notifications">♧<i></i></button><span class="top-avatar">MD</span><div class="top-user"><b>Reseller</b><small>Asusun gwaji</small></div></div>
+      </header>
 
-    <section class="section">
-      <h2>Samar da Recharge PIN</h2>
-      <div class="card form-card">
-        <div class="fields">
-          <label>Network
-            <select id="network"><option value="mtn">MTN</option><option value="airtel">Airtel</option><option value="glo">Glo</option><option value="9mobile">9mobile</option></select>
-          </label>
-          <label>Darajar PIN
-            <select id="value"><option value="100">₦100</option><option value="200">₦200</option><option value="400">₦400</option><option value="500">₦500</option></select>
-          </label>
-          <label class="full">Yawan PIN
-            <input id="quantity" type="number" min="1" value="10">
-          </label>
+      <div class="page-content">
+        <section class="page-heading">
+          <div><p class="eyebrow">RESELLER DASHBOARD</p><h1>Barka da zuwa <span>ME DUTSE TECH</span></h1><p class="subheading">Ga taƙaitaccen bayanin asusunka da ayyukanka.</p></div>
+          <div class="date-chip">◷ <span id="todayDate">Yau</span></div>
+        </section>
+
+        <div class="demo-alert"><span class="alert-dot"></span><div><b>Yanayin gwaji (Demo)</b><p>Wannan sabon UI ne. Ba a haɗa wallet, biyan kuɗi ko GSUBZ API ba tukuna. Kada a ɗauki bayanan da ke nan a matsayin ma'amala ta gaske.</p></div></div>
+
+        <section class="stats-grid" aria-label="Taƙaitaccen asusu">
+          <article class="stat-card balance-card" id="wallet">
+            <div class="stat-top"><span>Cash Wallet Balance</span><span class="stat-icon wallet-icon">₦</span></div>
+            <div class="stat-value">₦0.00</div><div class="stat-foot"><span class="muted-light">Kuɗin da ke cikin wallet</span><span class="balance-pill">NGN</span></div>
+            <div class="wallet-actions"><button class="btn btn-white" id="fundBtn" type="button">＋ Saka kuɗi</button><button class="btn btn-outline-light" id="walletHistoryBtn" type="button">Tarihi</button></div>
+          </article>
+          <article class="stat-card"><div class="stat-top"><span>Jimillar Oda</span><span class="stat-icon blue-icon">▤</span></div><div class="stat-value dark-value">0</div><div class="stat-foot"><span class="muted">Dukkan odoyinka</span><span class="trend neutral">— 0%</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>PIN da aka samar</span><span class="stat-icon green-icon">✓</span></div><div class="stat-value dark-value">0</div><div class="stat-foot"><span class="muted">Jimillar PIN</span><span class="trend neutral">— 0%</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Ribar Kasuwanci</span><span class="stat-icon gold-icon">↗</span></div><div class="stat-value dark-value">₦0.00</div><div class="stat-foot"><span class="muted">Ribar da aka samu</span><span class="trend neutral">— 0%</span></div></article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel generate-panel" id="generate">
+            <div class="panel-heading"><div><p class="eyebrow">SAYEN E-PIN</p><h2>Generate Recharge PIN</h2><p class="panel-sub">Zaɓi network da adadin katin da kake buƙata.</p></div><span class="secure-chip">⌑ Amintacce</span></div>
+            <div class="field-label">Zaɓi Network</div>
+            <div class="network-options" role="group" aria-label="Zaɓi network">
+              <button class="network-option selected" data-network="mtn" type="button"><span class="network-logo mtn-logo">MTN</span><span><b>MTN</b><small>Y'ello</small></span><span class="radio-dot"></span></button>
+              <button class="network-option" data-network="airtel" type="button"><span class="network-logo airtel-logo">A</span><span><b>Airtel</b><small>Smart connect</small></span><span class="radio-dot"></span></button>
+              <button class="network-option" data-network="glo" type="button"><span class="network-logo glo-logo">G</span><span><b>Glo</b><small>Grandmasters</small></span><span class="radio-dot"></span></button>
+              <button class="network-option" data-network="9mobile" type="button"><span class="network-logo nine-logo">9</span><span><b>9mobile</b><small>Moreblaze</small></span><span class="radio-dot"></span></button>
+            </div>
+            <div class="form-grid">
+              <label class="form-field"><span>Darajar PIN</span><select id="value"><option value="100">₦100</option><option value="200">₦200</option><option value="400">₦400</option><option value="500">₦500</option></select></label>
+              <label class="form-field"><span>Yawan PIN</span><input id="quantity" type="number" min="1" value="10" inputmode="numeric"></label>
+            </div>
+            <div class="order-summary"><span>Jimillar kuɗi</span><b id="totalAmount">₦1,000.00</b></div>
+            <button class="btn btn-primary btn-block" id="continueBtn" type="button">Ci gaba da oda <span>→</span></button>
+            <p class="form-hint">Lura: GSUBZ na buƙatar aƙalla PIN 10 idan darajar PIN ta yi ƙasa da ₦500.</p>
+            <p id="message" class="message" aria-live="polite"></p>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel quick-panel"><div class="panel-heading compact"><div><p class="eyebrow">SAURIN AIKI</p><h2>Quick Actions</h2></div></div><button class="quick-action" id="quickFund" type="button"><span class="quick-icon fund-icon">＋</span><span><b>Saka kuɗi</b><small>Ƙara kuɗi a wallet</small></span><span class="chevron">›</span></button><button class="quick-action" id="quickHistory" type="button"><span class="quick-icon history-icon">◷</span><span><b>Duba tarihin oda</b><small>Oda da PIN ɗinka</small></span><span class="chevron">›</span></button><button class="quick-action" id="quickSupport" type="button"><span class="quick-icon support-icon">?</span><span><b>Taimako</b><small>Tambaya ko matsala</small></span><span class="chevron">›</span></button></section>
+            <section class="panel info-panel"><div class="info-symbol">✦</div><div><b>Kasuwancinka, cikin sauƙi.</b><p>Ka sarrafa oda da wallet ɗinka daga wuri guda. Ana gina sauran ayyukan a hankali domin tabbatar da tsaro.</p></div></section>
+          </aside>
         </div>
-        <button id="continueBtn" class="primary wide">Ci gaba</button>
-        <p id="message" class="message" aria-live="polite"></p>
+
+        <section class="panel recent-panel" id="orders"><div class="panel-heading"><div><p class="eyebrow">AIKI NA ƘARSHE</p><h2>Oda na baya-bayan nan</h2></div><a href="#history" class="view-all" id="viewHistory">Duba dukkan tarihi →</a></div><div class="empty-state"><span class="empty-icon">▤</span><b>Babu oda tukuna</b><p>Da zarar ka yi oda, tarihin zai bayyana a nan.</p></div></section>
+        <footer>© <span id="year"></span> ME DUTSE TECH. An kiyaye haƙƙin mallaka.</footer>
       </div>
-    </section>
-    <footer>© ME DUTSE TECH · Tsaro da amincin ciniki su ne fifiko.</footer>
-  </main>
+    </main>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
