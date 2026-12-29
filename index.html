@@ -61,7 +61,7 @@
       <header class="topbar">
         <div class="mobile-brand"><span class="brand-mark"><img src="assets/logo.svg" alt="ME DUTSE TECH"></span><b>ME DUTSE TECH</b></div>
         <div class="breadcrumb">Dashboard <span>/</span> <b>Overview</b></div>
-        <div class="top-actions"><button class="btn btn-install" id="installAppBtn" type="button" hidden>Install App</button><button class="btn btn-logout" id="logoutBtn" type="button">Sign Out</button><button class="icon-btn" type="button" aria-label="Notifications">♧<i></i></button><button class="top-avatar" id="topAccountMenuToggle" type="button" aria-label="Open account menu" aria-expanded="false">MD</button><div class="account-menu" id="accountMenu" hidden><div class="account-menu-heading">ACCOUNT</div><button type="button" data-account-action="profile">My Profile</button><button type="button" data-account-action="edit">Edit Profile</button><button type="button" data-account-action="settings">Settings</button><button type="button" data-account-action="password">Change Password</button><button type="button" data-account-action="privacy">Privacy Policy</button><button type="button" data-account-action="delete" class="account-menu-danger">Delete Account</button></div><div class="top-user"><b>Reseller</b><small>Test account</small></div></div>
+        <div class="top-actions"><button class="btn btn-install" id="installAppBtn" type="button" hidden>Install App</button><button class="btn btn-outline-dark" id="refreshAppBtn" type="button" aria-label="Refresh application">Refresh</button><button class="btn btn-logout" id="logoutBtn" type="button">Sign Out</button><button class="icon-btn" type="button" aria-label="Notifications">♧<i></i></button><button class="top-avatar" id="topAccountMenuToggle" type="button" aria-label="Open account menu" aria-expanded="false">MD</button><div class="account-menu" id="accountMenu" hidden><div class="account-menu-heading">ACCOUNT</div><button type="button" data-account-action="profile">My Profile</button><button type="button" data-account-action="edit">Edit Profile</button><button type="button" data-account-action="settings">Settings</button><button type="button" data-account-action="password">Change Password</button><button type="button" data-account-action="privacy">Privacy Policy</button><button type="button" data-account-action="delete" class="account-menu-danger">Delete Account</button></div><div class="top-user"><b>Reseller</b><small>Test account</small></div></div>
       </header>
 
       <div class="page-content">
@@ -181,7 +181,7 @@
     (function(){
       function loadApp(){
         var app=document.createElement("script");
-        app.src="app.js";
+        app.src="app.js?v=20261229-refresh1";app.onerror=function(){var loader=document.getElementById("appLoading");if(loader)loader.innerHTML="<b>ME DUTSE TECH</b><small>The app could not finish loading. Check your internet and tap Refresh.</small><button type=\"button\" onclick=\"location.reload()\">Refresh</button>";};
         document.body.appendChild(app);
       }
       function loadFallback(){
