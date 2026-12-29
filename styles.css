@@ -114,6 +114,12 @@ footer{display:none!important}
 .app-shell.admin-mode .sidebar .help-card{background:#15384a;border-color:#285064}
 .app-shell.admin-mode .sidebar .help-card b,.app-shell.admin-mode .sidebar .help-card p{color:#d8e6eb}
 .app-shell.admin-mode .sidebar .help-card a{color:#8ee0bb}
+
+/* Admin dashboard must not expose reseller self-service account controls. */
+.app-shell.admin-mode #accountMenu,
+.app-shell.admin-mode #topAccountMenuToggle,
+.app-shell.admin-mode #sideAccountMenuToggle{display:none!important}
+
 @media(max-width:760px){
  .app-shell .sidebar{display:none}
  .app-shell.admin-mode .page-heading{padding:17px 15px;border-radius:12px}
