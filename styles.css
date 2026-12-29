@@ -52,3 +52,9 @@ img,svg,video,canvas{max-width:100%}
 .app-shell.admin-mode .demo-alert[hidden],.app-shell.admin-mode .stats-grid[hidden],.app-shell.admin-mode .content-grid[hidden],.app-shell.admin-mode #fundingPanel[hidden],.app-shell.admin-mode #orders[hidden]{display:none!important}
 .app-shell.admin-mode .side-nav .nav-link[hidden]{display:none!important}
 .app-shell.admin-mode .page-content{max-width:1180px}
+
+/* Session restore screen */
+.app-loading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f5f8fb;color:#17364d;font-family:"DM Sans",Arial,sans-serif}
+.app-loading .brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#12b879,#078354);color:#fff;font-weight:800}
+.app-loading b{font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.4px}
+.app-loading small{font-size:11px;color:#718496}
