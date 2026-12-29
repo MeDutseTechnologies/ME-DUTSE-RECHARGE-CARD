@@ -18,7 +18,7 @@ function showPendingApproval(){$(".app-shell").hidden=true;$("#authScreen").hidd
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function updateDashboard(p,w,orders){$(".balance-card .stat-value").textContent=naira(w?.balance||0);const c=document.querySelectorAll(".stats-grid .stat-card");c[1].querySelector(".stat-value").textContent=orders.length;c[2].querySelector(".stat-value").textContent=orders.reduce((n,o)=>n+Number(o.delivered_quantity||0),0);c[3].querySelector(".stat-value").textContent=naira(0);const name=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||"Reseller";$(".side-user b").textContent=name;$(".side-user small").textContent=p.phone||"";$(".top-user b").textContent=name;$(".top-user small").textContent="Account: "+p.account_status;$(".top-avatar").textContent=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();const list=$(".recent-panel .empty-state");if(orders.length){list.innerHTML=orders.slice(0,8).map(o=>`<div class="order-row"><span><b>${safe(o.network.toUpperCase())} ₦${safe(o.denomination)}</b><small>${safe(o.quantity)} PIN · ${new Date(o.created_at).toLocaleString("en-NG")}</small></span><span class="order-meta"><b>${naira(o.total_amount)}</b><small>${safe(o.status)}</small><button class="print-voucher" data-order-id="${safe(o.id)}" type="button">Print / Save PDF</button></span></div>`).join("");list.querySelectorAll(".print-voucher").forEach(b=>b.addEventListener("click",()=>printOrderVoucher(b.dataset.orderId)))}else list.innerHTML='<span class="empty-icon">▤</span><b>No orders yet</b><p>Your recent orders will appear here.</p>'}
 function resetDashboardMode(){const shell=$(".app-shell");shell.classList.remove("admin-mode");shell.classList.add("customer-mode");document.querySelectorAll(".admin-only-nav").forEach(a=>a.remove());document.querySelectorAll(".side-nav .nav-link").forEach(a=>a.hidden=false);$(".demo-alert").hidden=false;$(".stats-grid").hidden=false;$(".content-grid").hidden=false;$("#fundingPanel").hidden=true;$("#orders").hidden=false;$("#adminFundingPanel").hidden=true;$("#adminAccountsPanel").hidden=true;$("#adminAnalyticsPanel").hidden=true;$("#adminTransactionsPanel").hidden=true;$("#transactionHistoryPanel").hidden=true;$("#myProfile").hidden=true;document.querySelectorAll(".admin-module-placeholder").forEach(x=>x.hidden=true);$("#adminPricingShortcut").hidden=true;$("#networkPricingPanel").hidden=true;$(".page-heading .eyebrow").textContent="RESELLER DASHBOARD";$(".page-heading h1").innerHTML="Welcome to <span>ME DUTSE TECH</span>";$(".page-heading .subheading").textContent="Here is a summary of your account and activity.";}
-async function loadDashboard(user){currentUser=user;resetDashboardMode();const [{data:p,error:pe},{data:w,error:we},{data:o,error:oe},{data:r,error:re}]=await withTimeout(Promise.all([db.from("profiles").select("id,first_name,surname,full_name,phone,account_status").eq("id",user.id).single(),db.from("wallets").select("balance,currency").eq("user_id",user.id).maybeSingle(),db.from("orders").select("id,network,denomination,quantity,total_amount,status,delivered_quantity,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30),db.from("admin_roles").select("role").eq("user_id",user.id)]));if(pe){$("#appLoading")?.remove();$("#authScreen").hidden=false;return showAuthMessage("Unable to load your account profile. Please sign in again or contact support.",true)}currentProfile=p;if(re){$("#appLoading")?.remove();$(".app-shell").hidden=true;$("#authScreen").hidden=false;return showAuthMessage("Unable to verify account permissions. Check your connection and try again.",true)}currentIsAdmin=!!(r&&r.length);currentAdminRole=(r||[]).some(x=>x.role==="super_admin")?"Super Admin":((r||[])[0]?.role==="admin"?"Admin":"Staff Admin");currentCanManageAccounts=!!(r||[]).some(x=>["super_admin","admin"].includes(x.role));if(p.account_status==="suspended"&&!currentIsAdmin){await db.auth.signOut();currentUser=null;$("#authScreen").hidden=false;return showAuthMessage("Your reseller account is suspended. Please contact ME DUTSE TECH support.",true)}$("#authScreen").hidden=true;$(".app-shell").hidden=false;updateDashboard(p,w||{balance:0},o||[]);$("#adminFundingPanel").hidden=!currentIsAdmin;$("#adminAccountsPanel").hidden=!currentCanManageAccounts;if(currentIsAdmin){configureAdminDashboard();$(".page-heading .eyebrow").textContent="ADMIN DASHBOARD";$(".page-heading h1").innerHTML="Welcome to <span>ME DUTSE TECH ADMIN</span>";$(".page-heading .subheading").textContent="Manage reseller accounts, wallet funding and portal operations.";await loadAdminFunding();await loadAdminAnalytics();await loadAdminTransactions();if(currentCanManageAccounts)await loadAdminAccounts();await loadAdminPricing()}if(we)showMessage("Wallet information is temporarily unavailable.",true);if(oe)showMessage("Your account is connected, but order history could not be loaded.",true);$("#appLoading")?.remove()}
+async function loadDashboard(user){currentUser=user;resetDashboardMode();const [{data:p,error:pe},{data:w,error:we},{data:o,error:oe},{data:r,error:re}]=await withTimeout(Promise.all([db.from("profiles").select("id,first_name,surname,full_name,phone,account_status").eq("id",user.id).single(),db.from("wallets").select("balance,currency").eq("user_id",user.id).maybeSingle(),db.from("orders").select("id,network,denomination,quantity,total_amount,status,delivered_quantity,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30),db.from("admin_roles").select("role").eq("user_id",user.id)]));if(pe){$("#appLoading")?.remove();$("#authScreen").hidden=false;return showAuthMessage("Unable to load your account profile. Please sign in again or contact support.",true)}currentProfile=p;if(re){$("#appLoading")?.remove();$(".app-shell").hidden=true;$("#authScreen").hidden=false;return showAuthMessage("Unable to verify account permissions. Check your connection and try again.",true)}currentIsAdmin=!!(r&&r.length);currentAdminRole=(r||[]).some(x=>x.role==="super_admin")?"Super Admin":((r||[])[0]?.role==="admin"?"Admin":"Staff Admin");currentCanManageAccounts=!!(r||[]).some(x=>["super_admin","admin"].includes(x.role));if(p.account_status==="suspended"&&!currentIsAdmin){await db.auth.signOut();currentUser=null;$("#authScreen").hidden=false;return showAuthMessage("Your reseller account is suspended. Please contact ME DUTSE TECH support.",true)}$("#authScreen").hidden=true;$(".app-shell").hidden=false;updateDashboard(p,w||{balance:0},o||[]);$("#adminFundingPanel").hidden=!currentIsAdmin;$("#adminAccountsPanel").hidden=!currentCanManageAccounts;if(currentIsAdmin){configureAdminDashboard();$(".page-heading .eyebrow").textContent="ADMIN DASHBOARD";$(".page-heading h1").innerHTML="Welcome to <span>ME DUTSE TECH ADMIN</span>";$(".page-heading .subheading").textContent="Manage reseller accounts, wallet funding and portal operations.";await loadAdminFunding();await loadAdminAnalytics();await loadAdminTransactions();if(currentCanManageAccounts){await loadAdminAccounts();await loadAdminCustomers()}await loadAdminOrders();await loadGsubzBalance();await loadAdminRoles();await loadAdminAuditLogs();await loadSecurityChecks();await loadAdminPricing()}if(we)showMessage("Wallet information is temporarily unavailable.",true);if(oe)showMessage("Your account is connected, but order history could not be loaded.",true);$("#appLoading")?.remove()}
 function configureAdminDashboard(){toggleAccountMenu(false);document.querySelector(".app-shell").classList.add("admin-mode");$(".side-user b").textContent=currentAdminRole;$(".side-user small").textContent=currentUser?.phone||"Administrator account";$(".top-user b").textContent=currentAdminRole;$(".top-user small").textContent="Administration";$(".top-avatar").textContent="AD";document.querySelectorAll(".side-nav .nav-link").forEach(a=>{a.hidden=true});const nav=$(".side-nav");const items=[["#adminDashboard","Dashboard"],["#adminTransactionsPanel","Transaction History"],["#adminAccountsPanel","Reseller Accounts"],["#customerManagementPanel","Customer Management"],["#ordersManagementPanel","Orders Management"],["#adminFundingPanel","Wallet & Funding"],["#adminAnalyticsPanel","Profit & Sales Analytics"],["#networkPricingPanel","Network & Pricing"],["#supplierManagementPanel","Supplier Management"],["#reportsExportPanel","Reports & Export"],["#adminRolesPanel","Admin Roles"],["#auditLogsPanel","Audit Logs"],["#securitySettingsPanel","Security & Settings"]];items.forEach(([href,label])=>{let a=nav.querySelector('a[href="'+href+'"]');if(!a){a=document.createElement("a");a.className="nav-link admin-only-nav";a.href=href;a.innerHTML='<span class="nav-icon">▤</span> '+label;nav.append(a)}a.hidden=false});document.querySelectorAll(".demo-alert,.stats-grid,.content-grid,#fundingPanel,#orders").forEach(el=>el.hidden=true);$("#adminAccountsPanel").hidden=false;$("#adminFundingPanel").hidden=false;$("#adminAnalyticsPanel").hidden=false;$("#adminTransactionsPanel").hidden=false;$("#transactionHistoryPanel").hidden=true;document.querySelectorAll(".admin-module-placeholder").forEach(x=>x.hidden=false);$("#adminPricingShortcut").hidden=false;$("#networkPricingPanel").hidden=true;$("#myProfile").hidden=true;$("#sideAccountMenuToggle").hidden=false}
 async function refreshSession(){try{const {data:{session},error}=await withTimeout(db.auth.getSession(),15000);if(error)throw error;if(session?.user){await loadDashboard(session.user)}else{$("#appLoading")?.remove();$("#authScreen").hidden=false;$(".app-shell").hidden=true}}catch(e){$("#appLoading")?.remove();$(".app-shell").hidden=true;$("#authScreen").hidden=false;showAuthMessage(e?.message?.includes("timed out")?"Connection is taking too long. Check your internet, then reload the page.":"Unable to restore your session. Please sign in again.",true)}}
 $("#loginTab").addEventListener("click",()=>setAuthMode("login"));$("#signupTab").addEventListener("click",()=>setAuthMode("signup"));
@@ -88,6 +88,94 @@ $("#refreshAccounts").addEventListener("click",loadAdminAccounts);document.query
 $("#refreshFunding").addEventListener("click",loadAdminFunding);$("#refreshPricing").addEventListener("click",loadAdminPricing);
 document.addEventListener("click",e=>{const a=e.target.closest("a.admin-only-nav");if(!a)return;const target=document.querySelector(a.getAttribute("href"));if(target){e.preventDefault();if(target.id==="networkPricingPanel")target.hidden=false;target.scrollIntoView({behavior:"smooth",block:"start"})}});$("#openPricingPanel").addEventListener("click",()=>{$("#networkPricingPanel").hidden=false;$("#networkPricingPanel").scrollIntoView({behavior:"smooth",block:"start"})});$("#closePricingPanel").addEventListener("click",()=>{$("#networkPricingPanel").hidden=true;$("#adminPricingShortcut").scrollIntoView({behavior:"smooth",block:"center"})});
 
+
+async function loadAdminCustomers(){
+ if(!currentCanManageAccounts)return;
+ const host=$("#adminCustomerDirectory");host.innerHTML="<p>Loading reseller directory...</p>";
+ const {data,error}=await db.from("profiles").select("id,first_name,surname,full_name,phone,account_status,created_at").order("created_at",{ascending:false}).limit(1000);
+ if(error){host.textContent="Unable to load customers: "+error.message;return}
+ window.adminCustomerRows=data||[];renderAdminCustomers();
+}
+function renderAdminCustomers(){
+ const host=$("#adminCustomerDirectory"),term=($("#customerSearch")?.value||"").trim().toLowerCase();
+ const rows=(window.adminCustomerRows||[]).filter(u=>[u.first_name,u.surname,u.full_name,u.phone].join(" ").toLowerCase().includes(term));
+ $("#customerCount").textContent=rows.length+" customers";
+ if(!rows.length){host.innerHTML="<p>No matching reseller accounts.</p>";return}
+ host.innerHTML=rows.map(u=>{const name=[u.first_name,u.surname].filter(Boolean).join(" ")||u.full_name||"Reseller";return '<article class="admin-data-row"><div class="admin-data-main"><b>'+safe(name)+'</b><small>'+safe(u.phone||"No phone")+' · '+safe(u.account_status)+' · '+new Date(u.created_at).toLocaleDateString("en-NG")+'</small></div><span class="admin-status-pill">'+safe(u.account_status)+'</span><button class="btn btn-outline-dark customer-status-action" data-id="'+safe(u.id)+'" data-status="'+(u.account_status==="suspended"?"approved":"suspended")+'">'+(u.account_status==="suspended"?"Restore":"Suspend")+'</button></article>'}).join("");
+ host.querySelectorAll(".customer-status-action").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Confirm "+b.textContent.toLowerCase()+" this reseller?"))return;b.disabled=true;const {error}=await db.from("profiles").update({account_status:b.dataset.status}).eq("id",b.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false;return}await loadAdminCustomers();await loadAdminAccounts();await loadAdminAuditLogs()}));
+}
+async function loadAdminOrders(){
+ if(!currentIsAdmin)return;const host=$("#adminOrdersList");host.innerHTML="<p>Loading orders...</p>";
+ const {data,error}=await db.from("orders").select("id,user_id,network,denomination,quantity,total_amount,status,delivered_quantity,supplier_order_id,created_at").order("created_at",{ascending:false}).limit(500);
+ if(error){host.textContent="Unable to load orders: "+error.message;return}
+ const ids=[...new Set((data||[]).map(x=>x.user_id))];const {data:profiles,error:pe}=ids.length?await db.from("profiles").select("id,full_name,first_name,surname,phone").in("id",ids):{data:[],error:null};
+ if(pe){host.textContent="Unable to load reseller details: "+pe.message;return}
+ const pm=new Map((profiles||[]).map(x=>[x.id,x]));window.adminOrderRows=(data||[]).map(o=>({...o,profile:pm.get(o.user_id)||{}}));renderAdminOrders();
+}
+function renderAdminOrders(){
+ const host=$("#adminOrdersList"),term=($("#orderSearch")?.value||"").toLowerCase(),status=$("#orderStatusFilter")?.value||"";
+ const rows=(window.adminOrderRows||[]).filter(o=>(!status||o.status===status)&&[o.id,o.network,o.supplier_order_id,o.profile.phone,o.profile.full_name].join(" ").toLowerCase().includes(term));
+ if(!rows.length){host.innerHTML="<p>No orders match this filter.</p>";return}
+ host.innerHTML=rows.map(o=>{const p=o.profile,n=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||p.phone||"Reseller";return '<article class="admin-data-row"><div class="admin-data-main"><b>'+safe((o.network||"").toUpperCase())+' ₦'+safe(o.denomination)+' · '+safe(o.quantity)+' PINs</b><small>'+safe(n)+' · '+safe(p.phone||"")+'</small><small>Order '+safe(o.id.slice(0,8))+' · '+new Date(o.created_at).toLocaleString("en-NG")+'</small><small>Delivered '+safe(o.delivered_quantity)+'/'+safe(o.quantity)+' · Supplier ref: '+safe(o.supplier_order_id||"—")+'</small></div><div class="admin-order-side"><b>'+naira(o.total_amount)+'</b><span class="admin-status-pill">'+safe(o.status)+'</span></div></article>'}).join("");
+}
+async function loadGsubzBalance(){
+ if(!currentIsAdmin)return;const value=$("#gsubzBalanceValue"),meta=$("#gsubzBalanceMeta"),status=$("#gsubzConnectionStatus");
+ value.textContent="Checking...";status.textContent="Connecting";
+ const {data,error}=await db.functions.invoke("gsubz-wallet-balance",{body:{}});
+ if(error||data?.error){value.textContent="Unavailable";meta.textContent=data?.error||error?.message||"Balance check failed.";status.textContent="Connection issue";return}
+ value.textContent=naira(data.balance);meta.textContent="Last checked "+new Date(data.checked_at).toLocaleString("en-NG");status.textContent="Connected";
+}
+function downloadAdminCsv(filename,rows,columns){
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv=[columns.map(x=>quote(x[1])).join(","),...rows.map(row=>columns.map(x=>quote(row[x[0]])).join(","))].join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $("#reportExportMessage").textContent=rows.length+" records exported to "+filename;
+}
+async function exportAdminReport(kind){
+ $("#reportExportMessage").textContent="Preparing report...";
+ let table,columns,filename;
+ if(kind==="orders"){table="orders";columns=[["id","Order ID"],["user_id","Reseller ID"],["network","Network"],["denomination","Denomination"],["quantity","Quantity"],["delivered_quantity","Delivered"],["total_amount","Total Amount"],["status","Status"],["supplier_order_id","Supplier Reference"],["created_at","Date"]];filename="me-dutse-orders.csv"}
+ else if(kind==="wallet"){table="wallet_transactions";columns=[["id","Transaction ID"],["user_id","Reseller ID"],["transaction_type","Type"],["amount","Amount"],["status","Status"],["reference","Reference"],["description","Description"],["created_at","Date"]];filename="me-dutse-wallet-transactions.csv"}
+ else{table="profiles";columns=[["id","User ID"],["first_name","First Name"],["surname","Surname"],["full_name","Full Name"],["phone","Phone"],["account_status","Status"],["created_at","Registered"]];filename="me-dutse-resellers.csv"}
+ const {data,error}=await db.from(table).select(columns.map(x=>x[0]).join(",")).order("created_at",{ascending:false}).limit(5000);
+ if(error){$("#reportExportMessage").textContent="Export failed: "+error.message;return}
+ downloadAdminCsv(filename,data||[],columns);
+}
+async function loadAdminRoles(){
+ const host=$("#adminRolesList");host.innerHTML="<p>Loading administrator directory...</p>";
+ const {data,error}=await db.rpc("admin_list_roles");
+ if(error){host.textContent="Unable to load administrator roles: "+error.message;return}
+ host.innerHTML=(data||[]).map(x=>'<article class="admin-data-row"><div class="admin-data-main"><b>'+safe(x.full_name||"Administrator")+'</b><small>'+safe(x.phone||x.user_id)+' · '+safe(x.user_id)+'</small></div><span class="admin-status-pill">'+safe(x.role)+'</span></article>').join("")||"<p>No administrator roles found.</p>";
+ const can=currentAdminRole==="Super Admin";$("#grantAdminRole").disabled=!can;$("#revokeAdminRole").disabled=!can;$("#adminRoleMessage").textContent=can?"Super Admin access: role changes are enabled and recorded.":"Read-only access. Only Super Admin can grant or revoke roles.";
+}
+async function changeAdminRole(action){
+ if(currentAdminRole!=="Super Admin"){alert("Only Super Admin can manage roles.");return}
+ const userId=$("#roleTargetUser").value.trim(),role=$("#roleTargetType").value;
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)){alert("Enter a valid user UUID.");return}
+ if(!confirm((action==="grant"?"Grant ":"Revoke ")+role+" role for this user?"))return;
+ const {data,error}=await db.rpc("admin_manage_role",{p_user_id:userId,p_role:role,p_action:action});
+ if(error){alert("Role update failed: "+error.message);return}
+ $("#adminRoleMessage").textContent="Role updated successfully.";await loadAdminRoles();await loadAdminAuditLogs();
+}
+async function loadAdminAuditLogs(){
+ const host=$("#adminAuditLogs");host.innerHTML="<p>Loading audit events...</p>";
+ const {data,error}=await db.from("audit_logs").select("id,actor_id,action,target_table,target_id,details,created_at").order("created_at",{ascending:false}).limit(200);
+ if(error){host.textContent="Unable to load audit logs: "+error.message;return}
+ host.innerHTML=(data||[]).map(x=>'<article class="admin-data-row"><div class="admin-data-main"><b>'+safe(x.action)+'</b><small>'+safe(x.target_table||"system")+' · '+safe(x.target_id||"—")+'</small><small>'+new Date(x.created_at).toLocaleString("en-NG")+' · Actor '+safe(x.actor_id||"system")+'</small><small>'+safe(JSON.stringify(x.details||{}))+'</small></div></article>').join("")||"<p>No audit events recorded yet.</p>";
+}
+async function loadSecurityChecks(){
+ const host=$("#securityChecksList");host.innerHTML="<p>Checking security configuration...</p>";
+ const [session,role,orders]=await Promise.all([db.auth.getSession(),db.from("admin_roles").select("role").eq("user_id",currentUser.id),db.from("orders").select("id",{count:"exact",head:true})]);
+ const checks=[["Authenticated session",!!session.data?.session],["Administrator role verified",!role.error&&!!role.data?.length],["Database access",!orders.error],["GSUBZ secret isolation","Server-side only"],["Supplier balance endpoint","Protected by user JWT and admin role"],["Wallet order processing","Server-side atomic debit and settlement"]];
+ host.innerHTML=checks.map(([label,ok])=>'<div class="security-check-row"><span>'+safe(label)+'</span><b class="'+(ok===true?"good":"neutral")+'">'+(ok===true?"Passed":ok===false?"Check failed":safe(ok))+'</b></div>').join("");
+}
+$("#refreshCustomers").addEventListener("click",loadAdminCustomers);$("#customerSearch").addEventListener("input",renderAdminCustomers);
+$("#refreshOrdersAdmin").addEventListener("click",loadAdminOrders);$("#orderSearch").addEventListener("input",renderAdminOrders);$("#orderStatusFilter").addEventListener("change",renderAdminOrders);
+$("#refreshGsubzBalance").addEventListener("click",loadGsubzBalance);
+$("#exportOrdersCsv").addEventListener("click",()=>exportAdminReport("orders"));$("#exportWalletCsv").addEventListener("click",()=>exportAdminReport("wallet"));$("#exportCustomersCsv").addEventListener("click",()=>exportAdminReport("customers"));
+$("#refreshAdminRoles").addEventListener("click",loadAdminRoles);$("#grantAdminRole").addEventListener("click",()=>changeAdminRole("grant"));$("#revokeAdminRole").addEventListener("click",()=>changeAdminRole("revoke"));
+$("#refreshAuditLogs").addEventListener("click",loadAdminAuditLogs);$("#refreshSecurityStatus").addEventListener("click",loadSecurityChecks);
+
 async function printOrderVoucher(id){
   showMessage("Preparing individual recharge cards...");
   const {data:o,error:oe}=await db.from("orders").select("id,network,denomination,quantity,status,delivered_quantity,created_at").eq("id",id).single();
@@ -117,23 +205,23 @@ async function printOrderVoucher(id){
     body{background:#edf2f4}
     .print-head{display:flex;justify-content:space-between;align-items:center;gap:3mm;margin:0 0 3mm;padding:0 0 2mm;border-bottom:1px solid #ccd8df;font-size:7px;color:#526779}
     .print-head b{font-size:10px;color:#123b36;letter-spacing:.2px}
-    .voucher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2mm}
-    .voucher-card{height:36mm;min-width:0;position:relative;overflow:hidden;border:1px solid #c5d0d7;border-left:2.2mm solid var(--network);border-radius:1.5mm;background:#fff!important;padding:1.8mm 2mm;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
+    .voucher-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5mm}
+    .voucher-card{height:25mm;min-width:0;position:relative;overflow:hidden;border:1px solid #c5d0d7;border-left:1.5mm solid var(--network);border-radius:1.5mm;background:#fff!important;padding:1.1mm 1.2mm;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
     .card-top{display:flex;align-items:center;justify-content:space-between;gap:1mm;padding-left:.3mm}
-    .brand{display:flex;align-items:center;gap:1mm}.brand-symbol{width:5.5mm;height:5.5mm;flex:0 0 5.5mm;border-radius:1mm;background:#087b58!important;color:#fff!important;display:grid;place-items:center;font-size:6.5px;font-weight:900}
-    .brand b,.brand small{display:block}.brand b{font-size:7.5px;letter-spacing:.1px;color:#102e42}.brand small{font-size:5px;color:#526779;margin-top:.3mm;letter-spacing:.15px}
+    .brand{display:flex;align-items:center;gap:1mm}.brand-symbol{width:4mm;height:4mm;flex:0 0 4mm;border-radius:1mm;background:#087b58!important;color:#fff!important;display:grid;place-items:center;font-size:5px;font-weight:900}
+    .brand b,.brand small{display:block}.brand b{font-size:6px;letter-spacing:0;color:#102e42}.brand small{font-size:4px;color:#526779;margin-top:.3mm;letter-spacing:.15px}
     .network{background:var(--network)!important;color:var(--network-ink)!important;border:1px solid var(--network);font-size:6.5px;font-weight:900;padding:.7mm 1.6mm;border-radius:8mm}
     .value-row{display:flex;align-items:end;justify-content:space-between;margin:1.1mm 0 .7mm;padding-left:.3mm}
-    .value-row small,.pin-label,.card-bottom small{display:block;color:#536779;font-size:5.2px;font-weight:800;letter-spacing:.25px}
-    .value-row strong{display:block;font-size:12px;line-height:1;color:#102e42}
+    .value-row small,.pin-label,.card-bottom small{display:block;color:#536779;font-size:4px;font-weight:800;letter-spacing:.25px}
+    .value-row strong{display:block;font-size:9px;line-height:1;color:#102e42}
     .card-no{font-size:5.2px;color:#40586a;font-weight:700}
     .pin-label{padding-left:.3mm}
-    .pin-code{margin:.5mm 0 .7mm;padding:.8mm 1mm;background:#f0f7f3!important;border:1px solid #c8dfd2;border-radius:.8mm;font:900 12px/1 "Courier New",monospace;letter-spacing:.65px;text-align:center;color:#063d2e!important;white-space:nowrap}
-    .card-bottom{display:flex;justify-content:space-between;gap:1mm;padding-left:.3mm}.card-bottom>div{min-width:0;flex:1}.card-bottom b{display:block;font-size:5.5px;color:#1d3547;margin-top:.4mm;overflow-wrap:anywhere}
+    .pin-code{margin:.5mm 0 .7mm;padding:.8mm 1mm;background:#f0f7f3!important;border:1px solid #c8dfd2;border-radius:.8mm;font:900 9px/1 "Courier New",monospace;letter-spacing:.65px;text-align:center;color:#063d2e!important;white-space:nowrap}
+    .card-bottom{display:flex;justify-content:space-between;gap:1mm;padding-left:.3mm}.card-bottom>div{min-width:0;flex:1}.card-bottom b{display:block;font-size:4px;color:#1d3547;margin-top:.4mm;overflow-wrap:anywhere}
     .card-bottom .date{text-align:right}
-    .instruction{margin-top:auto;padding:.65mm .8mm;background:#edf2f5!important;border-radius:.7mm;font-size:5.4px;color:#263f50;text-align:center}
-    .instruction b{color:#075f43;font-family:"Courier New",monospace;font-size:5.8px}
-    .card-footer{display:flex;justify-content:space-between;gap:1mm;margin-top:.5mm;padding-left:.3mm;color:#526779;font-size:4.8px}
+    .instruction{margin-top:auto;padding:.65mm .8mm;background:#edf2f5!important;border-radius:.7mm;font-size:4px;color:#263f50;text-align:center}
+    .instruction b{color:#075f43;font-family:"Courier New",monospace;font-size:4.3px}
+    .card-footer{display:flex;justify-content:space-between;gap:1mm;margin-top:.5mm;padding-left:.3mm;color:#526779;font-size:3.6px}
     .print-actions{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:10px;padding:10px;background:#102b40}
     .print-actions button{border:0;border-radius:7px;padding:9px 16px;background:#0c9a69;color:#fff;font-weight:700}
     .print-actions button:last-child{background:#526575}
