@@ -111,30 +111,34 @@ async function printOrderVoucher(id){
   const w=window.open("","_blank");
   if(!w){showMessage("Allow pop-ups to print or save these cards as PDF.",true);return}
   w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ME DUTSE TECH Recharge Cards</title><style>
-    @page{size:A4 portrait;margin:8mm}
-    *{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#132b3c}
-    body{background:#eef2f4}.print-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 5mm;padding:0 0 3mm;border-bottom:1px solid #d8e1e6;font-size:9px;color:#536879}
-    .print-head b{font-size:12px;color:#123b36}.voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
-    .voucher-card{height:49mm;min-width:0;position:relative;overflow:hidden;border:1px dashed #aab8c1;border-radius:3mm;background:#fff;padding:3mm 3.5mm;display:flex;flex-direction:column;box-shadow:0 1mm 2mm #102b4010;break-inside:avoid;page-break-inside:avoid}
-    .voucher-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2mm;background:var(--network)}
-    .card-top{display:flex;align-items:center;justify-content:space-between;gap:3mm;padding-left:1mm}
-    .brand{display:flex;align-items:center;gap:2mm}.brand-symbol{width:8mm;height:8mm;border-radius:2mm;background:#0a7955;color:white;display:grid;place-items:center;font-size:9px;font-weight:900}
-    .brand b,.brand small{display:block}.brand b{font-size:10px;letter-spacing:.2px}.brand small{font-size:6px;color:#72818d;margin-top:1px;letter-spacing:.5px}
-    .network{background:var(--network);color:var(--network-ink);font-size:8px;font-weight:900;padding:1.5mm 3mm;border-radius:10mm}
-    .value-row{display:flex;align-items:end;justify-content:space-between;margin:2.2mm 0 1.5mm;padding-left:1mm}
-    .value-row small,.pin-label,.card-bottom small{display:block;color:#72818d;font-size:6px;font-weight:800;letter-spacing:.7px}
-    .value-row strong{display:block;font-size:15px;line-height:1.1;color:#102e42}
-    .card-no{font-size:6px;color:#71818d;font-weight:700}
-    .pin-label{padding-left:1mm}.pin-code{margin:1mm 0 1.5mm;padding:1.6mm 2mm;background:#f2f7f5;border:1px solid #dcebe3;border-radius:1.5mm;font:900 15px/1.1 "Courier New",monospace;letter-spacing:1.5px;text-align:center;color:#073d30;white-space:nowrap}
-    .card-bottom{display:flex;justify-content:space-between;gap:2mm;padding-left:1mm}.card-bottom>div{min-width:0}.card-bottom b{display:block;font-size:6.5px;color:#243d4e;margin-top:1mm;overflow-wrap:anywhere}
-    .card-bottom .date{text-align:right}.instruction{margin-top:auto;padding:1.4mm 1.5mm;background:#f5f7f8;border-radius:1mm;font-size:7px;color:#435968;text-align:center}
-    .instruction b{color:#08784f;font-family:"Courier New",monospace}
-    .card-footer{display:flex;justify-content:space-between;gap:2mm;margin-top:1.2mm;padding-left:1mm;color:#87949d;font-size:5.5px}
-    .print-actions{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:10px;padding:12px;background:#102b40}
+    @page{size:A4 portrait;margin:7mm}
+    *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#142b3b}
+    body{background:#edf2f4}
+    .print-head{display:flex;justify-content:space-between;align-items:center;gap:4mm;margin:0 0 4mm;padding:0 0 2.5mm;border-bottom:1px solid #ccd8df;font-size:8px;color:#526779}
+    .print-head b{font-size:11px;color:#123b36;letter-spacing:.25px}
+    .voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}
+    .voucher-card{height:43mm;min-width:0;position:relative;overflow:hidden;border:1px solid #c5d0d7;border-left:3mm solid var(--network);border-radius:2mm;background:#fff!important;padding:2.5mm 3mm;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:2mm;padding-left:.5mm}
+    .brand{display:flex;align-items:center;gap:1.8mm}.brand-symbol{width:7mm;height:7mm;flex:0 0 7mm;border-radius:1.5mm;background:#087b58!important;color:#fff!important;display:grid;place-items:center;font-size:8px;font-weight:900}
+    .brand b,.brand small{display:block}.brand b{font-size:9px;letter-spacing:.2px;color:#102e42}.brand small{font-size:6.5px;color:#526779;margin-top:.5mm;letter-spacing:.35px}
+    .network{background:var(--network)!important;color:var(--network-ink)!important;border:1px solid var(--network);font-size:8px;font-weight:900;padding:1.2mm 2.5mm;border-radius:10mm}
+    .value-row{display:flex;align-items:end;justify-content:space-between;margin:1.8mm 0 1.2mm;padding-left:.5mm}
+    .value-row small,.pin-label,.card-bottom small{display:block;color:#536779;font-size:7px;font-weight:800;letter-spacing:.45px}
+    .value-row strong{display:block;font-size:16px;line-height:1.05;color:#102e42}
+    .card-no{font-size:7px;color:#40586a;font-weight:700}
+    .pin-label{padding-left:.5mm}
+    .pin-code{margin:.8mm 0 1.2mm;padding:1.3mm 2mm;background:#f0f7f3!important;border:1px solid #c8dfd2;border-radius:1.2mm;font:900 17px/1.05 "Courier New",monospace;letter-spacing:1.4px;text-align:center;color:#063d2e!important;white-space:nowrap}
+    .card-bottom{display:flex;justify-content:space-between;gap:2mm;padding-left:.5mm}.card-bottom>div{min-width:0;flex:1}.card-bottom b{display:block;font-size:7.5px;color:#1d3547;margin-top:.7mm;overflow-wrap:anywhere}
+    .card-bottom .date{text-align:right}
+    .instruction{margin-top:auto;padding:1.1mm 1.2mm;background:#edf2f5!important;border-radius:1mm;font-size:7.5px;color:#263f50;text-align:center}
+    .instruction b{color:#075f43;font-family:"Courier New",monospace;font-size:8px}
+    .card-footer{display:flex;justify-content:space-between;gap:2mm;margin-top:1mm;padding-left:.5mm;color:#526779;font-size:6.5px}
+    .print-actions{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:10px;padding:11px;background:#102b40}
     .print-actions button{border:0;border-radius:7px;padding:10px 18px;background:#0c9a69;color:#fff;font-weight:700}
     .print-actions button:last-child{background:#526575}
-    @media screen{body{padding:12px}.voucher-grid{max-width:190mm;margin:auto}.print-head{max-width:190mm;margin:0 auto 5mm}.voucher-card{box-shadow:0 3px 12px #102b4018}}
-    @media print{body{background:#fff}.print-actions{display:none}.voucher-card{box-shadow:none}.print-head{margin-bottom:4mm}}
+    @media screen{body{padding:12px}.voucher-grid{max-width:190mm;margin:auto}.print-head{max-width:190mm;margin:0 auto 4mm}.voucher-card{box-shadow:0 2px 8px #102b4018}}
+    @media print{body{background:#fff}.print-actions{display:none}.voucher-card{box-shadow:none}.print-head{margin-bottom:3mm}}
   </style></head><body>
     <div class="print-actions"><button onclick="window.print()">Print / Save PDF</button><button onclick="window.close()">Close</button></div>
     <div class="print-head"><b>ME DUTSE TECH · INDIVIDUAL RECHARGE VOUCHERS</b><span>${safe(dateText)} · ${safe(timeText)} · ${p.length} cards</span></div>
