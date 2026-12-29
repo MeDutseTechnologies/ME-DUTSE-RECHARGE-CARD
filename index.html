@@ -121,7 +121,12 @@
             <button class="btn btn-primary btn-block" id="submitFunding" type="submit">Submit Funding Request</button><p id="fundingMessage" class="message" aria-live="polite"></p>
           </form>
         </section>
-        <section class="admin-analytics" id="adminAnalyticsPanel" hidden>
+        <section class="panel admin-module-placeholder" id="supplierManagementPanel">
+ <div class="panel-heading"><div><p class="eyebrow">SUPPLIER CONTROL</p><h2>GSUBZ Wallet</h2><p class="panel-sub">Live supplier wallet balance retrieved securely from GSUBZ.</p></div><button class="btn btn-outline-dark" id="refreshGsubzBalance" type="button">Refresh Balance</button></div>
+ <div class="supplier-balance-card"><div><span class="form-hint">GSUBZ AVAILABLE BALANCE</span><strong id="gsubzBalanceValue">••••••</strong><small id="gsubzBalanceMeta">Press Refresh Balance to check the supplier wallet.</small></div><span class="supplier-status" id="gsubzConnectionStatus">Not checked</span></div>
+ <p class="form-hint">Your GSUBZ API key is stored in Supabase secrets and is never sent to this browser.</p>
+</section>
+<section class="admin-analytics" id="adminAnalyticsPanel" hidden>
           <div class="admin-section-heading"><div><p class="eyebrow">BUSINESS PERFORMANCE</p><h2>Profit Overview</h2><p class="panel-sub">Profit is calculated only from orders with recorded supplier cost and profit.</p></div><button class="btn btn-outline-dark" id="refreshAnalytics" type="button">Refresh</button></div>
           <div class="profit-grid">
             <article class="profit-card"><span>Today Profit</span><b id="profitToday">Awaiting cost data</b><small id="trendToday" class="profit-trend">—</small></article>
@@ -163,11 +168,7 @@
  <div id="adminOrdersList" class="admin-data-list"><p>Order records will load here.</p></div>
 </section>
         
-        <section class="panel admin-module-placeholder" id="supplierManagementPanel">
- <div class="panel-heading"><div><p class="eyebrow">SUPPLIER CONTROL</p><h2>GSUBZ Wallet</h2><p class="panel-sub">Live supplier wallet balance retrieved securely from GSUBZ.</p></div><button class="btn btn-outline-dark" id="refreshGsubzBalance" type="button">Refresh Balance</button></div>
- <div class="supplier-balance-card"><div><span class="form-hint">GSUBZ AVAILABLE BALANCE</span><strong id="gsubzBalanceValue">••••••</strong><small id="gsubzBalanceMeta">Press Refresh Balance to check the supplier wallet.</small></div><span class="supplier-status" id="gsubzConnectionStatus">Not checked</span></div>
- <p class="form-hint">Your GSUBZ API key is stored in Supabase secrets and is never sent to this browser.</p>
-</section>
+        
         <section class="panel admin-module-placeholder" id="reportsExportPanel">
  <div class="panel-heading"><div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h2>Reports & Export</h2><p class="panel-sub">Export actual portal records for reconciliation and bookkeeping.</p></div></div>
  <div class="report-export-grid"><button class="report-export-card" id="exportOrdersCsv" type="button"><b>Orders Report</b><span>Export order IDs, network, value, quantity, status and dates.</span><strong>Download CSV →</strong></button><button class="report-export-card" id="exportWalletCsv" type="button"><b>Wallet Transactions</b><span>Export wallet credits, debits, refunds and references.</span><strong>Download CSV →</strong></button><button class="report-export-card" id="exportCustomersCsv" type="button"><b>Reseller Directory</b><span>Export customer names, phone numbers and account status.</span><strong>Download CSV →</strong></button></div>
