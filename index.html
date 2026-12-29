@@ -152,14 +152,42 @@
           <div id="adminTransactionsList" class="transaction-list"><p class="form-hint">Loading customer transactions...</p></div>
         </section>
         <div class="admin-modules-grid">
-        <section class="panel admin-module-placeholder" id="customerManagementPanel"><div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Customer Management</h2><p class="panel-sub">Customer directory, account activity and customer support tools.</p></div></div><p class="module-status">Customer management workspace is being connected to the customer records and account controls.</p></section>
-        <section class="panel admin-module-placeholder" id="ordersManagementPanel"><div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Orders Management</h2><p class="panel-sub">Review order status, delivery, failed orders and refunds.</p></div></div><p class="module-status">Order management workspace is being connected to secure order processing.</p></section>
+        <section class="panel admin-module-placeholder" id="customerManagementPanel">
+ <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Customer Management</h2><p class="panel-sub">Search reseller accounts, review wallet activity and manage account access.</p></div><button class="btn btn-outline-dark" id="refreshCustomers" type="button">Refresh</button></div>
+ <div class="admin-toolbar"><input id="customerSearch" type="search" placeholder="Search name or phone number"><span id="customerCount" class="form-hint">Customer directory</span></div>
+ <div id="adminCustomerDirectory" class="admin-data-list"><p>Customer directory will load here.</p></div>
+</section>
+        <section class="panel admin-module-placeholder" id="ordersManagementPanel">
+ <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Orders Management</h2><p class="panel-sub">Track e-PIN orders, supplier references, delivery quantities and status.</p></div><button class="btn btn-outline-dark" id="refreshOrdersAdmin" type="button">Refresh</button></div>
+ <div class="admin-toolbar"><input id="orderSearch" type="search" placeholder="Search order ID, reseller phone or network"><select id="orderStatusFilter"><option value="">All statuses</option><option value="success">Success</option><option value="partial">Partial</option><option value="failed">Failed</option><option value="processing">Processing</option></select></div>
+ <div id="adminOrdersList" class="admin-data-list"><p>Order records will load here.</p></div>
+</section>
         
-        <section class="panel admin-module-placeholder" id="supplierManagementPanel"><div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Supplier Management</h2><p class="panel-sub">GSUBZ connection, supplier balance and order reconciliation.</p></div></div><p class="module-status">GSUBZ supplier controls are not live yet. Supplier credentials remain server-side only.</p></section>
-        <section class="panel admin-module-placeholder" id="reportsExportPanel"><div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Reports & Export</h2><p class="panel-sub">Prepare business, sales, profit and transaction reports.</p></div></div><p class="module-status">Report generation and PDF / Excel export are awaiting implementation.</p></section>
-        <section class="panel admin-module-placeholder" id="adminRolesPanel"><div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Admin Roles</h2><p class="panel-sub">Manage Super Admin, Admin, Finance and Support permissions.</p></div></div><p class="module-status">Role management is currently read-only. Permission changes need protected server-side controls.</p></section>
-        <section class="panel admin-module-placeholder" id="auditLogsPanel"><div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Audit Logs</h2><p class="panel-sub">Review administrator actions and sensitive account activity.</p></div></div><p class="module-status">Audit log viewer is awaiting its secure query and filtering interface.</p></section>
-        <section class="panel admin-module-placeholder" id="securitySettingsPanel"><div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Security & Settings</h2><p class="panel-sub">Review portal security and system configuration.</p></div></div><p class="module-status">Security controls will be added with permission checks and server-side validation.</p></section>
+        <section class="panel admin-module-placeholder" id="supplierManagementPanel">
+ <div class="panel-heading"><div><p class="eyebrow">SUPPLIER CONTROL</p><h2>GSUBZ Wallet</h2><p class="panel-sub">Live supplier wallet balance retrieved securely from GSUBZ.</p></div><button class="btn btn-outline-dark" id="refreshGsubzBalance" type="button">Refresh Balance</button></div>
+ <div class="supplier-balance-card"><div><span class="form-hint">GSUBZ AVAILABLE BALANCE</span><strong id="gsubzBalanceValue">••••••</strong><small id="gsubzBalanceMeta">Press Refresh Balance to check the supplier wallet.</small></div><span class="supplier-status" id="gsubzConnectionStatus">Not checked</span></div>
+ <p class="form-hint">Your GSUBZ API key is stored in Supabase secrets and is never sent to this browser.</p>
+</section>
+        <section class="panel admin-module-placeholder" id="reportsExportPanel">
+ <div class="panel-heading"><div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h2>Reports & Export</h2><p class="panel-sub">Export actual portal records for reconciliation and bookkeeping.</p></div></div>
+ <div class="report-export-grid"><button class="report-export-card" id="exportOrdersCsv" type="button"><b>Orders Report</b><span>Export order IDs, network, value, quantity, status and dates.</span><strong>Download CSV →</strong></button><button class="report-export-card" id="exportWalletCsv" type="button"><b>Wallet Transactions</b><span>Export wallet credits, debits, refunds and references.</span><strong>Download CSV →</strong></button><button class="report-export-card" id="exportCustomersCsv" type="button"><b>Reseller Directory</b><span>Export customer names, phone numbers and account status.</span><strong>Download CSV →</strong></button></div>
+ <p id="reportExportMessage" class="form-hint" aria-live="polite">Reports are generated from live database records.</p>
+</section>
+        <section class="panel admin-module-placeholder" id="adminRolesPanel">
+ <div class="panel-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h2>Admin Roles</h2><p class="panel-sub">Review administrators. Only Super Admin can grant or revoke staff roles.</p></div><button class="btn btn-outline-dark" id="refreshAdminRoles" type="button">Refresh</button></div>
+ <div class="admin-role-form"><input id="roleTargetUser" type="text" placeholder="Target user UUID"><select id="roleTargetType"><option value="admin">Admin</option><option value="finance">Finance</option><option value="support">Support</option></select><button class="btn btn-primary" id="grantAdminRole" type="button">Grant Role</button><button class="btn btn-outline-dark" id="revokeAdminRole" type="button">Revoke Role</button></div>
+ <p id="adminRoleMessage" class="form-hint">Role changes are restricted to Super Admin and are recorded in Audit Logs.</p>
+ <div id="adminRolesList" class="admin-data-list"><p>Administrator directory will load here.</p></div>
+</section>
+        <section class="panel admin-module-placeholder" id="auditLogsPanel">
+ <div class="panel-heading"><div><p class="eyebrow">SECURITY RECORDS</p><h2>Audit Logs</h2><p class="panel-sub">Review administrator role changes and reseller account status changes.</p></div><button class="btn btn-outline-dark" id="refreshAuditLogs" type="button">Refresh</button></div>
+ <div id="adminAuditLogs" class="admin-data-list"><p>Audit events will load here.</p></div>
+</section>
+        <section class="panel admin-module-placeholder" id="securitySettingsPanel">
+ <div class="panel-heading"><div><p class="eyebrow">PORTAL PROTECTION</p><h2>Security & Settings</h2><p class="panel-sub">Live security configuration checks. Sensitive credentials are not displayed.</p></div><button class="btn btn-outline-dark" id="refreshSecurityStatus" type="button">Run Checks</button></div>
+ <div id="securityChecksList" class="security-check-list"><p>Security checks will run when the dashboard opens.</p></div>
+ <p class="form-hint">This panel reports the current configuration; it does not expose API keys or allow unsafe changes to authentication and wallet controls.</p>
+</section>
         </div>
         <section class="admin-pricing-shortcut" id="adminPricingShortcut" hidden>
   <div class="pricing-shortcut-icon">₦</div>
