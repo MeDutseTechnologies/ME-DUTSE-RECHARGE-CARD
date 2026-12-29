@@ -114,6 +114,10 @@
             <button class="btn btn-primary btn-block" id="submitFunding" type="submit">Submit Funding Request</button><p id="fundingMessage" class="message" aria-live="polite"></p>
           </form>
         </section>
+        <section class="panel admin-funding-panel" id="adminAccountsPanel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>Reseller Account Management</h2><p class="panel-sub">Review new reseller registrations and approve or suspend access.</p></div><button class="btn btn-outline-dark" id="refreshAccounts" type="button">Refresh</button></div>
+          <div id="adminAccountsList" class="admin-funding-list"><p class="form-hint">Loading reseller accounts...</p></div>
+        </section>
         <section class="panel admin-funding-panel" id="adminFundingPanel" hidden>
           <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>Pending Wallet Funding</h2><p class="panel-sub">Verify each transfer receipt before approving a wallet credit.</p></div><button class="btn btn-outline-dark" id="refreshFunding" type="button">Refresh</button></div>
           <div id="adminFundingList" class="admin-funding-list"><p class="form-hint">Loading funding requests...</p></div>
