@@ -1,4 +1,4 @@
-const CACHE = "me-dutse-tech-v4";
+const CACHE = "me-dutse-tech-v5";
 const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./assets/logo.svg"];
 
 self.addEventListener("install", event => {
@@ -19,7 +19,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request)
+    fetch(new Request(event.request, { cache: "no-store" }))
       .then(response => {
         if (response.ok) {
           const copy = response.clone();
