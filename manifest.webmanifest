@@ -1,0 +1,19 @@
+{
+  "name": "ME DUTSE TECH",
+  "short_name": "ME DUTSE TECH",
+  "description": "Recharge Card e-PIN Reseller Portal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f6f8",
+  "theme_color": "#071f35",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
