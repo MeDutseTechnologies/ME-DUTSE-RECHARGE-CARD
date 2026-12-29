@@ -115,6 +115,17 @@
             <button class="btn btn-primary btn-block" id="submitFunding" type="submit">Submit Funding Request</button><p id="fundingMessage" class="message" aria-live="polite"></p>
           </form>
         </section>
+        <section class="admin-analytics" id="adminAnalyticsPanel" hidden>
+          <div class="admin-section-heading"><div><p class="eyebrow">BUSINESS PERFORMANCE</p><h2>Profit Overview</h2><p class="panel-sub">Profit is calculated only from orders with recorded supplier cost and profit.</p></div><button class="btn btn-outline-dark" id="refreshAnalytics" type="button">Refresh</button></div>
+          <div class="profit-grid">
+            <article class="profit-card"><span>Today Profit</span><b id="profitToday">Awaiting cost data</b><small id="trendToday" class="profit-trend">—</small></article>
+            <article class="profit-card"><span>Weekly Profit</span><b id="profitWeek">Awaiting cost data</b><small id="trendWeek" class="profit-trend">—</small></article>
+            <article class="profit-card"><span>Monthly Profit</span><b id="profitMonth">Awaiting cost data</b><small id="trendMonth" class="profit-trend">—</small></article>
+            <article class="profit-card"><span>Yearly Profit</span><b id="profitYear">Awaiting cost data</b><small id="trendYear" class="profit-trend">—</small></article>
+            <article class="profit-card profit-total"><span>Total Profit</span><b id="profitTotal">Awaiting cost data</b><small>All recorded completed orders</small></article>
+          </div>
+          <section class="panel top-customers-panel"><div class="panel-heading"><div><p class="eyebrow">CUSTOMER LEADERBOARD</p><h2>Top 10 Customers</h2><p class="panel-sub">Ranked by total value of successful and partially delivered orders.</p></div></div><div id="topCustomersList" class="top-customers-list"><p>Loading customer rankings...</p></div></section>
+        </section>
         <section class="panel admin-funding-panel" id="adminAccountsPanel" hidden>
           <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>Reseller Account Management</h2><p class="panel-sub">Review new reseller registrations and approve or suspend access.</p></div><button class="btn btn-outline-dark" id="refreshAccounts" type="button">Refresh</button></div>
           <div id="adminAccountsList" class="admin-funding-list"><p class="form-hint">Loading reseller accounts...</p></div>
