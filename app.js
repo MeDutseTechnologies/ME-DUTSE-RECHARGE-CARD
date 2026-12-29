@@ -88,7 +88,7 @@ $("#refreshAccounts").addEventListener("click",loadAdminAccounts);document.query
 $("#refreshFunding").addEventListener("click",loadAdminFunding);$("#refreshPricing").addEventListener("click",loadAdminPricing);
 document.addEventListener("click",e=>{const a=e.target.closest("a.admin-only-nav");if(!a)return;const target=document.querySelector(a.getAttribute("href"));if(target){e.preventDefault();target.scrollIntoView({behavior:"smooth",block:"start"})}});
 
-async async function printOrderVoucher(id){
+async function printOrderVoucher(id){
   showMessage("Preparing individual recharge cards...");
   const {data:o,error:oe}=await db.from("orders").select("id,network,denomination,quantity,status,delivered_quantity,created_at").eq("id",id).single();
   if(oe||!o){showMessage("Unable to load this order.",true);return}
