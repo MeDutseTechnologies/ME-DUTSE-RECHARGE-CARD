@@ -46,3 +46,9 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .app-shell,.main-area,.page-content,.panel,.stat-card{min-width:0;max-width:100%}
 .page-content{width:100%}
 img,svg,video,canvas{max-width:100%}
+
+
+/* Admin-only dashboard: hide reseller purchasing and personal wallet tools. */
+.app-shell.admin-mode .demo-alert[hidden],.app-shell.admin-mode .stats-grid[hidden],.app-shell.admin-mode .content-grid[hidden],.app-shell.admin-mode #fundingPanel[hidden],.app-shell.admin-mode #orders[hidden]{display:none!important}
+.app-shell.admin-mode .side-nav .nav-link[hidden]{display:none!important}
+.app-shell.admin-mode .page-content{max-width:1180px}
