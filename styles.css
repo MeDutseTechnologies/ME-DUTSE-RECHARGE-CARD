@@ -155,3 +155,19 @@ footer{display:none!important}
  .app-shell.customer-mode .content-grid{gap:13px}
  .app-shell.customer-mode .recent-panel{margin-top:13px}
 }
+
+/* ME DUTSE TECH logo and native-style installation */
+.brand-mark{overflow:hidden;display:inline-grid;place-items:center}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.brand-logo{width:100%;height:100%;object-fit:contain}
+.btn-install{background:#e8f6ef;color:#08794f;border:1px solid #cfe9da;padding:8px 11px;font-size:10px;font-weight:800;border-radius:8px}
+.transaction-history-panel{padding:20px;margin:16px 0;scroll-margin-top:78px}
+.transaction-list{display:grid;gap:9px}
+.transaction-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(90px,.7fr) minmax(90px,.7fr);gap:12px;align-items:center;padding:13px;border:1px solid #e5ecef;border-radius:10px;background:#fbfdfd}
+.transaction-main{min-width:0}.transaction-main b,.transaction-main small{display:block;overflow-wrap:anywhere}
+.transaction-main b{font-size:11px;color:#19394d}.transaction-main small{font-size:9px;color:#82919e;margin-top:4px;line-height:1.5}
+.transaction-amount{font-size:12px;font-weight:800;text-align:right;color:#173d4b;white-space:nowrap}
+.transaction-status{font-size:9px;text-align:right;color:#617b89;text-transform:capitalize}
+.transaction-status.completed,.transaction-status.success{color:#087d55}.transaction-status.failed,.transaction-status.rejected{color:#b84444}.transaction-status.pending,.transaction-status.processing{color:#9a6b1b}
+.transaction-type{display:inline-block;margin-top:4px;padding:4px 7px;border-radius:20px;background:#edf6f1;color:#167553;font-size:8px;font-weight:800;text-transform:uppercase}
+@media(max-width:600px){.transaction-history-panel{padding:14px}.transaction-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.transaction-amount{grid-column:2;grid-row:1}.transaction-status{grid-column:2;grid-row:2}.transaction-main{grid-row:1 / span 2}.btn-install{padding:7px 8px;font-size:9px}}
