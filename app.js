@@ -214,11 +214,11 @@ function renderAdminOrders(){
   return '<article class="order-issue-card admin-directory-card admin-order-card"><div class="order-issue-top"><div class="order-issue-product"><span class="order-issue-network">'+safe((o.network||"").toUpperCase())+'</span><div><b>₦'+safe(o.denomination)+' e-PIN · '+safe(o.quantity)+' PINs</b><small>'+safe(name)+' · '+safe(p.phone||"")+'</small></div></div><span class="admin-card-status '+stateClass+'">'+safe(state)+'</span></div><div class="admin-order-detail"><span>Order '+safe(o.id.slice(0,8))+'</span><span>Delivered '+safe(o.delivered_quantity)+'/'+safe(o.quantity)+'</span><span>Supplier ref: '+safe(o.supplier_order_id||"—")+'</span></div><div class="order-issue-footer"><span>ORDER DATE</span><time>'+stamp.toLocaleString("en-NG")+'</time></div><div class="admin-order-amount">'+naira(o.total_amount)+'</div></article>';
  }).join(""):'<p>No orders match this filter.</p>';
  if(failures.length){
-  markup+='<h3 class="admin-subheading admin-failed-heading">Failed e-PIN Attempts</h3>';
-  markup+=failures.map(x=>{
+  const failureCards=failures.map(x=>{
    const p=x.profile||{},name=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||"Customer",stamp=new Date(x.created_at);
    return '<article class="order-issue-card admin-directory-card admin-failure-card"><div class="order-issue-top"><div class="order-issue-product"><span class="order-issue-network">'+safe((x.network||"").toUpperCase())+'</span><div><b>₦'+safe(x.denomination)+' e-PIN · '+safe(x.quantity)+' PINs</b><small>'+safe(name)+' · '+safe(p.phone||"")+'</small></div></div><span class="admin-card-status is-failed">Failed</span></div><div class="order-issue-reason"><span class="order-issue-reason-icon">!</span><p>'+safe(x.error_message||"The order could not be completed.")+'</p></div><div class="order-issue-footer"><span>'+safe(x.error_code||"ORDER ATTEMPT")+'</span><time>'+stamp.toLocaleString("en-NG")+'</time></div></article>';
   }).join("");
+  markup+='<details class="admin-failed-collapsible"><summary><span><b>Failed e-PIN Attempts</b><small>'+failures.length+' failed attempt'+(failures.length===1?'':'s')+' · Tap to show or hide</small></span><span class="admin-toggle-indicator" aria-hidden="true">＋</span></summary><div class="admin-failed-list">'+failureCards+'</div></details>';
  }
  host.innerHTML=markup;
 }
