@@ -345,3 +345,55 @@ footer{display:none!important}
 :root[data-theme="dark"] .order-issue-footer{border-top-color:#2a4051}
 :root[data-theme="dark"] .order-issue-footer span{color:#8197a8}
 :root[data-theme="dark"] .order-issue-footer time{color:#b5c5d1}
+
+/* Admin Customer Transactions — visual layout aligned with Order Support */
+.admin-transactions-panel>.panel-heading{align-items:center;margin-bottom:16px}
+.admin-transactions-panel>.panel-heading h2{font-size:16px;letter-spacing:-.35px}
+.admin-transactions-panel>.panel-heading .panel-sub{font-size:11px;line-height:1.55}
+.admin-transactions-panel .admin-collapsible{border:1px solid #e8edf0;border-radius:11px;background:#fff;margin-top:10px}
+.admin-transactions-panel .admin-collapsible>summary{background:linear-gradient(145deg,#fff 0%,#fbfdfc 100%);border-radius:10px}
+.admin-transactions-panel .admin-collapsible-body{border-top:1px solid #edf1f3}
+.admin-transactions-panel .transaction-list{display:grid;gap:10px}
+.admin-transaction-card{min-width:0;padding:14px 15px;border:1px solid #e8edf0;border-radius:11px;background:linear-gradient(145deg,#fff 0%,#fbfdfc 100%);box-shadow:0 2px 8px #18344708}
+.admin-transaction-top,.admin-transaction-product,.admin-transaction-customer,.admin-transaction-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-transaction-product{display:grid;justify-content:start;min-width:0;gap:4px}
+.admin-transaction-product>b{font:800 13px Manrope,sans-serif;color:#183447;overflow-wrap:anywhere}
+.admin-transaction-product>small{font-size:10px;line-height:1.5;color:#8795a1;overflow-wrap:anywhere}
+.admin-transaction-status{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:5px 9px;border-radius:20px;background:#edf5f1;color:#08794f;font-size:9px;font-weight:800;text-transform:capitalize}
+.admin-transaction-status.failed,.admin-transaction-status.rejected{background:#fff1f0;color:#c34c48}
+.admin-transaction-status.pending,.admin-transaction-status.processing{background:#fff7e8;color:#a16b17}
+.admin-transaction-customer{justify-content:flex-start;flex-wrap:wrap;margin-top:11px;padding-top:9px;border-top:1px solid #f0f3f4}
+.admin-transaction-customer>b{font-size:10px;color:#526879}
+.admin-transaction-customer>span{font-size:9px;color:#8795a1}
+.admin-transaction-footer{margin-top:9px;padding-top:9px;border-top:1px solid #f0f3f4}
+.admin-transaction-footer>span{font:800 14px Manrope,sans-serif;color:#08794f;font-variant-numeric:tabular-nums}
+.admin-transaction-footer>time{font-size:9px;color:#718391;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .admin-transactions-panel>.panel-heading h2{color:#e7f0f6}
+:root[data-theme="dark"] .admin-transactions-panel .admin-collapsible{background:#101f2d;border-color:#30475a}
+:root[data-theme="dark"] .admin-transactions-panel .admin-collapsible>summary{background:linear-gradient(145deg,#142638 0%,#102131 100%)}
+:root[data-theme="dark"] .admin-transactions-panel .admin-collapsible-body{border-top-color:#2a4051}
+:root[data-theme="dark"] .admin-transaction-card{background:linear-gradient(145deg,#142638 0%,#102131 100%);border-color:#30475a;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .admin-transaction-product>b{color:#e5eef5}
+:root[data-theme="dark"] .admin-transaction-product>small{color:#9aabba}
+:root[data-theme="dark"] .admin-transaction-status{background:#173b35;color:#83e1b7}
+:root[data-theme="dark"] .admin-transaction-status.failed,:root[data-theme="dark"] .admin-transaction-status.rejected{background:#402729;color:#ffaaa5}
+:root[data-theme="dark"] .admin-transaction-status.pending,:root[data-theme="dark"] .admin-transaction-status.processing{background:#3b3020;color:#f2cb83}
+:root[data-theme="dark"] .admin-transaction-customer{border-top-color:#2a4051}
+:root[data-theme="dark"] .admin-transaction-customer>b{color:#c4d3de}
+:root[data-theme="dark"] .admin-transaction-customer>span{color:#9aabba}
+:root[data-theme="dark"] .admin-transaction-footer{border-top-color:#2a4051}
+:root[data-theme="dark"] .admin-transaction-footer>span{color:#83e1b7}
+:root[data-theme="dark"] .admin-transaction-footer>time{color:#b5c5d1}
+@media(max-width:600px){
+ .admin-transactions-panel{padding:13px}
+ .admin-transactions-panel>.panel-heading{gap:8px;align-items:flex-start}
+ .admin-transactions-panel>.panel-heading h2{font-size:14px}
+ .admin-transactions-panel>.panel-heading .panel-sub{font-size:9px}
+ .admin-transactions-panel>.panel-heading>.btn{padding:8px 9px;font-size:9px}
+ .admin-transactions-panel .admin-collapsible>summary{padding:12px}
+ .admin-transaction-card{padding:12px}
+ .admin-transaction-product>b{font-size:12px}
+ .admin-transaction-status{font-size:8px;padding:5px 7px}
+ .admin-transaction-footer>span{font-size:13px}
+ .admin-transaction-footer>time{font-size:8px}
+}
