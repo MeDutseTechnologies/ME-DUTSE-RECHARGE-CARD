@@ -654,3 +654,25 @@ footer{display:none!important}
 :root[data-theme="dark"] .admin-failed-collapsible>summary small{color:#c5aeb2}
 :root[data-theme="dark"] .admin-failed-list{border-top-color:#56343b}
 @media(max-width:600px){.admin-section-collapsible>summary{padding:14px}.admin-section-body{padding:0 13px 13px}.admin-section-title{font-size:16px}.admin-section-toolbar{font-size:10px}.admin-failed-collapsible>summary{padding:12px}.admin-failed-list{padding:9px}}
+
+
+/* Audit Logs only: complete dark-theme styling, scoped to this panel. */
+:root[data-theme="dark"] #auditLogsPanel{
+ background:#101f2d!important;border:1px solid #30475a!important;color:#e4edf4!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.18)
+}
+:root[data-theme="dark"] #auditLogsPanel>summary{background:linear-gradient(145deg,#142638 0%,#102131 100%);color:#e4edf4}
+:root[data-theme="dark"] #auditLogsPanel>summary b{color:#edf5fa}
+:root[data-theme="dark"] #auditLogsPanel>summary .eyebrow{color:#65d5a4}
+:root[data-theme="dark"] #auditLogsPanel>summary .panel-sub{color:#a9bac8}
+:root[data-theme="dark"] #auditLogsPanel .collapse-mark{background:#173d32;color:#8ce0b7}
+:root[data-theme="dark"] #auditLogsPanel .admin-collapsible-body{background:#101f2d;border-top-color:#2a4051}
+:root[data-theme="dark"] #auditLogsPanel .audit-toolbar{color:#b8c7d3}
+:root[data-theme="dark"] #auditLogsPanel .admin-data-row{
+ background:linear-gradient(145deg,#142638 0%,#102131 100%)!important;
+ border:1px solid #30475a!important;border-radius:11px;color:#e4edf4;
+ box-shadow:0 2px 8px rgba(0,0,0,.16)
+}
+:root[data-theme="dark"] #auditLogsPanel .admin-data-main>b{color:#eaf2f7}
+:root[data-theme="dark"] #auditLogsPanel .admin-data-main>small{color:#b3c2ce;overflow-wrap:anywhere;word-break:break-word}
+:root[data-theme="dark"] #auditLogsPanel #refreshAuditLogs{background:#1a3447;color:#dceaf2;border-color:#3b566b}
