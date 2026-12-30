@@ -500,3 +500,50 @@ footer{display:none!important}
 :root[data-theme="dark"] .pricing-row>b{color:#e4edf4}
 :root[data-theme="dark"] .pricing-price,:root[data-theme="dark"] .pricing-enabled{color:#a4b4c1}
 :root[data-theme="dark"] .pricing-price input{background:#0b1926;color:#e4edf4;border-color:#30475a}
+
+
+/* Final admin card consistency: all management sections follow ORDER SUPPORT. */
+#adminTransactionsPanel,#customerManagementPanel,#adminOrdersPanel,#reportsExportPanel,#adminRolesPanel,#networkPricingPanel,#adminAccountsPanel,#adminFundingPanel{
+ border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden
+}
+#adminTransactionsPanel,#customerManagementPanel,#adminOrdersPanel,#reportsExportPanel,#adminRolesPanel,#networkPricingPanel,#adminAccountsPanel,#adminFundingPanel{
+ padding:18px
+}
+#adminCustomerDirectory,#adminOrdersList,#adminAccountsList,#adminFundingList,#adminEpinTransactionsList,#adminWalletTransactionsList{
+ display:grid;gap:10px;min-width:0
+}
+#adminCustomerDirectory>.admin-directory-card,#adminOrdersList>.admin-order-card,#adminOrdersList>.admin-failure-card{
+ width:100%;margin:0
+}
+#adminOrdersList>.admin-failed-heading{margin:9px 0 1px;padding-top:5px}
+#adminTransactionsPanel .admin-collapsible{overflow:hidden}
+#adminTransactionsPanel .admin-collapsible>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px}
+#adminTransactionsPanel .admin-collapsible>summary b{display:block;font-size:12px;color:var(--ink)}
+#adminTransactionsPanel .admin-collapsible>summary small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+#adminTransactionsPanel .admin-collapsible-body{padding:12px}
+#adminAccountsList .admin-funding-row{display:flex}
+#networkPricingPanel .pricing-row{border-radius:12px}
+#networkPricingPanel .pricing-row>b{font-weight:850}
+#adminPricingRows{display:grid;gap:10px}
+#adminPricingRows .pricing-row{margin:0}
+:root[data-theme="dark"] #adminTransactionsPanel,
+:root[data-theme="dark"] #customerManagementPanel,
+:root[data-theme="dark"] #adminOrdersPanel,
+:root[data-theme="dark"] #reportsExportPanel,
+:root[data-theme="dark"] #adminRolesPanel,
+:root[data-theme="dark"] #networkPricingPanel,
+:root[data-theme="dark"] #adminAccountsPanel,
+:root[data-theme="dark"] #adminFundingPanel{
+ background:#101f2d;border-color:#263b4d;box-shadow:0 2px 8px #0003;color:#e4edf4
+}
+:root[data-theme="dark"] #adminTransactionsPanel .admin-collapsible>summary b{color:#e4edf4}
+:root[data-theme="dark"] #adminTransactionsPanel .admin-collapsible>summary small{color:#9aabba}
+:root[data-theme="dark"] #adminTransactionsPanel .admin-collapsible-body{border-top-color:#263b4d}
+:root[data-theme="dark"] #customerManagementPanel .admin-toolbar input,
+:root[data-theme="dark"] #adminOrdersPanel .admin-toolbar input,
+:root[data-theme="dark"] #adminOrdersPanel .admin-toolbar select{background:#0b1926;border-color:#30475a;color:#e4edf4}
+@media(max-width:600px){
+ #adminTransactionsPanel,#customerManagementPanel,#adminOrdersPanel,#reportsExportPanel,#adminRolesPanel,#networkPricingPanel,#adminAccountsPanel,#adminFundingPanel{padding:13px;border-radius:12px}
+ #adminTransactionsPanel .admin-collapsible-body{padding:9px}
+ #adminTransactionsPanel .admin-collapsible>summary{padding:12px}
+}
