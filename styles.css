@@ -547,3 +547,36 @@ footer{display:none!important}
  #adminTransactionsPanel .admin-collapsible-body{padding:9px}
  #adminTransactionsPanel .admin-collapsible>summary{padding:12px}
 }
+
+
+/* Accessibility contrast pass: improve muted copy across customer and admin dashboards. */
+.main-area :where(
+ small,.muted,.panel-sub,.subheading,.form-hint,.stat-top,.stat-foot,
+ .breadcrumb,.eyebrow,.date-chip,.customer-identity small,.transaction-main small,
+ .order-issue-product small,.order-issue-footer span,.admin-transaction-product>small,
+ .admin-transaction-customer>span,.admin-transaction-footer>time,.admin-order-detail,
+ .pricing-price,.pricing-enabled,.empty-state p,.quick-action small,.network-option small,
+ .profile-identity small,.profile-action-card>p,.profile-setting-row small,.kyc-status-row small,
+ .auth-subtitle,.auth-footnote,.account-menu-heading,.profit-card span,.profit-card small,
+ .report-export-card span,.admin-funding-row small,.top-customer-row small
+){color:#536779!important}
+.main-area :where(.field-label,.form-field,.form-field>span,.order-summary,.message,.transaction-main,
+ .customer-identity,.profile-setting-row,.admin-data-main>small,.admin-card-status){color:#40586b}
+.main-area :where(input,select,textarea)::placeholder{color:#687b8c;opacity:1}
+.main-area .balance-card :where(.stat-top,.stat-foot,.muted-light,.balance-pill){color:#e5fff2!important}
+.main-area .supplier-balance-card :where(.form-hint,small){color:#e1f4eb!important}
+:root[data-theme="dark"] .main-area :where(
+ small,.muted,.panel-sub,.subheading,.form-hint,.stat-top,.stat-foot,
+ .breadcrumb,.eyebrow,.date-chip,.customer-identity small,.transaction-main small,
+ .order-issue-product small,.order-issue-footer span,.admin-transaction-product>small,
+ .admin-transaction-customer>span,.admin-transaction-footer>time,.admin-order-detail,
+ .pricing-price,.pricing-enabled,.empty-state p,.quick-action small,.network-option small,
+ .profile-identity small,.profile-action-card>p,.profile-setting-row small,.kyc-status-row small,
+ .auth-subtitle,.auth-footnote,.account-menu-heading,.profit-card span,.profit-card small,
+ .report-export-card span,.admin-funding-row small,.top-customer-row small
+){color:#b8c7d3!important}
+:root[data-theme="dark"] .main-area :where(.field-label,.form-field,.form-field>span,.order-summary,
+ .message,.transaction-main,.customer-identity,.profile-setting-row,.admin-data-main>small){color:#d2dee7}
+:root[data-theme="dark"] .main-area :where(input,select,textarea)::placeholder{color:#a8bac8;opacity:1}
+:root[data-theme="dark"] .main-area .balance-card :where(.stat-top,.stat-foot,.muted-light,.balance-pill),
+:root[data-theme="dark"] .main-area .supplier-balance-card :where(.form-hint,small){color:#e5fff2!important}
