@@ -397,3 +397,38 @@ footer{display:none!important}
  .admin-transaction-footer>span{font-size:13px}
  .admin-transaction-footer>time{font-size:8px}
 }
+
+
+/* Admin directory and order records use the same compact card language as ORDER SUPPORT. */
+.admin-directory-card{display:flex;flex-direction:column;gap:0;padding:14px 15px}
+.admin-directory-card .order-issue-top{width:100%}
+.admin-card-status{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:800;text-transform:uppercase;white-space:nowrap;background:#eaf7f0;color:#08794f}
+.admin-card-status.is-approved{background:#eaf7f0;color:#08794f}
+.admin-card-status.is-failed{background:#fff1f0;color:#c34c48}
+.admin-card-status.is-pending{background:#fff6e6;color:#9a6700}
+.admin-card-action{align-self:flex-end;margin-top:10px;padding:7px 12px;font-size:10px;min-height:30px}
+.admin-order-detail{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:11px;padding:9px 10px;border:1px solid #edf1f2;border-radius:8px;background:#f8fafb;color:#627583;font-size:9px;line-height:1.5}
+.admin-order-amount{margin-top:9px;text-align:right;color:#08794f;font-size:14px;font-weight:850;font-variant-numeric:tabular-nums}
+.admin-failed-heading{margin:18px 0 9px;color:#183447;font-size:12px;font-weight:800}
+.admin-failure-card{margin-top:9px}
+.admin-directory-card .order-issue-footer{width:100%}
+@media(max-width:600px){
+ .admin-directory-card{padding:12px}
+ .admin-directory-card .order-issue-product b{font-size:11px}
+ .admin-card-status{font-size:8px;padding:5px 7px}
+ .admin-order-detail{gap:6px 9px;font-size:8px}
+ .admin-order-amount{font-size:13px}
+ .admin-card-action{font-size:9px}
+}
+:root[data-theme="dark"] .admin-directory-card{background:linear-gradient(145deg,#101f2d 0%,#0d1b28 100%);border-color:#263b4d}
+:root[data-theme="dark"] .admin-directory-card .order-issue-product b{color:#e4edf4}
+:root[data-theme="dark"] .admin-directory-card .order-issue-product small{color:#9aabba}
+:root[data-theme="dark"] .admin-directory-card .order-issue-footer{border-top-color:#263b4d}
+:root[data-theme="dark"] .admin-directory-card .order-issue-footer span{color:#8195a6}
+:root[data-theme="dark"] .admin-directory-card .order-issue-footer time{color:#b5c5d1}
+:root[data-theme="dark"] .admin-order-detail{background:#0b1926;border-color:#263b4d;color:#aebdca}
+:root[data-theme="dark"] .admin-order-amount{color:#6cdaa9}
+:root[data-theme="dark"] .admin-failed-heading{color:#e4edf4}
+:root[data-theme="dark"] .admin-directory-card .order-issue-reason{background:#2a1d23;border-color:#56343a}
+:root[data-theme="dark"] .admin-directory-card .order-issue-reason p{color:#e0b5b2}
+:root[data-theme="dark"] .admin-directory-card .order-issue-reason-icon{background:#56343a;color:#ffc5c0}
