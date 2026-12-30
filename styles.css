@@ -220,3 +220,4 @@ footer{display:none!important}
 .audit-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;color:#788995;font-size:10px}
 .audit-collapsible{margin:0}
 @media(max-width:600px){.admin-collapsible>summary{padding:14px}.admin-collapsible-body{padding:0 12px 13px}.audit-toolbar{align-items:flex-start}}
+\n/* Deposit service charge notice */\n.funding-fee-notice{margin:12px 0 16px;padding:11px 13px;border:1px solid #d9e9df;border-left:4px solid #13845e;border-radius:9px;background:#f4faf6;color:#355b4b;font-size:12px;line-height:1.55}\n.funding-fee-notice b{color:#08794f}\n
