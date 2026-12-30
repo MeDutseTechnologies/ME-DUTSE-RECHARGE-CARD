@@ -622,3 +622,35 @@ footer{display:none!important}
 :root[data-theme="dark"] .profit-grid .profit-card.profit-total{background:linear-gradient(115deg,#12382e 0%,#132b2b 100%);border-color:#28614d}
 :root[data-theme="dark"] .profit-grid .profit-card.profit-total b{color:#8ce0b7}
 @media(max-width:420px){.profit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.profit-grid .profit-card{min-height:116px;padding:13px 12px;border-radius:13px}.profit-grid .profit-card b{font-size:16px}.profit-grid .profit-card span{font-size:9px;letter-spacing:.45px}.profit-grid .profit-card small{font-size:9px}.profit-grid .profit-card.profit-total{min-height:92px}}
+
+
+/* Expand/collapse controls for Orders Management and failed e-PIN attempts. */
+.admin-orders-section{padding:0!important}
+.admin-section-collapsible,.admin-failed-collapsible{width:100%;border:0;border-radius:14px;overflow:hidden;background:transparent}
+.admin-section-collapsible>summary,.admin-failed-collapsible>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;user-select:none}
+.admin-section-collapsible>summary::-webkit-details-marker,.admin-failed-collapsible>summary::-webkit-details-marker{display:none}
+.admin-section-collapsible>summary{padding:18px;background:linear-gradient(145deg,#fff 0%,#f7fbf9 100%)}
+.admin-section-collapsible>summary>span:first-child,.admin-failed-collapsible>summary>span:first-child{display:grid;gap:5px;min-width:0}
+.admin-section-collapsible .eyebrow{margin:0}
+.admin-section-title{font-family:Manrope,sans-serif;font-size:18px;font-weight:850;color:var(--ink)}
+.admin-section-collapsible summary .panel-sub{margin:0}
+.admin-toggle-indicator{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e8f5ee;color:#087b56;font-size:20px;font-weight:700;transition:transform .2s,background .2s}
+.admin-section-collapsible[open]>summary .admin-toggle-indicator,.admin-failed-collapsible[open]>summary .admin-toggle-indicator{transform:rotate(45deg);background:#d9f0e4}
+.admin-section-body{padding:0 18px 18px}
+.admin-section-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding-top:4px;font-size:11px;color:var(--muted)}
+.admin-failed-collapsible{margin-top:14px;border:1px solid #f0d7d7;background:#fffafa}
+.admin-failed-collapsible>summary{padding:13px 15px;background:linear-gradient(145deg,#fff8f8,#fff)}
+.admin-failed-collapsible>summary b{font-family:Manrope,sans-serif;font-size:13px;font-weight:850;color:#9e343b}
+.admin-failed-collapsible>summary small{font-size:10px;color:#8b7375}
+.admin-failed-list{display:grid;gap:10px;padding:12px;border-top:1px solid #f0dede}
+:root[data-theme="dark"] .admin-section-collapsible>summary{background:linear-gradient(145deg,#132635,#10212d)}
+:root[data-theme="dark"] .admin-section-title{color:#e4edf4}
+:root[data-theme="dark"] .admin-toggle-indicator{background:#173d32;color:#8ce0b7}
+:root[data-theme="dark"] .admin-section-collapsible[open]>summary .admin-toggle-indicator,:root[data-theme="dark"] .admin-failed-collapsible[open]>summary .admin-toggle-indicator{background:#20513f}
+:root[data-theme="dark"] .admin-section-toolbar{color:#b8c7d3}
+:root[data-theme="dark"] .admin-failed-collapsible{background:#211c25;border-color:#56343b}
+:root[data-theme="dark"] .admin-failed-collapsible>summary{background:linear-gradient(145deg,#342126,#182431)}
+:root[data-theme="dark"] .admin-failed-collapsible>summary b{color:#ff9da2}
+:root[data-theme="dark"] .admin-failed-collapsible>summary small{color:#c5aeb2}
+:root[data-theme="dark"] .admin-failed-list{border-top-color:#56343b}
+@media(max-width:600px){.admin-section-collapsible>summary{padding:14px}.admin-section-body{padding:0 13px 13px}.admin-section-title{font-size:16px}.admin-section-toolbar{font-size:10px}.admin-failed-collapsible>summary{padding:12px}.admin-failed-list{padding:9px}}
