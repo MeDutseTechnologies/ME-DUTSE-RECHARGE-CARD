@@ -289,3 +289,42 @@ footer{display:none!important}
  .order-issue-reason p{font-size:9px}
  .order-issue-footer time{font-size:8px}
 }
+/* Unified light/dark appearance for both reseller and admin dashboards. */
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --navy:#061522;--navy-2:#0a2234;--ink:#e4edf4;--muted:#9aabba;--line:#263b4d;--bg:#091724;--white:#101f2d;--shadow:0 8px 28px rgba(0,0,0,.22);
+}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] .main-area{background:var(--bg)}
+:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .stat-card:not(.balance-card),:root[data-theme="dark"] .date-chip,:root[data-theme="dark"] .auth-card,:root[data-theme="dark"] .profile-action-card{background:#101f2d;border-color:#263b4d;color:#e4edf4}
+:root[data-theme="dark"] .topbar{border-bottom-color:#263b4d}
+:root[data-theme="dark"] .breadcrumb b,:root[data-theme="dark"] .page-heading h1,:root[data-theme="dark"] .panel-heading h2,:root[data-theme="dark"] .stat-value.dark-value,:root[data-theme="dark"] .order-summary b,:root[data-theme="dark"] .admin-funding-row b,:root[data-theme="dark"] .auth-card h1,:root[data-theme="dark"] .auth-brand{color:#e7f0f6}
+:root[data-theme="dark"] .subheading,:root[data-theme="dark"] .panel-sub,:root[data-theme="dark"] .form-hint,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .breadcrumb,:root[data-theme="dark"] .top-user small,:root[data-theme="dark"] .date-chip{color:#9aabba}
+:root[data-theme="dark"] .eyebrow{color:#8da5b8}
+:root[data-theme="dark"] .form-field,:root[data-theme="dark"] .field-label,:root[data-theme="dark"] .network-option,:root[data-theme="dark"] .quick-action b,:root[data-theme="dark"] .empty-state b{color:#d9e5ee}
+:root[data-theme="dark"] .form-field input,:root[data-theme="dark"] .form-field select,:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#0b1926;color:#e4edf4;border-color:#30475a}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#7f94a6}
+:root[data-theme="dark"] .network-option,:root[data-theme="dark"] .quick-action,:root[data-theme="dark"] .btn-outline-dark,:root[data-theme="dark"] .icon-btn{background:#142638;color:#dce8f0;border-color:#30475a}
+:root[data-theme="dark"] .network-option.selected{background:#10372d;border-color:#16a875}
+:root[data-theme="dark"] .quick-action{border-top-color:#263b4d}
+:root[data-theme="dark"] .info-panel{background:#102d28;border-color:#1d5142}
+:root[data-theme="dark"] .info-panel b{color:#a9e8ca}
+:root[data-theme="dark"] .info-panel p{color:#a3c5b5}
+:root[data-theme="dark"] .bank-details,:root[data-theme="dark"] .auth-tabs{background:#142638;border-color:#30475a}
+:root[data-theme="dark"] .bank-details b,:root[data-theme="dark"] .form-field>span{color:#e0ebf2}
+:root[data-theme="dark"] .admin-funding-row,:root[data-theme="dark"] .order-row,:root[data-theme="dark"] .empty-state,:root[data-theme="dark"] .profile-setting-row,:root[data-theme="dark"] .admin-collapsible{border-color:#263b4d}
+:root[data-theme="dark"] .admin-funding-row small,:root[data-theme="dark"] .order-row small{color:#9aabba}
+:root[data-theme="dark"] .empty-icon{background:#1a3041;color:#9aabba}
+:root[data-theme="dark"] .admin-collapsible>summary,:root[data-theme="dark"] .admin-collapsible-body{background:#101f2d;color:#e4edf4}
+:root[data-theme="dark"] .admin-toolbar input,:root[data-theme="dark"] .admin-toolbar select{background:#0b1926;color:#e4edf4;border-color:#30475a}
+:root[data-theme="dark"] .auth-screen{background:radial-gradient(circle at 15% 10%,#10372d 0,transparent 34%),linear-gradient(135deg,#091724 0%,#0d2030 100%)}
+:root[data-theme="dark"] .auth-subtitle,:root[data-theme="dark"] .auth-footnote{color:#9aabba}
+:root[data-theme="dark"] .auth-tabs .auth-tab{color:#aebdca}
+:root[data-theme="dark"] .auth-tabs .auth-tab.active{background:#1b3548;color:#74e0b3}
+:root[data-theme="dark"] .demo-alert{background:#302719;border-color:#5a4828;color:#f0d69e}
+:root[data-theme="dark"] .demo-alert p{color:#d6bd88}
+:root[data-theme="dark"] .date-chip{border-color:#30475a}
+:root[data-theme="dark"] .btn-theme{background:#17364a;color:#bdebd7;border:1px solid #31536a}
+:root[data-theme="dark"] .btn-theme:hover{filter:brightness(1.12)}
+.btn-theme{background:#edf7f2;color:#08794f;border:1px solid #d7eee3;white-space:nowrap}
+@media(max-width:760px){.top-actions{gap:6px}.btn-theme{padding:8px 9px;font-size:9px}}
