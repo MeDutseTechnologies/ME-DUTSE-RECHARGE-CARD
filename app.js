@@ -5,17 +5,11 @@ if(!window.supabase?.createClient){const loader=document.querySelector("#appLoad
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const withTimeout=(promise,ms=20000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Connection timed out. Check your internet and reload.")),ms))]);
 const $=s=>document.querySelector(s);
-function applyPortalTheme(theme){
- const dark=theme==="dark";
- document.documentElement.dataset.theme=dark?"dark":"light";
- const button=$("#themeToggle");
- if(button){button.textContent=dark?"☀ Light Mode":"☾ Dark Mode";button.setAttribute("aria-pressed",String(dark));button.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");}
- try{localStorage.setItem("medutse-theme",dark?"dark":"light")}catch(_){}
+function applyPortalTheme(){
+ document.documentElement.dataset.theme="dark";
 }
 function initPortalTheme(){
- let theme="light";
- try{theme=localStorage.getItem("medutse-theme")==="dark"?"dark":"light"}catch(_){}
- applyPortalTheme(theme);
+ applyPortalTheme();
 }
 
 const message=$("#message"),authMessage=$("#authMessage"),valueInput=$("#value"),quantityInput=$("#quantity"),totalAmount=$("#totalAmount");
@@ -50,7 +44,7 @@ async function loadDashboard(user){currentUser=user;resetDashboardMode();const [
 function configureAdminDashboard(){toggleAccountMenu(false);document.querySelector(".app-shell").classList.add("admin-mode");$(".side-user b").textContent=currentAdminRole;$(".side-user small").textContent=currentUser?.phone||"Administrator account";$(".top-user b").textContent=currentAdminRole;$(".top-user small").textContent="Administration";$(".top-avatar").textContent="AD";document.querySelectorAll(".side-nav .nav-link").forEach(a=>{a.hidden=true});const nav=$(".side-nav");const items=[["#adminDashboard","Dashboard"],["#adminTransactionsPanel","Transaction History"],["#adminAccountsPanel","Reseller Accounts"],["#customerManagementPanel","Customer Management"],["#ordersManagementPanel","Orders Management"],["#adminFundingPanel","Wallet & Funding"],["#adminAnalyticsPanel","Profit & Sales Analytics"],["#networkPricingPanel","Network & Pricing"],["#supplierManagementPanel","Supplier Management"],["#reportsExportPanel","Reports & Export"],["#adminRolesPanel","Admin Roles"],["#securitySettingsPanel","Security & Settings"]];items.forEach(([href,label])=>{let a=nav.querySelector('a[href="'+href+'"]');if(!a){a=document.createElement("a");a.className="nav-link admin-only-nav";a.href=href;a.innerHTML='<span class="nav-icon">▤</span> '+label;nav.append(a)}a.hidden=false});document.querySelectorAll(".demo-alert,.stats-grid,.content-grid,#fundingPanel,#orders").forEach(el=>el.hidden=true);$("#adminAccountsPanel").hidden=false;$("#customerOrderIssuesPanel").hidden=true;$("#adminFundingPanel").hidden=false;$("#adminAnalyticsPanel").hidden=false;$("#adminTransactionsPanel").hidden=false;$("#transactionHistoryPanel").hidden=true;$("#auditLogsPanel").hidden=false;document.querySelectorAll(".admin-module-placeholder").forEach(x=>x.hidden=false);$("#adminPricingShortcut").hidden=false;$("#networkPricingPanel").hidden=true;$("#myProfile").hidden=true;$("#sideAccountMenuToggle").hidden=false}
 async function refreshSession(){try{const {data:{session},error}=await withTimeout(db.auth.getSession(),15000);if(error)throw error;if(session?.user){await loadDashboard(session.user)}else{$("#appLoading")?.remove();$("#authScreen").hidden=false;$(".app-shell").hidden=true}}catch(e){$("#appLoading")?.remove();$(".app-shell").hidden=true;$("#authScreen").hidden=false;showAuthMessage(e?.message?.includes("timed out")?"Connection is taking too long. Check your internet, then reload the page.":"Unable to restore your session. Please sign in again.",true)}}
 initPortalTheme();
-$("#themeToggle").addEventListener("click",()=>applyPortalTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
 $("#loginTab").addEventListener("click",()=>setAuthMode("login"));$("#signupTab").addEventListener("click",()=>setAuthMode("signup"));
 $("#authForm").addEventListener("submit",async e=>{e.preventDefault();const phone=normalizePhone($("#authPhone").value),password=$("#authPassword").value,first=$("#firstName").value.trim(),surname=$("#surname").value.trim();if(!phone)return showAuthMessage("Enter a valid Nigerian phone number.",true);if(password.length<8)return showAuthMessage("Password must be at least 8 characters.",true);if(authMode==="signup"&&(!first||!surname))return showAuthMessage("Enter both your first name and surname.",true);const email=await phoneLoginEmail(phone);$("#authSubmit").disabled=true;showAuthMessage("Connecting to your account...");try{if(authMode==="signup"){const {data,error}=await db.auth.signUp({email,password,options:{data:{first_name:first,surname,full_name:first+" "+surname,phone}}});if(error)throw error;if(!data.session){showAuthMessage("Email confirmation is still enabled in Supabase. Disable Confirm email in Authentication settings to use phone and password without OTP.",true);return}await loadDashboard(data.user)}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await loadDashboard(data.user)}}catch(err){const m=String(err.message||"An unexpected error occurred.");showAuthMessage(m.includes("already registered")||m.includes("already been registered")?"This phone number already has an account. Please sign in.":m,true)}finally{$("#authSubmit").disabled=false}});
 $("#logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;currentIsAdmin=false;$(".app-shell").hidden=true;$("#authScreen").hidden=false;showAuthMessage("You have signed out.")});
