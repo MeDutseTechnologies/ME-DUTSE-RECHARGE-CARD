@@ -291,10 +291,15 @@ async function createOrderVoucherPdf(id){
   return {doc,order:o,count:p.length,filename:"ME-DUTSE-TECH-"+network+"-"+o.denomination+"-PINs.pdf"};
 }
 async function openOrderVoucherPdf(id){
-  const tab=window.open("about:blank","_blank");if(!tab){showMessage("Allow pop-ups so the PDF can open.",true);return}
-  tab.document.write("<p style='font:16px Arial;padding:24px'>Preparing your PDF…</p>");
-  try{showMessage("Preparing PDF file…");const result=await createOrderVoucherPdf(id),url=URL.createObjectURL(result.doc.output("blob"));tab.location.href=url;setTimeout(()=>URL.revokeObjectURL(url),120000);showMessage(result.count+" PIN vouchers opened as PDF.");}
-  catch(e){tab.close();showMessage(e.message||"Unable to create PDF.",true)}
+  try{
+    showMessage("Preparing PDF for download…");
+    const result=await createOrderVoucherPdf(id);
+    const blob=result.doc.output("blob"),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=result.filename;a.style.display="none";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+    showMessage("PDF downloaded. Open it from your notification or Downloads. ME DUTSE TECH will remain open.");
+  }catch(e){showMessage(e.message||"Unable to create PDF.",true)}
 }
 async function shareOrderVoucherPdf(id){
   try{showMessage("Preparing PDF for sharing…");const result=await createOrderVoucherPdf(id),blob=result.doc.output("blob"),file=new File([blob],result.filename,{type:"application/pdf"});
