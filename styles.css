@@ -721,3 +721,30 @@ footer{display:none!important}
 :root[data-theme="dark"] .mobile-brand,:root[data-theme="dark"] .mobile-brand>b{color:#f0f6fa!important}
 @media(max-width:600px){.mobile-brand{display:flex!important}.mobile-brand>b{font-size:11px}.topbar{gap:8px}.top-actions{gap:7px}}
 @media(max-width:360px){.mobile-brand{gap:5px}.mobile-brand .brand-mark{width:28px;height:28px;flex-basis:28px}.mobile-brand>b{font-size:10px;letter-spacing:0}}
+
+
+/* Customer activity panels: dark transaction ledger and compact expand controls. */
+.app-shell.customer-mode #transactionHistoryPanel{background:#0b1d2b!important;border:1px solid #20394b!important;color:#edf5fa!important;box-shadow:0 8px 24px rgba(3,14,24,.22)!important}
+.app-shell.customer-mode #transactionHistoryPanel .panel-heading h2{color:#f4f8fb!important}
+.app-shell.customer-mode #transactionHistoryPanel .eyebrow{color:#78d9b1!important}
+.app-shell.customer-mode #transactionHistoryPanel .panel-sub{color:#b4c5d2!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-row{background:#132b3d!important;border-color:#29465a!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-main b{color:#f2f7fb!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-main small{color:#b3c3d0!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-amount{color:#e7f2fa!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-status{color:#b6c8d5!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-status.completed,.app-shell.customer-mode #transactionHistoryPanel .transaction-status.success{color:#65dfae!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-status.failed,.app-shell.customer-mode #transactionHistoryPanel .transaction-status.rejected{color:#ff8585!important}
+.app-shell.customer-mode #transactionHistoryPanel .transaction-status.pending,.app-shell.customer-mode #transactionHistoryPanel .transaction-status.processing{color:#ffd27a!important}
+.customer-activity-collapsible{margin-top:10px}
+.customer-activity-collapsible>summary{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:43px;padding:10px 13px;border:1px solid #dce7e9;border-radius:10px;background:#f1f7f5;color:#123b35;font-size:11px;font-weight:850;cursor:pointer;list-style:none;user-select:none}
+.customer-activity-collapsible>summary::-webkit-details-marker{display:none}
+.customer-activity-collapsible>summary .activity-toggle-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#087d55;color:#fff;font-size:15px;line-height:1}
+.customer-activity-collapsible[open]>summary .activity-toggle-icon{transform:rotate(45deg)}
+.customer-activity-body{padding-top:12px}
+.app-shell.customer-mode #transactionHistoryPanel .customer-activity-collapsible>summary{background:#15364a;border-color:#2b5369;color:#f2f8fc}
+.app-shell.customer-mode #transactionHistoryPanel .customer-activity-collapsible>summary .activity-toggle-icon{background:#0da875;color:#fff}
+.app-shell.customer-mode #transactionHistoryPanel .customer-activity-body .form-hint{color:#b8c9d5}
+.customer-activity-panel .panel-heading{margin-bottom:10px}
+.customer-activity-panel .customer-activity-collapsible>summary{background:#f2f7f5}
+@media(max-width:600px){.customer-activity-collapsible>summary{min-height:46px;padding:11px 12px;font-size:11px}.app-shell.customer-mode #transactionHistoryPanel .transaction-row{background:#132b3d!important}}
