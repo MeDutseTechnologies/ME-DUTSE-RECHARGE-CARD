@@ -328,3 +328,20 @@ footer{display:none!important}
 :root[data-theme="dark"] .btn-theme:hover{filter:brightness(1.12)}
 .btn-theme{background:#edf7f2;color:#08794f;border:1px solid #d7eee3;white-space:nowrap}
 @media(max-width:760px){.top-actions{gap:6px}.btn-theme{padding:8px 9px;font-size:9px}}
+
+/* Dark theme for customer order-support / failed-attempt cards */
+:root[data-theme="dark"] #customerOrderIssuesPanel{background:#101f2d;border-color:#263b4d;color:#e4edf4}
+:root[data-theme="dark"] #customerOrderIssuesPanel .panel-heading h2{color:#e7f0f6}
+:root[data-theme="dark"] #customerOrderIssuesPanel .panel-sub{color:#9aabba}
+:root[data-theme="dark"] .order-issue-card{background:linear-gradient(145deg,#142638 0%,#102131 100%);border-color:#30475a;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .order-issue-network{background:#173b35;color:#83e1b7}
+:root[data-theme="dark"] .order-issue-product b{color:#e5eef5}
+:root[data-theme="dark"] .order-issue-product small{color:#9aabba}
+:root[data-theme="dark"] .order-issue-status{background:#402729;color:#ffaaa5}
+:root[data-theme="dark"] .order-issue-status i{background:#ff7770}
+:root[data-theme="dark"] .order-issue-reason{background:#352527;border-color:#654044}
+:root[data-theme="dark"] .order-issue-reason-icon{background:#573236;color:#ffb5ae}
+:root[data-theme="dark"] .order-issue-reason p{color:#e5b9b5}
+:root[data-theme="dark"] .order-issue-footer{border-top-color:#2a4051}
+:root[data-theme="dark"] .order-issue-footer span{color:#8197a8}
+:root[data-theme="dark"] .order-issue-footer time{color:#b5c5d1}
