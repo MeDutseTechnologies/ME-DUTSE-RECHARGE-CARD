@@ -236,3 +236,19 @@ footer{display:none!important}
 .voucher-action-btn.share:hover{background:#e7edff}
 .voucher-action-btn.share .voucher-action-icon{background:#dfe7ff;color:#405f9e}
 @media(max-width:600px){.order-row{align-items:flex-start;flex-direction:column;gap:9px}.order-meta{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left}.voucher-actions{width:100%;justify-content:flex-start;gap:9px}.voucher-action-btn{flex:1;min-height:40px;font-size:11px}}
+
+
+/* Compact vertical PDF action column */
+.order-meta{align-content:center;justify-items:end}
+.voucher-actions{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;margin-top:5px;min-width:92px}
+.voucher-action-btn{width:100%;min-height:29px;gap:6px;padding:0 8px;border-radius:7px;font-size:9px;box-shadow:0 1px 3px rgba(15,45,65,.08)}
+.voucher-action-btn .voucher-action-icon{width:16px;height:16px;border-radius:5px;font-size:11px}
+.voucher-action-btn.open-voucher-pdf{border-color:#cce9d8;background:linear-gradient(135deg,#e8f8ee,#d5f0e0);color:#087448}
+.voucher-action-btn.open-voucher-pdf .voucher-action-icon{background:#bde7cd;color:#086b43}
+.voucher-action-btn.share{border-color:#d5def6;background:linear-gradient(135deg,#eef2ff,#dfe7ff);color:#405da0}
+.voucher-action-btn.share .voucher-action-icon{background:#cbd7ff;color:#354f91}
+@media(max-width:600px){
+ .order-meta{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:10px}
+ .voucher-actions{width:94px;min-width:94px;flex:0 0 94px;gap:5px;margin-top:0}
+ .voucher-action-btn{min-height:28px;font-size:9px}
+}
