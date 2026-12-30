@@ -694,3 +694,21 @@ footer{display:none!important}
 :root[data-theme="dark"] #securitySettingsPanel .security-check-row b.neutral{background:#51401e;color:#ffdc8a}
 :root[data-theme="dark"] #securitySettingsPanel #refreshSecurityStatus{background:#1a3447;color:#e4edf4;border-color:#3b566b}
 @media(max-width:420px){#securitySettingsPanel .security-check-row{padding:12px;font-size:12px;gap:8px}#securitySettingsPanel .security-check-row b{font-size:9px;padding:6px 8px}}
+
+
+/* Customer Leaderboard only: improve customer name, phone/order count and amount contrast. */
+.top-customers-panel .top-customer-row{min-height:62px;padding:13px 5px;border-top-color:#dce6eb}
+.top-customers-panel .rank-number{background:#e3f5eb;color:#08784f;font-size:12px}
+.top-customers-panel .customer-identity b{color:#18384d;font-size:12px;font-weight:850;line-height:1.4}
+.top-customers-panel .customer-identity small{color:#536b7c;font-size:10px;font-weight:650;line-height:1.45}
+.top-customers-panel .top-customer-row strong{color:#173d35;font-size:12px;font-weight:900}
+:root[data-theme="dark"] .top-customers-panel{background:#101f2d!important;border:1px solid #30475a!important;color:#e4edf4}
+:root[data-theme="dark"] .top-customers-panel .panel-heading h2{color:#edf5fa}
+:root[data-theme="dark"] .top-customers-panel .panel-heading .eyebrow{color:#65d5a4}
+:root[data-theme="dark"] .top-customers-panel .panel-sub{color:#b8c7d3}
+:root[data-theme="dark"] .top-customers-panel .top-customer-row{border-top-color:#30475a}
+:root[data-theme="dark"] .top-customers-panel .rank-number{background:#174936;color:#9aebbd}
+:root[data-theme="dark"] .top-customers-panel .customer-identity b{color:#f0f6fa}
+:root[data-theme="dark"] .top-customers-panel .customer-identity small{color:#c0ced8}
+:root[data-theme="dark"] .top-customers-panel .top-customer-row strong{color:#9aebbd}
+@media(max-width:420px){.top-customers-panel{padding:14px}.top-customers-panel .top-customer-row{gap:9px;padding:12px 2px}.top-customers-panel .customer-identity b{font-size:11px}.top-customers-panel .customer-identity small{font-size:9px}.top-customers-panel .top-customer-row strong{font-size:11px}}
