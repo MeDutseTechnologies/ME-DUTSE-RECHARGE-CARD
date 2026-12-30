@@ -602,3 +602,23 @@ footer{display:none!important}
 :root[data-theme="dark"] .profit-lowest{background:linear-gradient(145deg,#342126,#101f2d)!important;border-color:#56343b!important}
 @media(max-width:950px){.profit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profit-card.profit-total{grid-column:auto}}
 @media(max-width:420px){.profit-grid{gap:9px}.profit-card{min-height:108px;padding:12px}.profit-card b{font-size:14px}}
+
+
+/* Refined Profit Overview grid: balanced two-column cards with a clear total summary. */
+.profit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.profit-grid .profit-card{min-height:132px;padding:19px 20px;border-radius:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative;overflow:hidden;background:linear-gradient(145deg,#ffffff 0%,#f5faf8 100%);border:1px solid #e0ebe6;box-shadow:0 5px 18px rgba(22,57,47,.06)}
+.profit-grid .profit-card:before{left:0;top:0;bottom:0;width:4px;border-radius:0}
+.profit-grid .profit-card span{font-size:10px;letter-spacing:.8px;font-weight:800;color:#657b78}
+.profit-grid .profit-card b{font-size:clamp(18px,2.3vw,23px);line-height:1.2;margin:2px 0;font-weight:800;color:#173d35;letter-spacing:-.5px}
+.profit-grid .profit-card small{font-size:10px;line-height:1.4;color:#718391}
+.profit-grid .profit-card .profit-trend{align-self:flex-start;padding:5px 9px;border-radius:20px;font-size:9px!important;font-weight:800}
+.profit-grid .profit-card.profit-total{grid-column:1/-1;min-height:100px;background:linear-gradient(115deg,#e9f7ef 0%,#f7fcf9 100%);border-color:#cfe8d9}
+.profit-grid .profit-card.profit-total:before{background:#079565}
+.profit-grid .profit-card.profit-total b{font-size:25px;color:#08784f}
+:root[data-theme="dark"] .profit-grid .profit-card{background:linear-gradient(145deg,#132635 0%,#10212d 100%);border-color:#294353;box-shadow:0 5px 18px rgba(0,0,0,.16)}
+:root[data-theme="dark"] .profit-grid .profit-card span{color:#a8bac5}
+:root[data-theme="dark"] .profit-grid .profit-card b{color:#e6f1f2}
+:root[data-theme="dark"] .profit-grid .profit-card small{color:#a7bac5}
+:root[data-theme="dark"] .profit-grid .profit-card.profit-total{background:linear-gradient(115deg,#12382e 0%,#132b2b 100%);border-color:#28614d}
+:root[data-theme="dark"] .profit-grid .profit-card.profit-total b{color:#8ce0b7}
+@media(max-width:420px){.profit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.profit-grid .profit-card{min-height:116px;padding:13px 12px;border-radius:13px}.profit-grid .profit-card b{font-size:16px}.profit-grid .profit-card span{font-size:9px;letter-spacing:.45px}.profit-grid .profit-card small{font-size:9px}.profit-grid .profit-card.profit-total{min-height:92px}}
