@@ -223,3 +223,16 @@ footer{display:none!important}
 \n/* Deposit service charge notice */
 .funding-fee-notice{display:block;margin:14px 0 18px;padding:14px 16px;border:1px solid #d9e9df;border-left:4px solid #13845e;border-radius:10px;background:#f4faf6;color:#174b38;font-size:14px;font-weight:800;line-height:1.65;letter-spacing:.1px;overflow-wrap:anywhere}
 .funding-fee-notice strong{display:block;font-weight:800}
+
+
+/* Recent order PDF actions */
+.voucher-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:7px}
+.voucher-action-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;border:1px solid #dce9e3;border-radius:9px;background:linear-gradient(180deg,#f5fcf8 0%,#e8f6ef 100%);color:#08784f;font:700 10px/1 Manrope,sans-serif;letter-spacing:.1px;box-shadow:0 2px 5px rgba(15,91,62,.07);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.voucher-action-btn:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(15,91,62,.13);background:#e1f4e9}
+.voucher-action-btn:active{transform:translateY(0);box-shadow:none}
+.voucher-action-btn:focus-visible{outline:3px solid #0b9b6740;outline-offset:2px}
+.voucher-action-btn .voucher-action-icon{width:19px;height:19px;display:grid;place-items:center;border-radius:6px;background:#d5efdf;color:#08784f;font-size:14px;font-weight:800}
+.voucher-action-btn.share{border-color:#dce4f5;background:linear-gradient(180deg,#f7f9ff 0%,#edf2ff 100%);color:#405f9e}
+.voucher-action-btn.share:hover{background:#e7edff}
+.voucher-action-btn.share .voucher-action-icon{background:#dfe7ff;color:#405f9e}
+@media(max-width:600px){.order-row{align-items:flex-start;flex-direction:column;gap:9px}.order-meta{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left}.voucher-actions{width:100%;justify-content:flex-start;gap:9px}.voucher-action-btn{flex:1;min-height:40px;font-size:11px}}
