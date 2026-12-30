@@ -209,6 +209,7 @@
             <section class="profile-action-card danger-card"><h3>Delete Account</h3><p>Permanently close your account. Account deletion is not available until secure server-side deletion and transaction-retention safeguards are configured.</p><button class="btn btn-danger-outline" id="deleteAccountBtn" type="button">Request Account Closure</button></section>
           </div>
         </section>
+        <section class="panel transaction-history-panel" id="customerOrderIssuesPanel"><div class="panel-heading"><div><p class="eyebrow">ORDER SUPPORT</p><h2>Unsuccessful Order Attempts</h2><p class="panel-sub">See why an e-PIN request did not complete. Failed requests are not charged.</p></div><button class="btn btn-outline-dark" id="refreshOrderIssues" type="button">Refresh</button></div><div id="customerOrderIssuesList" class="admin-data-list"><p>Order attempt history will appear here.</p></div></section>
         <section class="panel recent-panel" id="orders"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Recent Orders</h2></div><a href="#history" class="view-all" id="viewHistory">View all history →</a></div><div class="empty-state"><span class="empty-icon">▤</span><b>No orders yet</b><p>Your recent orders will appear here.</p></div></section>
         
       </div>
@@ -218,7 +219,7 @@
     (function(){
       function loadApp(){
         var app=document.createElement("script");
-        app.src="app.js?v=20261230-airtime-voucher-redesign-10";app.onerror=function(){var loader=document.getElementById("appLoading");if(loader)loader.innerHTML="<b>ME DUTSE TECH</b><small>The app could not finish loading. Check your internet and tap Refresh.</small><button type=\"button\" onclick=\"location.reload()\">Refresh</button>";};
+        app.src="app.js?v=20261230-epin-error-handling-11";app.onerror=function(){var loader=document.getElementById("appLoading");if(loader)loader.innerHTML="<b>ME DUTSE TECH</b><small>The app could not finish loading. Check your internet and tap Refresh.</small><button type=\"button\" onclick=\"location.reload()\">Refresh</button>";};
         document.body.appendChild(app);
       }
       function loadFallback(){
