@@ -6,7 +6,8 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const withTimeout=(promise,ms=20000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Connection timed out. Check your internet and reload.")),ms))]);
 const $=s=>document.querySelector(s);
 const message=$("#message"),authMessage=$("#authMessage"),valueInput=$("#value"),quantityInput=$("#quantity"),totalAmount=$("#totalAmount");
-let selectedNetwork="mtn",authMode="login",currentUser=null,currentProfile=null,currentIsAdmin=false,currentCanManageAccounts=false,currentAdminRole="admin",resellerPriceMap={};\nlet gsubzSecurityEvidence={};
+let selectedNetwork="mtn",authMode="login",currentUser=null,currentProfile=null,currentIsAdmin=false,currentCanManageAccounts=false,currentAdminRole="admin",resellerPriceMap={};
+let gsubzSecurityEvidence={};
 const naira=n=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",minimumFractionDigits:2}).format(Number(n||0));
 function showMessage(t,e=false){message.textContent=t;message.classList.toggle("error",e)}
 function showAuthMessage(t,e=false){authMessage.textContent=t;authMessage.classList.toggle("error",e)}
