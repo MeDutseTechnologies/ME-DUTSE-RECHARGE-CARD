@@ -6,7 +6,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const withTimeout=(promise,ms=20000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Connection timed out. Check your internet and reload.")),ms))]);
 const $=s=>document.querySelector(s);
 const message=$("#message"),authMessage=$("#authMessage"),valueInput=$("#value"),quantityInput=$("#quantity"),totalAmount=$("#totalAmount");
-let selectedNetwork="mtn",authMode="login",currentUser=null,currentProfile=null,currentIsAdmin=false,currentCanManageAccounts=false,currentAdminRole="admin",resellerPriceMap={};
+let selectedNetwork="mtn",authMode="login",currentUser=null,currentProfile=null,currentIsAdmin=false,currentCanManageAccounts=false,currentAdminRole="admin",resellerPriceMap={};\nlet gsubzSecurityEvidence={};
 const naira=n=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",minimumFractionDigits:2}).format(Number(n||0));
 function showMessage(t,e=false){message.textContent=t;message.classList.toggle("error",e)}
 function showAuthMessage(t,e=false){authMessage.textContent=t;authMessage.classList.toggle("error",e)}
@@ -120,9 +120,10 @@ function renderAdminOrders(){
 }
 async function loadGsubzBalance(){
  if(!currentIsAdmin)return;const value=$("#gsubzBalanceValue"),meta=$("#gsubzBalanceMeta"),status=$("#gsubzConnectionStatus");
- value.textContent="Checking...";status.textContent="Connecting";
+ gsubzSecurityEvidence={};value.textContent="Checking...";status.textContent="Connecting";
  const {data,error}=await db.functions.invoke("gsubz-wallet-balance",{body:{}});
  if(error||data?.error){value.textContent="Unavailable";meta.textContent=data?.error||error?.message||"Balance check failed.";status.textContent="Connection issue";return}
+ gsubzSecurityEvidence=data.security||{};
  value.textContent=naira(data.balance);meta.textContent="Last checked "+new Date(data.checked_at).toLocaleString("en-NG");status.textContent="Connected";
 }
 function downloadAdminCsv(filename,rows,columns){
@@ -166,8 +167,19 @@ async function loadAdminAuditLogs(){
 async function loadSecurityChecks(){
  const host=$("#securityChecksList");host.innerHTML="<p>Checking security configuration...</p>";
  const [session,role,orders]=await Promise.all([db.auth.getSession(),db.from("admin_roles").select("role").eq("user_id",currentUser.id),db.from("orders").select("id",{count:"exact",head:true})]);
- const checks=[["Authenticated session",!!session.data?.session],["Administrator role verified",!role.error&&!!role.data?.length],["Database access",!orders.error],["GSUBZ secret isolation","Server-side only"],["Supplier balance endpoint","Protected by user JWT and admin role"],["Wallet order processing","Server-side atomic debit and settlement"]];
- host.innerHTML=checks.map(([label,ok])=>'<div class="security-check-row"><span>'+safe(label)+'</span><b class="'+(ok===true?"good":"neutral")+'">'+(ok===true?"Passed":ok===false?"Check failed":safe(ok))+'</b></div>').join("");
+ const roles=role.data||[];
+ const adminVerified=!role.error&&roles.some(x=>["admin","super_admin"].includes(x.role));
+ const supplierVerified=gsubzSecurityEvidence.jwt_verified===true&&gsubzSecurityEvidence.admin_role_verified===true;
+ const secretVerified=gsubzSecurityEvidence.secret_configured===true;
+ const checks=[
+  ["Authenticated session",!!session.data?.session],
+  ["Administrator role verified",adminVerified],
+  ["Database access",!orders.error],
+  ["GSUBZ secret isolation",secretVerified?"Verified by server":"Not verified — refresh supplier balance"],
+  ["Supplier balance endpoint",supplierVerified?"JWT and Admin role verified":"Not verified — refresh supplier balance"],
+  ["Wallet order processing","Service-role-only atomic debit and settlement"]
+ ];
+ host.innerHTML=checks.map(([label,ok])=>'<div class="security-check-row"><span>'+safe(label)+'</span><b class="'+(ok===true?"good":ok===false?"neutral":String(ok).startsWith("Not verified")?"neutral":"good")+'">'+(ok===true?"Passed":ok===false?"Check failed":safe(ok))+'</b></div>').join("");
 }
 $("#refreshCustomers").addEventListener("click",loadAdminCustomers);$("#customerSearch").addEventListener("input",renderAdminCustomers);
 $("#refreshOrdersAdmin").addEventListener("click",loadAdminOrders);$("#orderSearch").addEventListener("input",renderAdminOrders);$("#orderStatusFilter").addEventListener("change",renderAdminOrders);
