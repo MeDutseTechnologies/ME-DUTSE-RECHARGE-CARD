@@ -252,3 +252,40 @@ footer{display:none!important}
  .voucher-actions{width:94px;min-width:94px;flex:0 0 94px;gap:5px;margin-top:0}
  .voucher-action-btn{min-height:28px;font-size:9px}
 }
+
+
+/* Professional reseller order support cards */
+#customerOrderIssuesPanel{overflow:hidden}
+#customerOrderIssuesPanel>.panel-heading{align-items:center;margin-bottom:16px}
+#customerOrderIssuesPanel .panel-heading h2{font-size:16px;letter-spacing:-.35px}
+#customerOrderIssuesPanel .panel-sub{font-size:11px;line-height:1.55;max-width:420px}
+#customerOrderIssuesList{display:grid;gap:10px}
+.order-issue-card{min-width:0;padding:14px 15px;border:1px solid #e8edf0;border-radius:11px;background:linear-gradient(145deg,#fff 0%,#fbfdfc 100%);box-shadow:0 2px 8px #18344708}
+.order-issue-top,.order-issue-product,.order-issue-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.order-issue-product{justify-content:flex-start;min-width:0}
+.order-issue-network{display:inline-grid;place-items:center;min-width:58px;height:32px;padding:0 9px;border-radius:8px;background:#edf5f1;color:#08794f;font-size:10px;font-weight:800;letter-spacing:.35px}
+.order-issue-product b,.order-issue-product small{display:block}
+.order-issue-product b{font-family:Manrope,sans-serif;color:#183447;font-size:13px;font-weight:800}
+.order-issue-product small{margin-top:3px;color:#8795a1;font-size:10px}
+.order-issue-status{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:5px 9px;border-radius:20px;background:#fff1f0;color:#c34c48;font-size:9px;font-weight:800}
+.order-issue-status i{width:6px;height:6px;border-radius:50%;background:#d85b56}
+.order-issue-reason{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:10px 11px;border:1px solid #f4e4e2;border-radius:8px;background:#fff8f7}
+.order-issue-reason-icon{display:grid;place-items:center;flex:0 0 17px;width:17px;height:17px;border-radius:50%;background:#f9e2e0;color:#bd514b;font-size:11px;font-weight:900}
+.order-issue-reason p{margin:0;color:#805a58;font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+.order-issue-footer{justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px solid #f0f3f4}
+.order-issue-footer span{color:#9aa6af;font-size:8px;font-weight:800;letter-spacing:1px}
+.order-issue-footer time{color:#718391;font-size:9px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ #customerOrderIssuesPanel{padding:13px}
+ #customerOrderIssuesPanel>.panel-heading{gap:8px;align-items:flex-start}
+ #customerOrderIssuesPanel .panel-heading h2{font-size:14px}
+ #customerOrderIssuesPanel .panel-sub{font-size:9px}
+ #customerOrderIssuesPanel>.panel-heading>.btn{padding:8px 9px;font-size:9px}
+ .order-issue-card{padding:12px}
+ .order-issue-network{min-width:52px;height:29px;font-size:9px}
+ .order-issue-product b{font-size:12px}
+ .order-issue-status{font-size:8px;padding:5px 7px}
+ .order-issue-reason{margin-top:10px;padding:9px}
+ .order-issue-reason p{font-size:9px}
+ .order-issue-footer time{font-size:8px}
+}
