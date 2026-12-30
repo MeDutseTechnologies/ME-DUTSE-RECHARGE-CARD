@@ -136,7 +136,9 @@
             <article class="profit-card"><span>Today Profit</span><b id="profitToday">Awaiting cost data</b><small id="trendToday" class="profit-trend">—</small></article>
             <article class="profit-card"><span>Weekly Profit</span><b id="profitWeek">Awaiting cost data</b><small id="trendWeek" class="profit-trend">—</small></article>
             <article class="profit-card"><span>Monthly Profit</span><b id="profitMonth">Awaiting cost data</b><small id="trendMonth" class="profit-trend">—</small></article>
-            <article class="profit-card"><span>Yearly Profit</span><b id="profitYear">Awaiting cost data</b><small id="trendYear" class="profit-trend">—</small></article>
+            <article class="profit-card"><span>Yearly Profit</span><b id="profitYear">Awaiting cost data</b><small id="trendYear" class="profit-trend">↕ Trend unavailable</small></article>
+            <article class="profit-card profit-highlight profit-highest"><span>Highest Profit</span><b id="profitHighest">Awaiting cost data</b><small id="profitHighestLabel">Highest recorded period</small></article>
+            <article class="profit-card profit-highlight profit-lowest"><span>Lowest Profit</span><b id="profitLowest">Awaiting cost data</b><small id="profitLowestLabel">Lowest recorded period</small></article>
             <article class="profit-card profit-total"><span>Total Profit</span><b id="profitTotal">Awaiting cost data</b><small>All recorded completed orders</small></article>
           </div>
           <section class="panel top-customers-panel"><div class="panel-heading"><div><p class="eyebrow">CUSTOMER LEADERBOARD</p><h2>Top 10 Customers</h2><p class="panel-sub">Ranked by total value of successful and partially delivered orders.</p></div></div><div id="topCustomersList" class="top-customers-list"><p>Loading customer rankings...</p></div></section>
@@ -222,7 +224,7 @@
     (function(){
       function loadApp(){
         var app=document.createElement("script");
-        app.src="app.js?v=20261230-admin-card-consistency-5";app.onerror=function(){var loader=document.getElementById("appLoading");if(loader)loader.innerHTML="<b>ME DUTSE TECH</b><small>The app could not finish loading. Check your internet and tap Refresh.</small><button type=\"button\" onclick=\"location.reload()\">Refresh</button>";};
+        app.src="app.js?v=20261230-profit-cards-6";app.onerror=function(){var loader=document.getElementById("appLoading");if(loader)loader.innerHTML="<b>ME DUTSE TECH</b><small>The app could not finish loading. Check your internet and tap Refresh.</small><button type=\"button\" onclick=\"location.reload()\">Refresh</button>";};
         document.body.appendChild(app);
       }
       function loadFallback(){
