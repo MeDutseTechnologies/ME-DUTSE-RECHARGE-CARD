@@ -153,8 +153,9 @@
         </section>
 
         <section class="panel transaction-history-panel admin-transactions-panel" id="adminTransactionsPanel" hidden>
-          <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>All Customer Transactions</h2><p class="panel-sub">Wallet activity and e-PIN orders across reseller accounts.</p></div><button class="btn btn-outline-dark" id="refreshAdminTransactions" type="button">Refresh</button></div>
-          <div id="adminTransactionsList" class="transaction-list"><p class="form-hint">Loading customer transactions...</p></div>
+          <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>Customer Transactions</h2><p class="panel-sub">Separated e-PIN orders and wallet funding activity.</p></div><button class="btn btn-outline-dark" id="refreshAdminTransactions" type="button">Refresh All</button></div>
+          <details class="admin-collapsible" open><summary><span><b>e-PIN Transactions</b><small>Orders, wallet debits and refunds for e-PINs</small></span><span class="collapse-mark">＋</span></summary><div class="admin-collapsible-body"><div id="adminEpinTransactionsList" class="transaction-list"><p>Loading e-PIN transactions...</p></div></div></details>
+          <details class="admin-collapsible"><summary><span><b>Wallet Funding Transactions</b><small>Deposit requests and wallet credits</small></span><span class="collapse-mark">＋</span></summary><div class="admin-collapsible-body"><div id="adminWalletTransactionsList" class="transaction-list"><p>Loading wallet funding transactions...</p></div></div></details>
         </section>
         <div class="admin-modules-grid">
         <section class="panel admin-module-placeholder" id="customerManagementPanel">
@@ -180,10 +181,10 @@
  <p id="adminRoleMessage" class="form-hint">Role changes are restricted to Super Admin and are recorded in Audit Logs.</p>
  <div id="adminRolesList" class="admin-data-list"><p>Administrator directory will load here.</p></div>
 </section>
-        <section class="panel admin-module-placeholder" id="auditLogsPanel">
- <div class="panel-heading"><div><p class="eyebrow">SECURITY RECORDS</p><h2>Audit Logs</h2><p class="panel-sub">Review administrator role changes and reseller account status changes.</p></div><button class="btn btn-outline-dark" id="refreshAuditLogs" type="button">Refresh</button></div>
- <div id="adminAuditLogs" class="admin-data-list"><p>Audit events will load here.</p></div>
-</section>
+        <details class="panel admin-module-placeholder admin-collapsible audit-collapsible" id="auditLogsPanel">
+          <summary><span><small class="eyebrow">SECURITY RECORDS</small><b>Audit Logs</b><small class="panel-sub">Tap to review administrator role changes and reseller account status changes.</small></span><span class="collapse-mark">＋</span></summary>
+          <div class="admin-collapsible-body"><div class="audit-toolbar"><span>Administrator and account activity records</span><button class="btn btn-outline-dark" id="refreshAuditLogs" type="button">Refresh</button></div><div id="adminAuditLogs" class="admin-data-list"><p>Audit events will load here.</p></div></div>
+        </details>
         <section class="panel admin-module-placeholder" id="securitySettingsPanel">
  <div class="panel-heading"><div><p class="eyebrow">PORTAL PROTECTION</p><h2>Security & Settings</h2><p class="panel-sub">Live security configuration checks. Sensitive credentials are not displayed.</p></div><button class="btn btn-outline-dark" id="refreshSecurityStatus" type="button">Run Checks</button></div>
  <div id="securityChecksList" class="security-check-list"><p>Security checks will run when the dashboard opens.</p></div>
