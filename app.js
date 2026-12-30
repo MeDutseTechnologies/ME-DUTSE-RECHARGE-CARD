@@ -201,7 +201,7 @@ async function loadAdminOrders(){
  if(pe){host.textContent="Unable to load reseller details: "+pe.message;return}
  const pm=new Map((profiles||[]).map(x=>[x.id,x]));window.adminOrderRows=(orders.data||[]).map(o=>({...o,profile:pm.get(o.user_id)||{}}));
  window.adminOrderFailures=(attempts.data||[]).map(o=>({...o,profile:pm.get(o.user_id)||{}}));renderAdminOrders();
- if(window.adminOrderFailures.length){host.insertAdjacentHTML("beforeend",'<h3 class="admin-subheading">Failed e-PIN Attempts</h3>'+window.adminOrderFailures.map(x=>{const p=x.profile,n=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||"Customer";return '<article class="admin-data-row"><div class="admin-data-main"><b>'+safe((x.network||"").toUpperCase())+' ₦'+safe(x.denomination)+' · '+safe(x.quantity)+' PINs</b><small>'+safe(n)+' · '+safe(p.phone||"") +'</small><small>'+safe(x.error_message)+'</small><small>'+safe(x.error_code)+' · '+new Date(x.created_at).toLocaleString("en-NG")+'</small></div><span class="admin-status-pill failed">Failed</span></article>'}).join(""))}
+
 }
 function renderAdminOrders(){
  const host=$("#adminOrdersList"),term=($("#orderSearch")?.value||"").trim().toLowerCase(),status=$("#orderStatusFilter")?.value||"";
