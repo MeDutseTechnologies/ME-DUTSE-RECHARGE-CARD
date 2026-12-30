@@ -167,10 +167,15 @@
  <div class="admin-toolbar"><input id="customerSearch" type="search" placeholder="Search name or phone number"><span id="customerCount" class="form-hint">Customer directory</span></div>
  <div id="adminCustomerDirectory" class="admin-data-list"><p>Customer directory will load here.</p></div>
 </section>
-        <section class="panel admin-module-placeholder" id="ordersManagementPanel">
- <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Orders Management</h2><p class="panel-sub">Track e-PIN orders, supplier references, delivery quantities and status.</p></div><button class="btn btn-outline-dark" id="refreshOrdersAdmin" type="button">Refresh</button></div>
- <div class="admin-toolbar"><input id="orderSearch" type="search" placeholder="Search order ID, reseller phone or network"><select id="orderStatusFilter"><option value="">All statuses</option><option value="success">Success</option><option value="partial">Partial</option><option value="failed">Failed</option><option value="processing">Processing</option></select></div>
- <div id="adminOrdersList" class="admin-data-list"><p>Order records will load here.</p></div>
+        <section class="panel admin-module-placeholder admin-orders-section" id="ordersManagementPanel">
+ <details class="admin-section-collapsible" open>
+  <summary><span><p class="eyebrow">ADMIN CONTROL CENTER</p><b class="admin-section-title">Orders Management</b><small class="panel-sub">Track e-PIN orders, supplier references, delivery quantities and status.</small></span><span class="admin-toggle-indicator" aria-hidden="true">＋</span></summary>
+  <div class="admin-section-body">
+   <div class="admin-section-toolbar"><span>Manage and review all reseller orders.</span><button class="btn btn-outline-dark" id="refreshOrdersAdmin" type="button">Refresh</button></div>
+   <div class="admin-toolbar"><input id="orderSearch" type="search" placeholder="Search order ID, reseller phone or network"><select id="orderStatusFilter"><option value="">All statuses</option><option value="success">Success</option><option value="partial">Partial</option><option value="failed">Failed</option><option value="processing">Processing</option></select></div>
+   <div id="adminOrdersList" class="admin-data-list"><p>Order records will load here.</p></div>
+  </div>
+ </details>
 </section>
         
         
@@ -222,7 +227,7 @@
     (function(){
       function loadApp(){
         var app=document.createElement("script");
-        app.src="app.js?v=20261230-profit-grid-7";app.onerror=function(){var loader=document.getElementById("appLoading");if(loader)loader.innerHTML="<b>ME DUTSE TECH</b><small>The app could not finish loading. Check your internet and tap Refresh.</small><button type=\"button\" onclick=\"location.reload()\">Refresh</button>";};
+        app.src="app.js?v=20261230-admin-collapse-8";app.onerror=function(){var loader=document.getElementById("appLoading");if(loader)loader.innerHTML="<b>ME DUTSE TECH</b><small>The app could not finish loading. Check your internet and tap Refresh.</small><button type=\"button\" onclick=\"location.reload()\">Refresh</button>";};
         document.body.appendChild(app);
       }
       function loadFallback(){
