@@ -1,4 +1,4 @@
-const CACHE = "me-dutse-tech-v19";
+const CACHE = "me-dutse-tech-v20";
 const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./assets/logo.svg"];
 
 self.addEventListener("install", event => {
