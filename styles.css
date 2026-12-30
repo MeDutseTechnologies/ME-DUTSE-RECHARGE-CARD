@@ -676,3 +676,21 @@ footer{display:none!important}
 :root[data-theme="dark"] #auditLogsPanel .admin-data-main>b{color:#eaf2f7}
 :root[data-theme="dark"] #auditLogsPanel .admin-data-main>small{color:#b3c2ce;overflow-wrap:anywhere;word-break:break-word}
 :root[data-theme="dark"] #auditLogsPanel #refreshAuditLogs{background:#1a3447;color:#dceaf2;border-color:#3b566b}
+
+
+/* Security & Settings: improve readability of the three portal-protection checks only. */
+#securitySettingsPanel .security-check-list{gap:11px}
+#securitySettingsPanel .security-check-row{min-height:48px;padding:14px 16px;font-size:13px;font-weight:750;color:#263f50;background:#f7fafc;border:1px solid #d8e3ea;border-radius:12px}
+#securitySettingsPanel .security-check-row>span{color:inherit;font-weight:750;line-height:1.45}
+#securitySettingsPanel .security-check-row b{flex:0 0 auto;padding:6px 10px;border-radius:20px;font-size:10px;letter-spacing:.45px;background:#e4f5eb;color:#08784f}
+#securitySettingsPanel .security-check-row b.neutral{background:#fff3d9;color:#805600}
+:root[data-theme="dark"] #securitySettingsPanel{background:#101f2d!important;border:1px solid #30475a!important;color:#e4edf4!important}
+:root[data-theme="dark"] #securitySettingsPanel .panel-heading h2{color:#edf5fa}
+:root[data-theme="dark"] #securitySettingsPanel .panel-heading .eyebrow{color:#65d5a4}
+:root[data-theme="dark"] #securitySettingsPanel .panel-sub,:root[data-theme="dark"] #securitySettingsPanel>.form-hint{color:#b8c7d3}
+:root[data-theme="dark"] #securitySettingsPanel .security-check-row{background:linear-gradient(145deg,#172c3d 0%,#132535 100%);border-color:#385267;color:#e8f1f6;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+:root[data-theme="dark"] #securitySettingsPanel .security-check-row>span{color:#e8f1f6}
+:root[data-theme="dark"] #securitySettingsPanel .security-check-row b{background:#174936;color:#9aebbd}
+:root[data-theme="dark"] #securitySettingsPanel .security-check-row b.neutral{background:#51401e;color:#ffdc8a}
+:root[data-theme="dark"] #securitySettingsPanel #refreshSecurityStatus{background:#1a3447;color:#e4edf4;border-color:#3b566b}
+@media(max-width:420px){#securitySettingsPanel .security-check-row{padding:12px;font-size:12px;gap:8px}#securitySettingsPanel .security-check-row b{font-size:9px;padding:6px 8px}}
