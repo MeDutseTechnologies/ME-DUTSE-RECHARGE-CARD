@@ -175,10 +175,7 @@ async function loadSecurityChecks(){
  const checks=[
   ["Authenticated session",!!session.data?.session],
   ["Administrator role verified",adminVerified],
-  ["Database access",!orders.error],
-  ["GSUBZ secret isolation",secretVerified?"Verified by server":"Not verified — refresh supplier balance"],
-  ["Supplier balance endpoint",supplierVerified?"JWT and Admin role verified":"Not verified — refresh supplier balance"],
-  ["Wallet order processing","Service-role-only atomic debit and settlement"]
+  ["Database access",!orders.error]
  ];
  host.innerHTML=checks.map(([label,ok])=>'<div class="security-check-row"><span>'+safe(label)+'</span><b class="'+(ok===true?"good":ok===false?"neutral":String(ok).startsWith("Not verified")?"neutral":"good")+'">'+(ok===true?"Passed":ok===false?"Check failed":safe(ok))+'</b></div>').join("");
 }
