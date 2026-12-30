@@ -221,7 +221,7 @@ $("#refreshAdminRoles").addEventListener("click",loadAdminRoles);$("#grantAdminR
 $("#refreshAuditLogs").addEventListener("click",loadAdminAuditLogs);$("#refreshSecurityStatus").addEventListener("click",loadSecurityChecks);
 
 async function printOrderVoucher(id){
-  showMessage("Preparing individual recharge cards...");
+  showMessage("Preparing A4 airtime PIN sheet...");
   const {data:o,error:oe}=await db.from("orders").select("id,network,denomination,quantity,status,delivered_quantity,created_at").eq("id",id).single();
   if(oe||!o){showMessage("Unable to load this order.",true);return}
   const {data:p,error:pe}=await db.from("order_pins").select("pin,serial_number").eq("order_id",id).order("created_at",{ascending:true});
@@ -230,55 +230,20 @@ async function printOrderVoucher(id){
   const theme=({MTN:{color:"#f2c500",ink:"#302900"},AIRTEL:{color:"#e32935",ink:"#fff"},GLO:{color:"#078b55",ink:"#fff"},"9MOBILE":{color:"#078b55",ink:"#fff"}})[network]||{color:"#087f60",ink:"#fff"};
   const date=new Date(o.created_at);
   const dateText=date.toLocaleDateString("en-NG",{day:"2-digit",month:"short",year:"numeric"});
-  const timeText=date.toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
   const shortOrder=String(o.id).slice(0,8).toUpperCase();
-  const cards=p.map((x,i)=>`<article class="voucher-card" style="--network:${theme.color};--network-ink:${theme.ink}">
-    <div class="card-top"><div class="brand"><span class="brand-symbol">MD</span><span><b>ME DUTSE TECH</b><small>ME DUTSE TECHNOLOGIES</small></span></div><span class="network">${safe(network)}</span></div>
-    <div class="value-row"><div><small>RECHARGE VOUCHER</small><strong>₦${safe(o.denomination)}</strong></div><span class="card-no">CARD ${String(i+1).padStart(2,"0")} / ${String(p.length).padStart(2,"0")}</span></div>
-    <div class="pin-label">RECHARGE PIN</div><div class="pin-code">${safe(x.pin)}</div>
-    <div class="card-bottom"><div><small>SERIAL NUMBER</small><b>${safe(x.serial_number||"—")}</b></div><div class="date"><small>ISSUED</small><b>${safe(dateText)} · ${safe(timeText)}</b></div></div>
-    <div class="instruction">Dial <b>*311*${safe(x.pin)}#</b> and press CALL to recharge.</div>
-    <div class="card-footer"><span>Order: ${safe(shortOrder)}</span><span>Keep this PIN safe</span></div>
-  </article>`).join("");
+  const perPage=75,sheets=[];
+  for(let offset=0;offset<p.length;offset+=perPage){
+    const pagePins=p.slice(offset,offset+perPage);
+    const cards=pagePins.map((x,i)=>'<article class="voucher-card" style="--network:'+theme.color+';--network-ink:'+theme.ink+'"><div class="card-top"><b>ME DUTSE TECH</b><span class="network">'+safe(network)+'</span></div><div class="value-row"><b>₦'+safe(o.denomination)+' AIRTIME</b><span>'+(offset+i+1)+'/'+p.length+'</span></div><div class="pin-code">'+safe(x.pin)+'</div><div class="serial">S/N: '+safe(x.serial_number||"—")+'</div></article>').join("");
+    sheets.push('<section class="sheet"><header class="print-head"><b>ME DUTSE TECH · '+safe(network)+' RECHARGE VOUCHERS</b><span>₦'+safe(o.denomination)+' · '+safe(dateText)+' · '+pagePins.length+' PINs · Page '+(sheets.length+1)+'</span></header><main class="voucher-grid">'+cards+'</main><footer class="sheet-footer">Order '+safe(shortOrder)+' · Keep your recharge PINs safe</footer></section>');
+  }
   const w=window.open("","_blank");
   if(!w){showMessage("Allow pop-ups to print or save these cards as PDF.",true);return}
-  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ME DUTSE TECH Recharge Cards</title><style>
-    @page{size:A4 portrait;margin:6mm}
-    *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-    html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#142b3b}
-    body{background:#edf2f4}
-    .print-head{display:flex;justify-content:space-between;align-items:center;gap:3mm;margin:0 0 3mm;padding:0 0 2mm;border-bottom:1px solid #ccd8df;font-size:7px;color:#526779}
-    .print-head b{font-size:10px;color:#123b36;letter-spacing:.2px}
-    .voucher-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5mm}
-    .voucher-card{height:25mm;min-width:0;position:relative;overflow:hidden;border:1px solid #c5d0d7;border-left:1.5mm solid var(--network);border-radius:1.5mm;background:#fff!important;padding:1.1mm 1.2mm;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
-    .card-top{display:flex;align-items:center;justify-content:space-between;gap:1mm;padding-left:.3mm}
-    .brand{display:flex;align-items:center;gap:1mm}.brand-symbol{width:4mm;height:4mm;flex:0 0 4mm;border-radius:1mm;background:#087b58!important;color:#fff!important;display:grid;place-items:center;font-size:5px;font-weight:900}
-    .brand b,.brand small{display:block}.brand b{font-size:6px;letter-spacing:0;color:#102e42}.brand small{font-size:4px;color:#526779;margin-top:.3mm;letter-spacing:.15px}
-    .network{background:var(--network)!important;color:var(--network-ink)!important;border:1px solid var(--network);font-size:6.5px;font-weight:900;padding:.7mm 1.6mm;border-radius:8mm}
-    .value-row{display:flex;align-items:end;justify-content:space-between;margin:1.1mm 0 .7mm;padding-left:.3mm}
-    .value-row small,.pin-label,.card-bottom small{display:block;color:#536779;font-size:4px;font-weight:800;letter-spacing:.25px}
-    .value-row strong{display:block;font-size:9px;line-height:1;color:#102e42}
-    .card-no{font-size:5.2px;color:#40586a;font-weight:700}
-    .pin-label{padding-left:.3mm}
-    .pin-code{margin:.5mm 0 .7mm;padding:.8mm 1mm;background:#f0f7f3!important;border:1px solid #c8dfd2;border-radius:.8mm;font:900 9px/1 "Courier New",monospace;letter-spacing:.65px;text-align:center;color:#063d2e!important;white-space:nowrap}
-    .card-bottom{display:flex;justify-content:space-between;gap:1mm;padding-left:.3mm}.card-bottom>div{min-width:0;flex:1}.card-bottom b{display:block;font-size:4px;color:#1d3547;margin-top:.4mm;overflow-wrap:anywhere}
-    .card-bottom .date{text-align:right}
-    .instruction{margin-top:auto;padding:.65mm .8mm;background:#edf2f5!important;border-radius:.7mm;font-size:4px;color:#263f50;text-align:center}
-    .instruction b{color:#075f43;font-family:"Courier New",monospace;font-size:4.3px}
-    .card-footer{display:flex;justify-content:space-between;gap:1mm;margin-top:.5mm;padding-left:.3mm;color:#526779;font-size:3.6px}
-    .print-actions{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:10px;padding:10px;background:#102b40}
-    .print-actions button{border:0;border-radius:7px;padding:9px 16px;background:#0c9a69;color:#fff;font-weight:700}
-    .print-actions button:last-child{background:#526575}
-    @media screen{body{padding:10px}.voucher-grid{max-width:190mm;margin:auto}.print-head{max-width:190mm;margin:0 auto 3mm}.voucher-card{box-shadow:0 2px 7px #102b4018}}
-    @media print{body{background:#fff}.print-actions{display:none}.voucher-card{box-shadow:none}.print-head{margin-bottom:2mm}}
-  </style></head><body>
-    <div class="print-actions"><button onclick="window.print()">Print / Save PDF</button><button onclick="window.close()">Close</button></div>
-    <div class="print-head"><b>ME DUTSE TECH · INDIVIDUAL RECHARGE VOUCHERS</b><span>${safe(dateText)} · ${safe(timeText)} · ${p.length} cards</span></div>
-    <main class="voucher-grid">${cards}</main>
-    <script>window.addEventListener("load",()=>setTimeout(()=>window.print(),450));<\/script>
-  </body></html>`);
-  w.document.close();
-  showMessage(p.length+" individual recharge cards are ready to print.");
+  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ME DUTSE TECH Airtime PINs</title><style>'+
+  '@page{size:A4 portrait;margin:5mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#142b3b}body{background:#edf2f4}.sheet{width:200mm;height:287mm;margin:0 auto;padding:0;display:flex;flex-direction:column;break-after:page;page-break-after:always;overflow:hidden}.sheet:last-child{break-after:auto;page-break-after:auto}.print-head{height:8mm;flex:0 0 8mm;display:flex;justify-content:space-between;align-items:center;gap:2mm;border-bottom:1px solid #aebdc6;margin-bottom:1.5mm;font-size:6.5pt;color:#526779}.print-head b{font-size:9pt;color:#123b36}.voucher-grid{height:274mm;flex:0 0 274mm;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));gap:1mm}.voucher-card{min-width:0;min-height:0;overflow:hidden;border:1px solid #aebdc6;border-left:1.2mm solid var(--network);border-radius:1mm;background:#fff!important;padding:1mm;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;page-break-inside:avoid}.card-top{display:flex;justify-content:space-between;align-items:center;gap:.5mm;font-size:6pt;font-weight:900;color:#102e42}.network{background:var(--network)!important;color:var(--network-ink)!important;border-radius:2mm;padding:.4mm 1mm;font-size:5.5pt;font-weight:900}.value-row{display:flex;justify-content:space-between;align-items:center;gap:.5mm;font-size:5.5pt;font-weight:800;color:#324b5c}.value-row span{font-size:4.5pt;color:#667987}.pin-code{width:100%;text-align:center;font-family:"Courier New",monospace;font-size:10pt;font-weight:900;line-height:1.15;letter-spacing:.25px;color:#063d2e!important;white-space:nowrap}.serial{font-size:4pt;color:#526779;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sheet-footer{height:3mm;flex:0 0 3mm;text-align:right;font-size:5pt;color:#667987;padding-top:.5mm}.print-actions{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:10px;padding:10px;background:#102b40}.print-actions button{border:0;border-radius:7px;padding:9px 16px;background:#0c9a69;color:#fff;font-weight:700}.print-actions button:last-child{background:#526575}@media screen{body{padding:10px}.sheet{background:#fff;padding:0 5mm;box-shadow:0 2px 12px #102b4020;margin:10px auto}.voucher-grid{height:274mm}}@media print{body{background:#fff}.print-actions{display:none}.sheet{margin:0;padding:0;box-shadow:none}}</style></head><body><div class="print-actions"><button onclick="window.print()">Print / Save PDF</button><button onclick="window.close()">Close</button></div>'+
+  sheets.join("")+'<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),450));</scr'+'ipt></body></html>';
+  w.document.write(html);w.document.close();
+  showMessage(p.length+" airtime PINs arranged in 5 columns × 15 rows per A4 page.");
 }
 function showHistory(){$("#transactionHistoryPanel").hidden=false;loadCustomerTransactions();$("#transactionHistoryPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 $("#walletHistoryBtn").addEventListener("click",showHistory);$("#quickHistory").addEventListener("click",showHistory);$("#viewHistory").addEventListener("click",e=>{e.preventDefault();showHistory()});$("#quickSupport").addEventListener("click",()=>window.open("https://wa.me/2349062007558","_blank","noopener"));
