@@ -165,9 +165,22 @@ function renderAdminCustomers(){
  const rows=(window.adminCustomerRows||[]).filter(u=>[u.first_name,u.surname,u.full_name,u.phone].join(" ").toLowerCase().includes(term));
  $("#customerCount").textContent=rows.length+" customers";
  if(!rows.length){host.innerHTML="<p>No matching reseller accounts.</p>";return}
- host.innerHTML=rows.map(u=>{const name=[u.first_name,u.surname].filter(Boolean).join(" ")||u.full_name||"Reseller";const action=currentCanManageAccounts?'<button class="btn btn-outline-dark customer-status-action" data-id="'+safe(u.id)+'" data-status="'+(u.account_status==="suspended"?"approved":"suspended")+'">'+(u.account_status==="suspended"?"Restore":"Suspend")+'</button>':"";return '<article class="admin-data-row"><div class="admin-data-main"><b>'+safe(name)+'</b><small>'+safe(u.phone||"No phone")+' · '+safe(u.account_status)+' · '+new Date(u.created_at).toLocaleDateString("en-NG")+'</small></div><span class="admin-status-pill">'+safe(u.account_status)+'</span>'+action+'</article>'}).join("");
- host.querySelectorAll(".customer-status-action").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Confirm "+b.textContent.toLowerCase()+" this reseller?"))return;b.disabled=true;const {error}=await db.from("profiles").update({account_status:b.dataset.status}).eq("id",b.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false;return}await loadAdminCustomers();await loadAdminAccounts();await loadAdminAuditLogs()}));
+ host.innerHTML=rows.map(u=>{
+  const name=[u.first_name,u.surname].filter(Boolean).join(" ")||u.full_name||"Reseller";
+  const suspended=u.account_status==="suspended";
+  const action=currentCanManageAccounts?'<button class="btn btn-outline-dark customer-status-action admin-card-action" data-id="'+safe(u.id)+'" data-status="'+(suspended?"approved":"suspended")+'">'+(suspended?"Restore":"Suspend")+'</button>':"";
+  const stamp=new Date(u.created_at);
+  return '<article class="order-issue-card admin-directory-card"><div class="order-issue-top"><div class="order-issue-product"><span class="order-issue-network">USER</span><div><b>'+safe(name)+'</b><small>'+safe(u.phone||"No phone number")+'</small></div></div><span class="admin-card-status '+(suspended?"is-failed":"is-approved")+'">'+safe(u.account_status||"unknown")+'</span></div><div class="order-issue-footer"><span>REGISTERED</span><time>'+stamp.toLocaleDateString("en-NG",{day:"2-digit",month:"short",year:"numeric"})+'</time></div>'+action+'</article>';
+ }).join("");
+ host.querySelectorAll(".customer-status-action").forEach(b=>b.addEventListener("click",async()=>{
+  if(!confirm("Confirm "+b.textContent.toLowerCase()+" this reseller?"))return;
+  b.disabled=true;
+  const {error}=await db.from("profiles").update({account_status:b.dataset.status}).eq("id",b.dataset.id);
+  if(error){alert("Update failed: "+error.message);b.disabled=false;return}
+  await loadAdminCustomers();await loadAdminAccounts();await loadAdminAuditLogs();
+ }));
 }
+
 async function loadCustomerOrderAttempts(){
  const host=$("#customerOrderIssuesList");if(!host||!currentUser)return;
  host.innerHTML="<p>Loading recent order attempts...</p>";
@@ -191,11 +204,25 @@ async function loadAdminOrders(){
  if(window.adminOrderFailures.length){host.insertAdjacentHTML("beforeend",'<h3 class="admin-subheading">Failed e-PIN Attempts</h3>'+window.adminOrderFailures.map(x=>{const p=x.profile,n=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||"Customer";return '<article class="admin-data-row"><div class="admin-data-main"><b>'+safe((x.network||"").toUpperCase())+' ₦'+safe(x.denomination)+' · '+safe(x.quantity)+' PINs</b><small>'+safe(n)+' · '+safe(p.phone||"") +'</small><small>'+safe(x.error_message)+'</small><small>'+safe(x.error_code)+' · '+new Date(x.created_at).toLocaleString("en-NG")+'</small></div><span class="admin-status-pill failed">Failed</span></article>'}).join(""))}
 }
 function renderAdminOrders(){
- const host=$("#adminOrdersList"),term=($("#orderSearch")?.value||"").toLowerCase(),status=$("#orderStatusFilter")?.value||"";
- const rows=(window.adminOrderRows||[]).filter(o=>(!status||o.status===status)&&[o.id,o.network,o.supplier_order_id,o.profile.phone,o.profile.full_name].join(" ").toLowerCase().includes(term));
- if(!rows.length){host.innerHTML="<p>No orders match this filter.</p>";return}
- host.innerHTML=rows.map(o=>{const p=o.profile,n=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||p.phone||"Reseller";return '<article class="admin-data-row"><div class="admin-data-main"><b>'+safe((o.network||"").toUpperCase())+' ₦'+safe(o.denomination)+' · '+safe(o.quantity)+' PINs</b><small>'+safe(n)+' · '+safe(p.phone||"")+'</small><small>Order '+safe(o.id.slice(0,8))+' · '+new Date(o.created_at).toLocaleString("en-NG")+'</small><small>Delivered '+safe(o.delivered_quantity)+'/'+safe(o.quantity)+' · Supplier ref: '+safe(o.supplier_order_id||"—")+'</small></div><div class="admin-order-side"><b>'+naira(o.total_amount)+'</b><span class="admin-status-pill">'+safe(o.status)+'</span></div></article>'}).join("");
+ const host=$("#adminOrdersList"),term=($("#orderSearch")?.value||"").trim().toLowerCase(),status=$("#orderStatusFilter")?.value||"";
+ const rows=(window.adminOrderRows||[]).filter(o=>(!status||o.status===status)&&[o.id,o.network,o.supplier_order_id,o.profile.phone,o.profile.full_name,o.profile.first_name,o.profile.surname].join(" ").toLowerCase().includes(term));
+ const failures=(window.adminOrderFailures||[]).filter(o=>(!status||status==="failed")&&[o.id,o.network,o.profile.phone,o.profile.full_name,o.profile.first_name,o.profile.surname,o.error_code,o.error_message].join(" ").toLowerCase().includes(term));
+ let markup=rows.length?rows.map(o=>{
+  const p=o.profile||{},name=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||p.phone||"Reseller";
+  const stamp=new Date(o.created_at),state=String(o.status||"unknown").toLowerCase();
+  const stateClass=["failed","rejected","cancelled"].includes(state)?"is-failed":(["success","completed","successful"].includes(state)?"is-approved":"is-pending");
+  return '<article class="order-issue-card admin-directory-card admin-order-card"><div class="order-issue-top"><div class="order-issue-product"><span class="order-issue-network">'+safe((o.network||"").toUpperCase())+'</span><div><b>₦'+safe(o.denomination)+' e-PIN · '+safe(o.quantity)+' PINs</b><small>'+safe(name)+' · '+safe(p.phone||"")+'</small></div></div><span class="admin-card-status '+stateClass+'">'+safe(state)+'</span></div><div class="admin-order-detail"><span>Order '+safe(o.id.slice(0,8))+'</span><span>Delivered '+safe(o.delivered_quantity)+'/'+safe(o.quantity)+'</span><span>Supplier ref: '+safe(o.supplier_order_id||"—")+'</span></div><div class="order-issue-footer"><span>ORDER DATE</span><time>'+stamp.toLocaleString("en-NG")+'</time></div><div class="admin-order-amount">'+naira(o.total_amount)+'</div></article>';
+ }).join(""):'<p>No orders match this filter.</p>';
+ if(failures.length){
+  markup+='<h3 class="admin-subheading admin-failed-heading">Failed e-PIN Attempts</h3>';
+  markup+=failures.map(x=>{
+   const p=x.profile||{},name=[p.first_name,p.surname].filter(Boolean).join(" ")||p.full_name||"Customer",stamp=new Date(x.created_at);
+   return '<article class="order-issue-card admin-directory-card admin-failure-card"><div class="order-issue-top"><div class="order-issue-product"><span class="order-issue-network">'+safe((x.network||"").toUpperCase())+'</span><div><b>₦'+safe(x.denomination)+' e-PIN · '+safe(x.quantity)+' PINs</b><small>'+safe(name)+' · '+safe(p.phone||"")+'</small></div></div><span class="admin-card-status is-failed">Failed</span></div><div class="order-issue-reason"><span class="order-issue-reason-icon">!</span><p>'+safe(x.error_message||"The order could not be completed.")+'</p></div><div class="order-issue-footer"><span>'+safe(x.error_code||"ORDER ATTEMPT")+'</span><time>'+stamp.toLocaleString("en-NG")+'</time></div></article>';
+  }).join("");
+ }
+ host.innerHTML=markup;
 }
+
 async function loadGsubzBalance(){
  if(!currentIsAdmin)return;const value=$("#gsubzBalanceValue"),meta=$("#gsubzBalanceMeta"),status=$("#gsubzConnectionStatus");
  gsubzSecurityEvidence={};value.textContent="Checking...";status.textContent="Connecting";
