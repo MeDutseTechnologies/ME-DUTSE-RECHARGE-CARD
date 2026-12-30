@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230-mobile-brand-readable-12">
+  <link rel="stylesheet" href="styles.css?v=20261230-customer-activity-dark-13">
   <script>
     (function(){try{if(localStorage.getItem("medutse-theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();
   </script>
@@ -152,8 +152,8 @@
 
         
         <section class="panel transaction-history-panel" id="transactionHistoryPanel" hidden>
-          <div class="panel-heading"><div><p class="eyebrow">ACCOUNT ACTIVITY</p><h2>Transaction History</h2><p class="panel-sub">Your wallet credits, debits, refunds and e-PIN orders.</p></div><button class="btn btn-outline-dark" id="refreshCustomerTransactions" type="button">Refresh</button></div>
-          <div id="customerTransactionsList" class="transaction-list"><p class="form-hint">Loading your transactions...</p></div>
+          <div class="panel-heading"><div><p class="eyebrow">ACCOUNT ACTIVITY</p><h2>Transaction History</h2><p class="panel-sub">Your wallet credits, debits, refunds and e-PIN orders.</p></div><button class="btn btn-outline-light" id="refreshCustomerTransactions" type="button">Refresh</button></div>
+          <details class="customer-activity-collapsible"><summary><span class="activity-toggle-icon">＋</span> Open Transaction History</summary><div class="customer-activity-body"><div id="customerTransactionsList" class="transaction-list"><p>Loading your transactions...</p></div></div></details>
         </section>
 
         <section class="panel transaction-history-panel admin-transactions-panel" id="adminTransactionsPanel" hidden>
@@ -217,8 +217,8 @@
             <section class="profile-action-card danger-card"><h3>Delete Account</h3><p>Permanently close your account. Account deletion is not available until secure server-side deletion and transaction-retention safeguards are configured.</p><button class="btn btn-danger-outline" id="deleteAccountBtn" type="button">Request Account Closure</button></section>
           </div>
         </section>
-        <section class="panel transaction-history-panel" id="customerOrderIssuesPanel"><div class="panel-heading"><div><p class="eyebrow">ORDER SUPPORT</p><h2>Unsuccessful Order Attempts</h2><p class="panel-sub">See why an e-PIN request did not complete. Failed requests are not charged.</p></div><button class="btn btn-outline-dark" id="refreshOrderIssues" type="button">Refresh</button></div><div id="customerOrderIssuesList" class="admin-data-list"><p>Order attempt history will appear here.</p></div></section>
-        <section class="panel recent-panel" id="orders"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Recent Orders</h2></div><a href="#history" class="view-all" id="viewHistory">View all history →</a></div><div class="empty-state"><span class="empty-icon">▤</span><b>No orders yet</b><p>Your recent orders will appear here.</p></div></section>
+        <section class="panel transaction-history-panel customer-activity-panel" id="customerOrderIssuesPanel"><div class="panel-heading"><div><p class="eyebrow">ORDER SUPPORT</p><h2>Order Support</h2><p class="panel-sub">Review unsuccessful e-PIN orders and the reason they did not complete.</p></div><button class="btn btn-outline-dark" id="refreshOrderIssues" type="button">Refresh</button></div><details class="customer-activity-collapsible"><summary><span class="activity-toggle-icon">＋</span> Unsuccessful Order</summary><div class="customer-activity-body"><div id="customerOrderIssuesList" class="admin-data-list"><p>Order attempt history will appear here.</p></div></div></details></section>
+        <section class="panel recent-panel customer-activity-panel" id="orders"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Activity</h2></div></div><details class="customer-activity-collapsible"><summary><span class="activity-toggle-icon">＋</span> Recent Orders</summary><div class="customer-activity-body"><a href="#transactionHistoryPanel" class="view-all" id="viewHistory">View all history →</a><div class="empty-state"><span class="empty-icon">▤</span><b>No orders yet</b><p>Your recent orders will appear here.</p></div></div></details></section>
         
       </div>
     </main>
