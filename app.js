@@ -233,7 +233,7 @@ async function printOrderVoucher(id){
     const pagePins=p.slice(offset,offset+perPage);
     const cards=pagePins.map(x=>{
       const pin=String(x.pin||"");
-      const pinDisplay=pin.replace(/\\s+/g,"").replace(/(.{4})/g,"$1 ").trim();
+      const pinDisplay=pin.replace(/\s+/g,"").replace(/(.{4})/g,"$1 ").trim();
       const pinSize=pin.length>=20?"5.2pt":pin.length>=17?"5.8pt":pin.length>=15?"6.2pt":pin.length>=13?"6.8pt":"7.4pt";
       const serial=String(x.serial_number||"—");
       const issuedAt=x.created_at||o.created_at;
