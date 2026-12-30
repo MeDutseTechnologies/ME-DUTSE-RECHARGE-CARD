@@ -712,3 +712,12 @@ footer{display:none!important}
 :root[data-theme="dark"] .top-customers-panel .customer-identity small{color:#c0ced8}
 :root[data-theme="dark"] .top-customers-panel .top-customer-row strong{color:#9aebbd}
 @media(max-width:420px){.top-customers-panel{padding:14px}.top-customers-panel .top-customer-row{gap:9px;padding:12px 2px}.top-customers-panel .customer-identity b{font-size:11px}.top-customers-panel .customer-identity small{font-size:9px}.top-customers-panel .top-customer-row strong{font-size:11px}}
+
+
+/* Mobile topbar brand name: readable beside logo and Install App. */
+.mobile-brand{align-items:center;gap:8px;min-width:0;color:#17384d}
+.mobile-brand>b{display:block;color:#17384d!important;font-family:Manrope,sans-serif;font-size:12px;font-weight:900;letter-spacing:.25px;line-height:1.25;white-space:nowrap;text-shadow:none;opacity:1}
+.mobile-brand .brand-mark{width:32px;height:32px;flex:0 0 32px}
+:root[data-theme="dark"] .mobile-brand,:root[data-theme="dark"] .mobile-brand>b{color:#f0f6fa!important}
+@media(max-width:600px){.mobile-brand{display:flex!important}.mobile-brand>b{font-size:11px}.topbar{gap:8px}.top-actions{gap:7px}}
+@media(max-width:360px){.mobile-brand{gap:5px}.mobile-brand .brand-mark{width:28px;height:28px;flex-basis:28px}.mobile-brand>b{font-size:10px;letter-spacing:0}}
