@@ -303,26 +303,39 @@ async function createOrderVoucherPdf(id){
   const {data:p,error:pe}=await db.from("order_pins").select("pin,serial_number,created_at").eq("order_id",id).order("created_at",{ascending:true});
   if(pe||!p?.length)throw new Error("PINs are not available yet. The supplier must complete this order first.");
   const JsPDF=await loadJsPdf(),doc=new JsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
-  const network=String(o.network||"").toUpperCase(),palette=({MTN:[255,204,0],AIRTEL:[237,28,36],GLO:[7,139,85],"9MOBILE":[7,139,85]})[network]||[8,127,96];
-  const margin=5,gap=2,cols=4,rows=10,cardW=(200-gap*(cols-1))/cols,cardH=26.2,top=13;
+  const network=String(o.network||"").toUpperCase();
+  const palette=({MTN:[255,204,0],AIRTEL:[237,28,36],GLO:[7,139,85],"9MOBILE":[7,139,85]})[network]||[8,127,96];
+  // Compact A4 print sheet: 4 columns × 14 rows = 56 vouchers per page.
+  const marginX=5,top=5,gapX=1,gapY=.8,cols=4,rows=14;
+  const cardW=(210-(marginX*2)-(gapX*(cols-1)))/cols,cardH=19.6;
   p.forEach((x,index)=>{
     if(index>0&&index%(cols*rows)===0)doc.addPage();
-    const pageIndex=index%(cols*rows),col=pageIndex%cols,row=Math.floor(pageIndex/cols),page=Math.floor(index/(cols*rows));
-    const x0=margin+col*(cardW+gap),y0=top+row*(cardH+1.25);
-    if(pageIndex===0){doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(18,59,54);doc.text("ME DUTSE TECH · "+network+" RECHARGE PINS",margin,7);doc.setFont("helvetica","normal");doc.setFontSize(6);doc.setTextColor(80,100,115);doc.text("₦"+o.denomination+" · "+p.length+" PINs · Page "+(page+1),205,7,{align:"right"});}
-    doc.setDrawColor(155,173,184);doc.setLineWidth(.25);doc.setFillColor(255,255,255);doc.roundedRect(x0,y0,cardW,cardH,1,1,"FD");
-    doc.setFillColor(...palette);doc.rect(x0,y0,cardW,1.4,"F");
-    doc.setFont("helvetica","bold");doc.setFontSize(6.5);doc.setTextColor(18,59,54);doc.text("ME DUTSE TECH",x0+1.5,y0+4);
-    doc.setFillColor(...palette);doc.roundedRect(x0+cardW-12,y0+2,10.5,3.5,.6,.6,"F");doc.setFontSize(5.5);doc.setTextColor(...(network==="MTN"?[48,41,0]:[255,255,255]));doc.text(network,x0+cardW-6.75,y0+4.5,{align:"center"});
-    doc.setFontSize(8);doc.setTextColor(25,55,72);doc.text("₦"+o.denomination,x0+1.5,y0+8.5);
-    doc.setFontSize(5);doc.setTextColor(7,95,67);doc.text("PIN",x0+cardW/2,y0+11.2,{align:"center"});
-    const pin=String(x.pin??"").replace(/\s+/g,""),pinDisplay=pin.replace(/(.{4})/g,"$1 ").trim();
-    doc.setDrawColor(77,120,106);doc.setFillColor(242,247,245);doc.roundedRect(x0+1.5,y0+12,cardW-3,4.5,.7,.7,"FD");
-    doc.setFont("courier","bold");doc.setFontSize(pin.length>=18?6:7);doc.setTextColor(16,43,64);doc.text(pinDisplay,x0+cardW/2,y0+15.1,{align:"center",maxWidth:cardW-4});
-    doc.setFontSize(5.2);doc.setTextColor(7,95,67);doc.text("*311*"+pin+"#",x0+1.5,y0+19.2,{maxWidth:cardW-3});
-    const issuedAt=x.created_at||o.created_at,dt=issuedAt?new Date(issuedAt):null,date=dt&&!Number.isNaN(dt.getTime())?dt.toLocaleDateString("en-GB",{timeZone:"Africa/Lagos"}):"—",time=dt&&!Number.isNaN(dt.getTime())?dt.toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"}):"—",serial=String(x.serial_number??"—").trim()||"—";
-    doc.setFont("helvetica","bold");doc.setFontSize(4.5);doc.setTextColor(85,105,120);doc.text("SERIAL",x0+1.5,y0+21.5);doc.text("DATE",x0+1.5,y0+24);doc.text("TIME",x0+cardW/2,y0+24);
-    doc.setFont("helvetica","normal");doc.setFontSize(5);doc.setTextColor(16,43,64);doc.text(serial.slice(0,25),x0+9,y0+21.5,{maxWidth:cardW-10});doc.text(date,x0+7,y0+24);doc.text(time,x0+cardW/2+6,y0+24);
+    const pageIndex=index%(cols*rows),col=pageIndex%cols,row=Math.floor(pageIndex/cols);
+    const x0=marginX+col*(cardW+gapX),y0=top+row*(cardH+gapY);
+    const issuedAt=x.created_at||o.created_at,dt=issuedAt?new Date(issuedAt):null;
+    const date=dt&&!Number.isNaN(dt.getTime())?dt.toLocaleDateString("en-GB",{timeZone:"Africa/Lagos"}):"—";
+    const time=dt&&!Number.isNaN(dt.getTime())?dt.toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"}):"—";
+    const pin=String(x.pin??"").replace(/\s+/g,"");
+    const pinDisplay=pin.replace(/(.{4})(?=.)/g,"$1-");
+    const serial=String(x.serial_number??"—").trim()||"—";
+    // Thin rectangular borders act as cut guides for each voucher.
+    doc.setDrawColor(125,135,140);doc.setLineWidth(.2);doc.setFillColor(255,255,255);
+    doc.rect(x0,y0,cardW,cardH,"FD");
+    doc.setFont("helvetica","bold");doc.setFontSize(5.2);doc.setTextColor(35,42,46);
+    doc.text("ME DUTSE TECH",x0+1.5,y0+3.2);
+    doc.setFillColor(...palette);doc.roundedRect(x0+cardW-12,y0+1.1,10.5,3.1,.5,.5,"F");
+    doc.setFontSize(5);doc.setTextColor(...(network==="MTN"?[45,38,0]:[255,255,255]));
+    doc.text(network,x0+cardW-6.75,y0+3.2,{align:"center"});
+    doc.setFont("helvetica","bold");doc.setFontSize(7.1);doc.setTextColor(15,25,32);
+    doc.text("PIN: "+pinDisplay,x0+1.5,y0+7.4,{maxWidth:cardW-3});
+    doc.setFont("helvetica","normal");doc.setFontSize(4.6);doc.setTextColor(55,65,72);
+    doc.text("SERIAL: "+serial,x0+1.5,y0+10.2,{maxWidth:cardW-3});
+    doc.setFont("helvetica","bold");doc.setFontSize(5.1);doc.setTextColor(20,65,50);
+    doc.text("*311*"+pin+"#",x0+1.5,y0+13.2,{maxWidth:cardW-3});
+    doc.setFont("helvetica","normal");doc.setFontSize(4.2);doc.setTextColor(90,98,104);
+    doc.text("DATE: "+date+"  "+time,x0+1.5,y0+16.5,{maxWidth:cardW-3});
+    doc.setFont("helvetica","bold");doc.setFontSize(5.1);doc.setTextColor(25,45,55);
+    doc.text("₦"+o.denomination,x0+cardW-1.5,y0+16.5,{align:"right"});
   });
   return {doc,order:o,count:p.length,filename:"ME-DUTSE-TECH-"+network+"-"+o.denomination+"-PINs.pdf"};
 }
