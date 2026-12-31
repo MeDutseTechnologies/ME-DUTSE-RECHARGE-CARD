@@ -305,37 +305,71 @@ async function createOrderVoucherPdf(id){
   const JsPDF=await loadJsPdf(),doc=new JsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
   const network=String(o.network||"").toUpperCase();
   const palette=({MTN:[255,204,0],AIRTEL:[237,28,36],GLO:[7,139,85],"9MOBILE":[7,139,85]})[network]||[8,127,96];
-  // Compact A4 print sheet: 4 columns × 14 rows = 56 vouchers per page.
-  const marginX=5,top=5,gapX=1,gapY=.8,cols=4,rows=14;
-  const cardW=(210-(marginX*2)-(gapX*(cols-1)))/cols,cardH=19.6;
-  p.forEach((x,index)=>{
+  // Redesigned A4 sheet: 4 columns × 10 rows = 40 larger, easier-to-read vouchers per page.
+  const marginX=5,marginY=5,gapX=1,gapY=1,cols=4,rows=10;
+  const cardW=(210-(marginX*2)-(gapX*(cols-1)))/cols;
+  const cardH=(297-(marginY*2)-(gapY*(rows-1)))/rows;
+  const fitText=(value,maxWidth,fontSize,minFontSize=4.2)=>{
+    let size=fontSize;
+    doc.setFontSize(size);
+    while(doc.getTextWidth(String(value))>maxWidth&&size>minFontSize){size-=.2;doc.setFontSize(size)}
+    return size;
+  };
+  p.forEach((item,index)=>{
     if(index>0&&index%(cols*rows)===0)doc.addPage();
     const pageIndex=index%(cols*rows),col=pageIndex%cols,row=Math.floor(pageIndex/cols);
-    const x0=marginX+col*(cardW+gapX),y0=top+row*(cardH+gapY);
-    const issuedAt=x.created_at||o.created_at,dt=issuedAt?new Date(issuedAt):null;
-    const date=dt&&!Number.isNaN(dt.getTime())?dt.toLocaleDateString("en-GB",{timeZone:"Africa/Lagos"}):"—";
-    const time=dt&&!Number.isNaN(dt.getTime())?dt.toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"}):"—";
-    const pin=String(x.pin??"").replace(/\s+/g,"");
-    const pinDisplay=pin.replace(/(.{4})(?=.)/g,"$1-");
-    const serial=String(x.serial_number??"—").trim()||"—";
-    // Thin rectangular borders act as cut guides for each voucher.
-    doc.setDrawColor(125,135,140);doc.setLineWidth(.2);doc.setFillColor(255,255,255);
-    doc.rect(x0,y0,cardW,cardH,"FD");
-    doc.setFont("helvetica","bold");doc.setFontSize(5.2);doc.setTextColor(35,42,46);
-    doc.text("ME DUTSE TECH",x0+1.5,y0+3.2);
-    doc.setFillColor(...palette);doc.roundedRect(x0+cardW-12,y0+1.1,10.5,3.1,.5,.5,"F");
-    doc.setFontSize(5);doc.setTextColor(...(network==="MTN"?[45,38,0]:[255,255,255]));
-    doc.text(network,x0+cardW-6.75,y0+3.2,{align:"center"});
-    doc.setFont("helvetica","bold");doc.setFontSize(7.1);doc.setTextColor(15,25,32);
-    doc.text("PIN: "+pinDisplay,x0+1.5,y0+7.4,{maxWidth:cardW-3});
-    doc.setFont("helvetica","normal");doc.setFontSize(4.6);doc.setTextColor(55,65,72);
-    doc.text("SERIAL: "+serial,x0+1.5,y0+10.2,{maxWidth:cardW-3});
-    doc.setFont("helvetica","bold");doc.setFontSize(5.1);doc.setTextColor(20,65,50);
-    doc.text("*311*"+pin+"#",x0+1.5,y0+13.2,{maxWidth:cardW-3});
-    doc.setFont("helvetica","normal");doc.setFontSize(4.2);doc.setTextColor(90,98,104);
-    doc.text("DATE: "+date+"  "+time,x0+1.5,y0+16.5,{maxWidth:cardW-3});
-    doc.setFont("helvetica","bold");doc.setFontSize(5.1);doc.setTextColor(25,45,55);
-    doc.text("₦"+o.denomination,x0+cardW-1.5,y0+16.5,{align:"right"});
+    const x0=marginX+col*(cardW+gapX),y0=marginY+row*(cardH+gapY);
+    const issuedAt=item.created_at||o.created_at,dt=issuedAt?new Date(issuedAt):null;
+    const validDate=dt&&!Number.isNaN(dt.getTime());
+    const date=validDate?dt.toLocaleDateString("en-GB",{timeZone:"Africa/Lagos"}):"—";
+    const time=validDate?dt.toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"}):"—";
+    const pin=String(item.pin??"").replace(/\s+/g,"");
+    const pinDisplay=pin.replace(/(.{4})(?=.)/g,"$1 ");
+    const serial=String(item.serial_number??"—").trim()||"—";
+
+    // Clear colored cut border and a light network-colored header strip.
+    doc.setDrawColor(...palette);doc.setLineWidth(.35);doc.setFillColor(255,255,255);
+    doc.roundedRect(x0,y0,cardW,cardH,1.2,1.2,"FD");
+    doc.setFillColor(...palette);doc.roundedRect(x0+.25,y0+.25,cardW-.5,4.2,1,1,"F");
+
+    // Brand and network are kept on one clean header row.
+    doc.setFont("helvetica","bold");doc.setFontSize(6.1);
+    doc.setTextColor(...(network==="MTN"?[35,35,25]:[255,255,255]));
+    doc.text("ME DUTSE TECH",x0+1.7,y0+3.05);
+    doc.setFontSize(5.3);
+    doc.text(network,x0+cardW-1.7,y0+3.05,{align:"right"});
+
+    // Denomination is prominent and separated from the PIN.
+    doc.setFont("helvetica","bold");doc.setFontSize(7.2);doc.setTextColor(25,40,48);
+    doc.text("₦"+Number(o.denomination||0).toLocaleString("en-NG"),x0+cardW/2,y0+7.2,{align:"center"});
+
+    // PIN is the only PIN label; no "CODE" wording.
+    const pinBoxX=x0+1.5,pinBoxY=y0+8.2,pinBoxW=cardW-3,pinBoxH=6.1;
+    doc.setDrawColor(210,220,224);doc.setLineWidth(.22);doc.setFillColor(246,250,248);
+    doc.roundedRect(pinBoxX,pinBoxY,pinBoxW,pinBoxH,.7,.7,"FD");
+    doc.setFont("helvetica","bold");doc.setTextColor(20,45,38);
+    const pinLabel="PIN";
+    doc.setFontSize(4.2);doc.text(pinLabel,pinBoxX+1.2,pinBoxY+2.1);
+    const pinSize=fitText(pinDisplay,pinBoxW-2.5,8.1,5.2);
+    doc.setFontSize(pinSize);doc.text(pinDisplay,pinBoxX+pinBoxW/2,pinBoxY+4.9,{align:"center"});
+
+    // Serial number, dial instruction, date and time each have their own line.
+    doc.setFont("helvetica","normal");doc.setTextColor(55,65,72);
+    const serialText="S/N: "+serial;
+    doc.setFontSize(fitText(serialText,cardW-3,5.1,4.1));
+    doc.text(serialText,x0+1.7,y0+16.5);
+
+    doc.setFont("helvetica","bold");doc.setTextColor(...palette);
+    const dialText="Dial: *311*"+pin+"#";
+    doc.setFontSize(fitText(dialText,cardW-3,5.2,4.1));
+    doc.text(dialText,x0+1.7,y0+19.0);
+
+    doc.setFont("helvetica","normal");doc.setTextColor(75,85,91);doc.setFontSize(4.5);
+    doc.text("DATE: "+date,x0+1.7,y0+22.0);
+    doc.text("TIME: "+time,x0+1.7,y0+24.1);
+
+    doc.setFont("helvetica","bold");doc.setFontSize(4.3);doc.setTextColor(80,92,98);
+    doc.text("ME DUTSE TECHNOLOGIES",x0+cardW-1.7,y0+26.2,{align:"right"});
   });
   return {doc,order:o,count:p.length,filename:"ME-DUTSE-TECH-"+network+"-"+o.denomination+"-PINs.pdf"};
 }
